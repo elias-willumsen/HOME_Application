@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="no"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DBConnectionProvider.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">demo</a> &gt; <a href="index.source.html" class="el_package">no.ntnu.idatx1005.demo.dao</a> &gt; <span class="el_source">DBConnectionProvider.java</span></div><h1>DBConnectionProvider.java</h1><pre class="source lang-java linenums">package no.ntnu.idatx1005.demo.dao;
+
+
+import java.sql.*;
+
+public class DBConnectionProvider {
+
+    private final String url;
+    private final String username;
+    private final String password;
+
+    private static DBConnectionProvider databaseConnectionProvider;
+
+    private static final String IP_TO_DB_SERVER = &quot;127.0.0.1&quot;;
+<span class="nc" id="L15">    private static String DB_NAME = &quot;myDB&quot;;</span>
+    private static final String DB_USE_SSL = &quot;?useSSL=false&quot;;
+
+<span class="nc" id="L18">    public DBConnectionProvider() {</span>
+<span class="nc" id="L19">        this.url = &quot;jdbc:mysql://&quot; + IP_TO_DB_SERVER + &quot;:3307/&quot; + DB_NAME + DB_USE_SSL;</span>
+<span class="nc" id="L20">        this.username = &quot;root&quot;;</span>
+<span class="nc" id="L21">        this.password = &quot;example&quot;;</span>
+<span class="nc" id="L22">    }</span>
+
+<span class="nc" id="L24">    public DBConnectionProvider(String url, String username, String password) {</span>
+<span class="nc" id="L25">        this.url = url;</span>
+<span class="nc" id="L26">        this.username = username;</span>
+<span class="nc" id="L27">        this.password = password;</span>
+<span class="nc" id="L28">    }</span>
+
+    Connection getConnection() {
+        try {
+<span class="nc" id="L32">            return DriverManager.getConnection(url, username, password);</span>
+<span class="nc" id="L33">        } catch (Exception e) {</span>
+<span class="nc" id="L34">            throw new RuntimeException(e);</span>
+        }
+    }
+
+    public static DBConnectionProvider instance() {
+<span class="nc bnc" id="L39" title="All 2 branches missed.">        if (databaseConnectionProvider == null) {</span>
+<span class="nc" id="L40">            databaseConnectionProvider = new DBConnectionProvider();</span>
+<span class="nc" id="L41">            return databaseConnectionProvider;</span>
+        } else {
+<span class="nc" id="L43">            return databaseConnectionProvider;</span>
+        }
+    }
+
+    /**
+     * Closes connections to database, makes sure that resultSets, and statements gets closed properly
+     * @param connection the connection to be closed
+     * @param preparedStatement the preparedStatement to be closed
+     * @param resultSet the resultSet to be closed
+     */
+    static void close(Connection connection, PreparedStatement preparedStatement, ResultSet resultSet) {
+<span class="nc bnc" id="L54" title="All 2 branches missed.">        if (resultSet != null) {</span>
+            try {
+<span class="nc" id="L56">                resultSet.close();</span>
+<span class="nc" id="L57">            } catch (SQLException e) {</span>
+<span class="nc" id="L58">                e.printStackTrace();</span>
+<span class="nc" id="L59">            }</span>
+        }
+<span class="nc bnc" id="L61" title="All 2 branches missed.">        if (preparedStatement != null) {</span>
+            try {
+<span class="nc" id="L63">                preparedStatement.close();</span>
+<span class="nc" id="L64">            } catch (SQLException e) {</span>
+<span class="nc" id="L65">                e.printStackTrace();</span>
+<span class="nc" id="L66">            }</span>
+        }
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (connection != null) {</span>
+            try {
+<span class="nc" id="L70">                connection.close();</span>
+<span class="nc" id="L71">            } catch (SQLException e) {</span>
+<span class="nc" id="L72">                e.printStackTrace();</span>
+<span class="nc" id="L73">            }</span>
+        }
+
+<span class="nc" id="L76">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
