@@ -9,6 +9,7 @@ public class Task {
     private String taskName;
     private String taskDescription;
     private boolean taskStatus;
+    private int taskDifficulty;
     private User taskUser;
 
     /**
@@ -21,18 +22,20 @@ public class Task {
      * @param taskStatus  True og false.
      * @param taskUser What user is assigned to the task.
      */
-    public Task(int taskId, String taskName, String taskDescription, boolean taskStatus, User taskUser) {
+    public Task(int taskId, String taskName, String taskDescription, boolean taskStatus, int taskDifficulty, User taskUser) {
         this.taskId = taskId;
         this.taskName = taskName;
         this.taskDescription = taskDescription;
         this.taskStatus = taskStatus;
+        this.taskDifficulty = taskDifficulty;
         this.taskUser = taskUser;
     }
 
-    public Task(int taskId, String taskName, String taskDescription, boolean taskStatus) {
+    public Task(int taskId, String taskName, String taskDescription, int taskDifficulty, boolean taskStatus) {
         this.taskId = taskId;
         this.taskName = taskName;
         this.taskDescription = taskDescription;
+        this.taskDifficulty = taskDifficulty;
         this.taskStatus = taskStatus;
     }
 
