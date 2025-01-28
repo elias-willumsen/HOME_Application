@@ -50,10 +50,10 @@ This project is part of NTNU's course in **Systemutvikling** (idatx1005), the co
 5. Run the application
 
 ## **Team members**
-Oleander Tengesdal
-Elias André Willumsen
-Trym Olaf Huneide Pedersen
-Kasper Schjølberg Eriksen
+- Oleander Tengesdal
+- Elias André Willumsen
+- Trym Olaf Huneide Pedersen
+- Kasper Schjølberg Eriksen
 
 
 
