@@ -39,7 +39,7 @@ This project is part of NTNU's course in **Systemutvikling** (idatx1005), the co
 ### **Steps to Run the Project**
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/HOME.git
+   git clone https://github.com/NTNU-IDI/semester-project-2025-idatt1005_2025_group_16.git
    ```
 2. Open the project in your IDE.
 3. Configure JavaFX 
