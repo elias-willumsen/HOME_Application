@@ -12,6 +12,13 @@ public class User {
 
     public User(){}
 
+    /**
+     * Constructor for the User class
+     * 
+     * @param userId The id of the user
+     * @param username The username of the user
+     * @param password The password of the user
+     */
     public User(int userId, String username, String password, byte[] salt){
         this.userId = userId;
         this.username = username;
@@ -19,6 +26,7 @@ public class User {
         this.salt = salt;
     }
 
+    
     public int getUserId() {
         return userId;
     }
