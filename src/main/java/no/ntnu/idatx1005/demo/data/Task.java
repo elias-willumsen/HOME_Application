@@ -6,6 +6,7 @@ import java.util.Date;
  * The Task class represents a task in the system.
  * A task has an id, name, description, status, difficulty and a user.
  * The class uses java.util.Date to represent the due date of the task.
+ *
  */
 public class Task {
     private final int taskId;
@@ -48,6 +49,7 @@ public class Task {
 
     /**
      * Get the id of the task.
+     * @return The id of the task.
      */
     public int getTaskId() {
         return taskId;
@@ -55,6 +57,7 @@ public class Task {
 
     /**
      * Get the name of the task.
+     * @return The name of the task.
      */
     public String getTaskName() {
         return taskName;
@@ -62,6 +65,7 @@ public class Task {
 
     /**
      * Set the name of the task.
+     * @param taskName The name of the task.
      */
     public void setTaskName(String taskName) {
         this.taskName = taskName;
@@ -69,6 +73,7 @@ public class Task {
 
     /**
      * Get the description of the task.
+     * @return The description of the task.
      */
     public String getTaskDescription() {
         return taskDescription;
@@ -76,6 +81,7 @@ public class Task {
 
     /**
      * Set the description of the task.
+     *  @param taskDescription The description of the task.
      */
     public void setTaskDescription(String taskDescription) {
         this.taskDescription = taskDescription;
@@ -83,6 +89,7 @@ public class Task {
 
     /**
      * Get the estimated time to complete the task.
+     * @return The estimated time to complete the task.
      */
     public int getEstimatedTime() {
         return estimatedTime;
@@ -90,6 +97,7 @@ public class Task {
 
     /**
      * Set the estimated time to complete the task.
+     * @param estimatedTime The estimated time to complete the task.
      */
     public void setEstimatedTime(int estimatedTime) {
         this.estimatedTime = estimatedTime;
@@ -97,6 +105,7 @@ public class Task {
 
     /**
      * Get the due date of the task.
+     * @return The due date of the task.
      */
     public Date getDueDate() {
         return dueDate;
@@ -104,6 +113,7 @@ public class Task {
 
     /**
      * Set the due date of the task.
+     * @param dueDate The due date of the task.
      */
     public void setDueDate(Date dueDate) {
         this.dueDate = dueDate;
@@ -111,6 +121,7 @@ public class Task {
 
     /**
      * Get whether the task is recurring.
+     * @return True if the task is recurring, false otherwise.
      */
     public boolean getIsRecurring() {
         return isRecurring;
@@ -118,6 +129,7 @@ public class Task {
 
     /**
      * Set whether the task is recurring.
+     * @param isRecurring True if the task is recurring, false otherwise.
      */
     public void setIsRecurring(boolean isRecurring) {
         this.isRecurring = isRecurring;
@@ -125,6 +137,7 @@ public class Task {
 
     /**
      * Get the recurrence interval of the task.
+     * @return The recurrence interval of the task.
      */
     public int getRecurrenceInterval() {
         return recurrenceInterval;
@@ -132,6 +145,7 @@ public class Task {
 
     /**
      * Set the recurrence interval of the task.
+     * @param recurrenceInterval The recurrence interval of the task.
      */
     public void setRecurrenceInterval(int recurrenceInterval) {
         this.recurrenceInterval = recurrenceInterval;
@@ -139,6 +153,7 @@ public class Task {
 
     /**
      * Get the status of the task.
+     * @return True if the task is completed, false otherwise.
      */
     public boolean getTaskStatus() {
         return taskStatus;
@@ -146,6 +161,7 @@ public class Task {
 
     /**
      * Set the status of the task.
+     * @param taskStatus True if the task is completed, false otherwise.
      */
     public void setTaskStatus(boolean taskStatus) {
         this.taskStatus = taskStatus;
@@ -153,6 +169,7 @@ public class Task {
 
     /**
      * Get the difficulty of the task.
+     * @return The difficulty of the task.
      */
     public int getTaskDifficulty() {
         return taskDifficulty;
@@ -160,6 +177,7 @@ public class Task {
 
     /**
      * Set the difficulty of the task.
+     * @param taskDifficulty The difficulty of the task.
      */
     public void setTaskDifficulty(int taskDifficulty) {
         this.taskDifficulty = taskDifficulty;
@@ -167,6 +185,7 @@ public class Task {
 
     /**
      * Get the user assigned to the task.
+     * @return The user assigned to the task.
      */
     public User getTaskUser() {
         return taskUser;
@@ -174,6 +193,7 @@ public class Task {
 
     /**
      * Set the user assigned to the task.
+     * @param taskUser The user assigned to the task.
      */
     public void setTaskUser(User taskUser) {
         this.taskUser = taskUser;
