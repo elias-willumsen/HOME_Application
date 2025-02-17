@@ -1,9 +1,9 @@
 package no.ntnu.idatx1005.demo.repo;
 
-import no.ntnu.idatx1005.demo.data.MyEntity;
-
 import java.util.Arrays;
 import java.util.List;
+
+import no.ntnu.idatx1005.demo.data.MyEntity;
 
 /**
  * Repository for the MyEntity-entity
