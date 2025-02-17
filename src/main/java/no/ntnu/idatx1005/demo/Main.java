@@ -6,7 +6,7 @@ import no.ntnu.idatx1005.demo.view.MyWindow;
  * Use this class to start the application
  * @author nilstes
  */
-public class MyApp {
+public class Main {
 
     /**
      * Main method for my application
