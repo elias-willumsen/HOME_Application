@@ -1,0 +1,16 @@
+@startuml
+actor User
+boundary GUI
+control TaskController
+entity TaskDAO
+database MySQL
+
+User -> GUI: Add Task
+GUI -> TaskController: addTask(task)
+TaskController -> TaskDAO: addTask(task)
+TaskDAO -> MySQL: INSERT INTO task
+MySQL -> TaskDAO: Success
+TaskDAO -> TaskController: Task added
+TaskController -> GUI: Task added
+GUI -> User: Task added confirmation
+@enduml
