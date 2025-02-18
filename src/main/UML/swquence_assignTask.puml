@@ -1,0 +1,25 @@
+@startuml
+actor Admin
+boundary GUI
+control TaskController
+entity TaskDAO
+entity UserDAO
+database MySQL
+
+Admin -> GUI: Assign Task
+GUI -> TaskController: assignTask(task, user)
+TaskController -> TaskDAO: getTask(taskId)
+TaskDAO -> MySQL: SELECT * FROM task WHERE id = taskId
+MySQL -> TaskDAO: Task data
+TaskDAO -> TaskController: Task data
+TaskController -> UserDAO: getUser(userId)
+UserDAO -> MySQL: SELECT * FROM user WHERE id = userId
+MySQL -> UserDAO: User data
+UserDAO -> TaskController: User data
+TaskController -> TaskDAO: updateTask(task, user)
+TaskDAO -> MySQL: UPDATE task SET user_id = userId WHERE id = taskId
+MySQL -> TaskDAO: Success
+TaskDAO -> TaskController: Task updated
+TaskController -> GUI: Task assigned
+GUI -> Admin: Task assigned confirmation
+@enduml

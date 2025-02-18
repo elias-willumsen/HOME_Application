@@ -1,0 +1,20 @@
+@startuml
+actor User
+boundary GUI
+control TaskController
+entity TaskDAO
+database MySQL
+
+User -> GUI: Complete Task
+GUI -> TaskController: completeTask(taskId)
+TaskController -> TaskDAO: getTask(taskId)
+TaskDAO -> MySQL: SELECT * FROM task WHERE id = taskId
+MySQL -> TaskDAO: Task data
+TaskDAO -> TaskController: Task data
+TaskController -> TaskDAO: updateTaskStatus(taskId, "completed")
+TaskDAO -> MySQL: UPDATE task SET status = 'completed' WHERE id = taskId
+MySQL -> TaskDAO: Success
+TaskDAO -> TaskController: Task status updated
+TaskController -> GUI: Task completed
+GUI -> User: Task completion confirmation
+@enduml
