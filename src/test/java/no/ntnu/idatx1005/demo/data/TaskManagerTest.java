@@ -45,4 +45,23 @@ public class TaskManagerTest {
       testObject.deleteTask(2);
       assertEquals(1, testList.size());
     }
+
+    /**
+     *  Creates Task and User object for assignTaskToUser method
+     *  and uses assert to check if statement is true.
+     */
+    @Test
+    void assignTaskToUser() {
+      TaskManager testObject = new TaskManager();
+      List<Task> testList = testObject.getTasks();
+      
+      User userTest1 = new User();
+      userTest1.setUserId(1);
+      testList.add(new Task(1, "testTask1", "ThisIsATestTask", true, 3, 488000, null, true, 2, null));
+
+      testObject.assignTaskToUser(userTest1, 1);
+      assertEquals(userTest1.getUserId(), testList.get(0).getTaskUser().getUserId());
+
+
+    }
 }

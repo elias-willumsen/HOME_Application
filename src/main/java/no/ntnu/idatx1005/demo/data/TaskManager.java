@@ -29,7 +29,7 @@ public class TaskManager {
   }
 
   /**
-   *  A method for deleting a spesific task
+   *  A method for deleting a spesific task.
    * 
    *  @param taskId
    */
@@ -37,7 +37,14 @@ public class TaskManager {
     this.tasks.removeIf(task -> task.getTaskId() == taskId);
   }
 
+  /**
+   *  A method for assigning a task to a spesific User.
+   */
+  public void assignTaskToUser(User user, int taskId) {
+    this.tasks.stream().filter(task -> task.getTaskId() == taskId)
+    .findFirst().ifPresent(task -> task.setTaskUser(user));
 
+  }
 }
 
 
