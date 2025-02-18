@@ -18,6 +18,8 @@ public class Main extends Application {
 
     @Override
     public void start(javafx.stage.Stage primaryStage) throws Exception {
+
+
         MyWindow window = new MyWindow("The Window");
         window.setVisible(true);
     }
