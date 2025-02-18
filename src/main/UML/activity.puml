@@ -1,0 +1,44 @@
+@startuml
+|User|
+start
+:Open Application;
+
+|#AntiqueWhite|GUI|
+:Display Login Screen;
+:Enter Username and Password;
+:Click Login Button;
+
+|#LightBlue|LoginController|
+:Validate Credentials;
+if (Valid) then (yes)
+    :Login Successful;
+    :Display Main Screen;
+else (no)
+    :Show Error Message;
+endif
+
+:Select Task Option;
+:Choose to Add, Assign, or Complete Task;
+
+if (Add Task) then (yes)
+    :Enter Task Details;
+    :Submit Task;
+    |#LightGreen|TaskController|
+    :Add Task to Database;
+    :Show Task Added Confirmation;
+elseif (Assign Task) then (yes)
+    :Select Task and User;
+    :Submit Assignment;
+    |#LightGreen|TaskController|
+    :Assign Task to User;
+    :Show Task Assigned Confirmation;
+elseif (Complete Task) then (yes)
+    :Select Task;
+    :Submit Completion;
+    |#LightGreen|TaskController|
+    :Update Task Status to Completed;
+    :Show Task Completed Confirmation;
+endif
+
+stop
+@enduml
