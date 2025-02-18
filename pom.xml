@@ -191,7 +191,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>no.ntnu.idatx1005.demo/no.ntnu.idatx1005.demo.Main</mainClass>
+                            <mainClass>no.ntnu.idatx1005.demo.Main</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
