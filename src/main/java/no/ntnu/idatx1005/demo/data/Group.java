@@ -1,6 +1,9 @@
 package no.ntnu.idatx1005.demo.data;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Random;
+import java.util.Set;
 
 /**
  * Data class for Group
@@ -14,20 +17,40 @@ import java.util.List;
  */
 public class Group {
 
+    private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private static final int CODE_LENGTH = 6;
+    private static Set<String> existingCodes = new HashSet<>();
+
     private int groupID;
     private String gourpName;
     private String gourpDescription;
     private String gourpInviteCode;
     private List<User> groupMembers;
     private List<Task> groupTasks;
+    private Random random;
 
+    /**
+     * Constructor for the Group class
+     * <p>
+     *     This constructor creates a new group with the given parameters.
+     *     The group invite code is generated automatically.
+     *     The group members and tasks are empty.
+     *     The group id is automatically generated.
+     * </p>
+     * @param groupID The id of the group
+     * @param gourpName The name of the group
+     * @param gourpDescription The description of the group
+     * @param groupMembers The members of the group
+     * @param groupTasks The tasks of the group
+     */
     public Group(int groupID, String gourpName, String gourpDescription, List<User> groupMembers, List<Task> groupTasks) {
         this.groupID = groupID;
         this.gourpName = gourpName;
         this.gourpDescription = gourpDescription;
-        this.gourpInviteCode = generateGourpInviteCode();
+        this.gourpInviteCode = generateGroupInviteCode();
         this.groupMembers = groupMembers;
         this.groupTasks = groupTasks;
+        this.random = new Random();
     }
 
     /**
@@ -97,8 +120,25 @@ public class Group {
     /**
      * Set the group invite code
      */
-    private String generateGourpInviteCode() {
-        return gourpInviteCode;
+    private String generateGroupInviteCode() {
+        getExistingCodes();
+        StringBuilder code;
+        do {
+            code = new StringBuilder(CODE_LENGTH);
+            for (int i = 0; i < CODE_LENGTH; i++) {
+                code.append(CHARACTERS.charAt(random.nextInt(CHARACTERS.length())));
+            }
+        } while (existingCodes.contains(code.toString()));
+        saveGroupInviteCode(code.toString());
+        return code.toString();
+    }
+
+    private void getExistingCodes() {
+        //TODO:  Get existing codes from database
+    }
+
+    private void saveGroupInviteCode(String code) {
+        //TODO: Save code to database
     }
 
     /**
