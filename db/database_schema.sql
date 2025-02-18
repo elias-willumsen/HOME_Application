@@ -29,7 +29,10 @@ create table group (
     id int primary key auto_increment,
     name varchar(255) not null,
     user_id int not null,
-    foreign key (user_id) references user(id)
+    task_id int not null,
+    invite_code varchar(255) not null,
+    foreign key (user_id) references user(id),
+    foreign key (task_id) references task(id)
 );
 
 create table settings (
