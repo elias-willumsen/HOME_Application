@@ -13,6 +13,13 @@ public class TaskManager {
     return this.tasks;
   }
 
+  /**
+   *  Method for finding a spesific users task
+   *  stored in a list.
+   * 
+   *  @param user A User object
+   *  @return A list with Task objects
+   */
   public List<Task> getUserTasks(User user) {
     List<Task> userTasks = this.tasks.stream()
     .filter(task -> task.getTaskUser().getUserId() == user.getUserId())
@@ -21,6 +28,14 @@ public class TaskManager {
   return userTasks;
   }
 
+  /**
+   *  A method for deleting a spesific task
+   * 
+   *  @param taskId
+   */
+  public void deleteTask(int taskId) {
+    this.tasks.removeIf(task -> task.getTaskId() == taskId);
+  }
 
 
 }
