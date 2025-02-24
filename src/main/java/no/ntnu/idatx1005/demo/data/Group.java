@@ -21,13 +21,13 @@ public class Group {
     private static final int CODE_LENGTH = 6;
     private static Set<String> existingCodes = new HashSet<>();
 
-    private int groupID;
-    private String gourpName;
-    private String gourpDescription;
-    private String gourpInviteCode;
+    private final int groupID;
+    private String groupName;
+    private String groupDescription;
+    private final String gourpInviteCode;
     private List<User> groupMembers;
     private List<Task> groupTasks;
-    private Random random;
+    private final Random random;
 
     /**
      * Constructor for the Group class
@@ -38,15 +38,15 @@ public class Group {
      *     The group id is automatically generated.
      * </p>
      * @param groupID The id of the group
-     * @param gourpName The name of the group
+     * @param groupName The name of the group
      * @param gourpDescription The description of the group
      * @param groupMembers The members of the group
      * @param groupTasks The tasks of the group
      */
-    public Group(int groupID, String gourpName, String gourpDescription, List<User> groupMembers, List<Task> groupTasks) {
+    public Group(int groupID, String groupName, String gourpDescription, List<User> groupMembers, List<Task> groupTasks) {
         this.groupID = groupID;
-        this.gourpName = gourpName;
-        this.gourpDescription = gourpDescription;
+        this.groupName = groupName;
+        this.groupDescription = gourpDescription;
         this.gourpInviteCode = generateGroupInviteCode();
         this.groupMembers = groupMembers;
         this.groupTasks = groupTasks;
@@ -65,16 +65,16 @@ public class Group {
      * Get the group name
      * @return The group name
      */
-    public String getGourpName() {
-        return gourpName;
+    public String getGroupName() {
+        return groupName;
     }
 
     /**
      * Get the group description
      * @return The group description
      */
-    public String getGourpDescription() {
-        return gourpDescription;
+    public String getGroupDescription() {
+        return groupDescription;
     }
 
     /**
@@ -103,26 +103,30 @@ public class Group {
 
     /**
      * Set the group name
-     * @param gourpName The group name
+     * @param groupName The group name
      */
-    public void setGourpName(String gourpName) {
-        this.gourpName = gourpName;
+    public void setGroupName(String groupName) {
+        this.groupName = groupName;
     }
 
     /**
      * Set the group description
-     * @param gourpDescription The group description
+     * @param groupDescription The group description
      */
-    public void setGourpDescription(String gourpDescription) {
-        this.gourpDescription = gourpDescription;
+    public void setGroupDescription(String groupDescription) {
+        this.groupDescription = groupDescription;
     }
 
     /**
      * Set the group invite code
+     * @return The group invite code
      */
     private String generateGroupInviteCode() {
         getExistingCodes();
         StringBuilder code;
+        if (random == null) {
+            throw new IllegalStateException("Random object not initialized");
+        }
         do {
             code = new StringBuilder(CODE_LENGTH);
             for (int i = 0; i < CODE_LENGTH; i++) {
