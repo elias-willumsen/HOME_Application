@@ -1,7 +1,14 @@
-no\ntnu\idatx1005\demo\data\User.class
 no\ntnu\idatx1005\demo\view\MyWindow.class
+no\ntnu\idatx1005\demo\data\Task.class
+no\ntnu\idatx1005\demo\data\Settings.class
+no\ntnu\idatx1005\demo\data\TaskManager.class
+no\ntnu\idatx1005\demo\data\User.class
 no\ntnu\idatx1005\demo\dao\UserDAO.class
+no\ntnu\idatx1005\demo\utils\ViewManager.class
+no\ntnu\idatx1005\demo\utils\Route.class
+no\ntnu\idatx1005\demo\dao\TaskDAO.class
 no\ntnu\idatx1005\demo\data\MyEntity.class
-no\ntnu\idatx1005\demo\MyApp.class
+no\ntnu\idatx1005\demo\Main.class
+no\ntnu\idatx1005\demo\data\Group.class
 no\ntnu\idatx1005\demo\dao\DBConnectionProvider.class
 no\ntnu\idatx1005\demo\repo\MyEntityRepo.class

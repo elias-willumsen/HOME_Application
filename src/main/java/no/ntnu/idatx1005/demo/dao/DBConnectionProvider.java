@@ -16,13 +16,13 @@ public class DBConnectionProvider {
     private static DBConnectionProvider databaseConnectionProvider;
 
     private static final String IP_TO_DB_SERVER = "127.0.0.1";
-    private static String DB_NAME = "myDB";
+    private static String DB_NAME = "idatt1005-team16-db";
     private static final String DB_USE_SSL = "?useSSL=false";
 
     public DBConnectionProvider() {
-        this.url = "jdbc:mysql://" + IP_TO_DB_SERVER + ":3307/" + DB_NAME + DB_USE_SSL;
-        this.username = "root";
-        this.password = "example";
+        this.url = "jdbc:mysql://" + IP_TO_DB_SERVER + ":3306/" + DB_NAME + DB_USE_SSL;
+        this.username = "user";
+        this.password = "password";
     }
 
     public DBConnectionProvider(String url, String username, String password) {
@@ -33,7 +33,7 @@ public class DBConnectionProvider {
 
     Connection getConnection() {
         try {
-            return DriverManager.getConnection(url, username, password);
+           return DriverManager.getConnection(url, username, password);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -54,6 +54,7 @@ public class DBConnectionProvider {
      * @param preparedStatement the preparedStatement to be closed
      * @param resultSet the resultSet to be closed
      */
+
     static void close(Connection connection, PreparedStatement preparedStatement, ResultSet resultSet) {
         if (resultSet != null) {
             try {
