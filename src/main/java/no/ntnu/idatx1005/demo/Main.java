@@ -1,32 +1,31 @@
 package no.ntnu.idatx1005.demo;
 
 import javafx.application.Application;
-import no.ntnu.idatx1005.demo.utils.ViewManager;
-import no.ntnu.idatx1005.demo.view.MyWindow;
-
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import java.util.logging.Logger;
 
-/**
- * Use this class to start the application
- * @author nilstes
- */
 public class Main extends Application {
 
-    private static Logger logger = Logger.getLogger(Main.class.getName());
-    /**
-     * Main method for my application
-     */
-    public static void main(String[] args) throws Exception {
-        logger.info("Starting application");
-        launch(args);
-   }
+  private static final Logger logger = Logger.getLogger(Main.class.getName());
 
-    @Override
-    public void start(javafx.stage.Stage primaryStage) throws Exception {
-        Logger.getLogger(Main.class.getName()).info("Starting JavaFX application");
-        ViewManager viewManager = new ViewManager(primaryStage);
+  public static void main(String[] args) {
+    logger.info("Starting application");
+    launch(args);
+  }
 
-        MyWindow window = new MyWindow("The Window");
-        window.setVisible(true);
-    }
+  @Override
+  public void start(Stage primaryStage) throws Exception {
+    logger.info("Starting JavaFX application");
+
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Home.fxml"));
+    Parent root = loader.load();
+
+    Scene scene = new Scene(root, 800, 600);
+    primaryStage.setTitle("H.O.M.E. Project");
+    primaryStage.setScene(scene);
+    primaryStage.show();
+  }
 }
