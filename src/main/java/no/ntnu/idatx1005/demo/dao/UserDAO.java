@@ -293,12 +293,11 @@ public class UserDAO {
             resultSet = preparedStatement.executeQuery();
             if(resultSet.next()) {
                 String username = resultSet.getString("username");
-                String password = resultSet.getString("password");
-                byte[] salt = resultSet.getBytes("salt");
-                
-                if(user.getUsername().equals(username) && user.getPassword().equals(password)) {
-                    return true;
-                }
+                String hashedPassword = resultSet.getString("password");                
+    
+                if(hashPassword(user.getPassword(), user.getSalt()).equals(hashedPassword) && user.getUsername().equals(username)) {
+                  return true;
+                } 
             };
         } catch (SQLException e) {
             e.printStackTrace();
