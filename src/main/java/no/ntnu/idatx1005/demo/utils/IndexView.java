@@ -1,0 +1,107 @@
+package no.ntnu.idatx1005.demo.utils;
+
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+
+/**
+ * The IndexView class represents the main layout for the application.
+ */
+public class IndexView {
+
+    private final ViewManager viewManager;
+    private VBox sidebar;
+    private BorderPane root;
+
+    /**
+     * Constructor for IndexView.
+     *
+     * @param viewManager The ViewManager handling scene transitions.
+     */
+    public IndexView(ViewManager viewManager) {
+        this.viewManager = viewManager;
+        this.root = createIndexView(); // Initialize root here
+    }
+
+    /**
+     * Creates the index view layout.
+     *
+     * @return A new BorderPane containing the index layout.
+     */
+    public BorderPane createIndexView() {
+        BorderPane root = new BorderPane();
+        root.getStyleClass().add("root");
+
+        // Top Header
+        ToggleButton toggleSidebarButton = new ToggleButton("☰");
+        toggleSidebarButton.setOnAction(event -> {
+            if (toggleSidebarButton.isSelected()) {
+                root.setLeft(null);
+            } else {
+                root.setLeft(sidebar);
+            }
+        });
+
+        Label titleLabel = new Label("H.O.M.E");
+        titleLabel.getStyleClass().add("header-label");
+
+        BorderPane header = new BorderPane();
+        header.setLeft(toggleSidebarButton);
+        header.setCenter(titleLabel);
+        header.getStyleClass().add("header");
+
+        // Sidebar with Buttons
+        sidebar = new VBox(10);
+        sidebar.getStyleClass().add("sidebar");
+
+        Button addTaskButton = new Button("Add Task");
+        addTaskButton.setOnAction(event -> viewManager.setView(Route.EDIT_TASK));
+        Button viewTasksButton = new Button("Home");
+        viewTasksButton.setOnAction(event -> viewManager.setView(Route.TASKS));
+        Button settingsButton = new Button("Settings");
+        settingsButton.setOnAction(event -> viewManager.setView(Route.SETTINGS));
+        Button addMemberButton = new Button("Add Member");
+
+        styleButton(addTaskButton);
+        styleButton(viewTasksButton);
+        styleButton(settingsButton);
+        styleButton(addMemberButton);
+
+        sidebar.getChildren().addAll(addTaskButton, viewTasksButton, settingsButton, addMemberButton);
+
+        root.setTop(header);
+        root.setLeft(sidebar);
+
+        return root;
+    }
+
+    /**
+     * Sets the center content of the root layout.
+     *
+     * @param content The content to set in the center.
+     */
+    public void setCenterContent(Node content) {
+        root.setCenter(content);
+    }
+
+    /**
+     * Gets the root layout.
+     *
+     * @return The root BorderPane.
+     */
+    public BorderPane getRoot() {
+        return root;
+    }
+
+    /**
+     * Styles a button to look nice.
+     *
+     * @param button The button to style.
+     */
+    private void styleButton(Button button) {
+        button.getStyleClass().add("button");
+    }
+}
