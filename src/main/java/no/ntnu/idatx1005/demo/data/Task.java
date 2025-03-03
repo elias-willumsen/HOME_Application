@@ -9,7 +9,7 @@ import java.util.Date;
  *
  */
 public class Task {
-    private final int taskId;
+    private int taskId;
     private String taskName;
     private String taskDescription;
     private boolean taskStatus;
@@ -19,6 +19,8 @@ public class Task {
     private Date dueDate;
     private boolean isRecurring;
     private int recurrenceInterval;
+
+    public Task(){}
 
     /**
      * Constructor for the Task class
@@ -53,6 +55,14 @@ public class Task {
      */
     public int getTaskId() {
         return taskId;
+    }
+
+    /**
+     *  Set the TaskId.
+     * @param id The task id
+     */
+    public void setTaskId(int id) {
+        this.taskId = id;
     }
 
     /**
