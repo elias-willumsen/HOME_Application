@@ -7,6 +7,15 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.security.spec.InvalidKeySpecException;
+import java.util.Base64;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+import javax.management.InvalidApplicationException;
+
+import javafx.scene.Scene;
 
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 import no.ntnu.idatx1005.demo.data.User;
@@ -188,7 +197,10 @@ public class UserDAO {
      * @return a random salt
      */
     public byte[] generateSalt() {
-        return null;
+      SecureRandom random = new SecureRandom();
+      byte[] salt = new byte[6];
+      random.nextBytes(salt);
+      return salt;
     }
 
     /**
@@ -198,6 +210,18 @@ public class UserDAO {
      * @return hashedPassword, null if unsuccessful
      */
     public String hashPassword(String password, byte[] salt) {
+        try {
+            int interations = 65536; //Number of times the password is hased
+            int keyLength = 256; //bit lenght of hash
+
+            PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, interations, keyLength);
+            SecretKeyFactory skf = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+            byte[] hash = skf.generateSecret(spec).getEncoded();
+            return Base64.getEncoder().encodeToString(hash);
+        }catch (NoSuchAlgorithmException | InvalidKeySpecException e){
+            System.out.println("Caught exception: " + e.getClass().getSimpleName());
+            e.printStackTrace();
+        }
         return null;
     }
 
@@ -254,6 +278,32 @@ public class UserDAO {
 
         } finally {
             close(connection, preparedStatement, null);
+        }
+        return false;
+    }
+
+    public boolean verifyLogin(User user) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM user WHERE userId = ?");
+            preparedStatement.setInt(1, user.getUserId());
+            resultSet = preparedStatement.executeQuery();
+            if(resultSet.next()) {
+                String username = resultSet.getString("username");
+                String password = resultSet.getString("password");
+                byte[] salt = resultSet.getBytes("salt");
+                
+                if(user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                    return true;
+                }
+            };
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }finally {
+            close(connection, preparedStatement, resultSet);
         }
         return false;
     }
