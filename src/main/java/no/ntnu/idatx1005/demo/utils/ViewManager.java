@@ -2,42 +2,79 @@ package no.ntnu.idatx1005.demo.utils;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
+import java.util.logging.Logger;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * The ViewManager class is responsible for managing views in the application.
+ */
 public class ViewManager {
+    private static final Logger logger = Logger.getLogger(ViewManager.class.getName());
     private final Stage stage;
-    private final Map<Route, Scene> views = new HashMap<>();
+    private final Map<Route, Supplier<Parent>> viewSuppliers = new HashMap<>();
+    private Parent homeRoot;
+    private IndexView indexView;
 
+    /**
+     * Constructor for the ViewManager.
+     *
+     * @param stage The main application stage.
+     */
     public ViewManager(Stage stage) {
         this.stage = stage;
+        this.indexView = new IndexView(this);
+        initializeViews();
     }
 
-    public void addView(Route route, Scene view) {
-        views.put(route, view);
+    /**
+     * Registers view suppliers to create views only when needed.
+     */
+    private void initializeViews() {
+        viewSuppliers.put(Route.LOGIN, new LoginView(this)::createLoginView);
+        viewSuppliers.put(Route.TASKS, new TasksView(this)::createTasksView);
+        viewSuppliers.put(Route.HOME, this::getOrCreateIndexView);
+        viewSuppliers.put(Route.SETTINGS, new SettingsView(this)::createSettingsView);
+        viewSuppliers.put(Route.EDIT_TASK, new EditTaskView(this)::createEditTaskView);
     }
 
-    public void removeView(Route route) {
-        views.remove(route);
-    }
-
+    /**
+     * Sets the active view.
+     *
+     * @param route The route to navigate to.
+     */
     public void setView(Route route) {
-        Scene scene = views.get(route);
-        if (scene != null) {
-            stage.setScene(scene);
-            stage.setTitle("H.O.M.E - " + route.toString());
+        logger.info("Setting view for route: " + route);
+        Parent view = viewSuppliers.get(route).get();
+        if (view != null) {
+            if (route == Route.LOGIN) {
+                Scene scene = new Scene(view, 800, 600);
+                scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+                stage.setScene(scene);
+            } else {
+                indexView.setCenterContent(view);
+                Scene scene = new Scene(indexView.getRoot(), 800, 600);
+                scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+                stage.setScene(scene);
+            }
+            stage.setTitle("H.O.M.E - " + route);
+            logger.info("View set successfully for route: " + route);
         } else {
+            logger.severe("View not found for route: %s" + route);
             throw new IllegalArgumentException("View not found for route: " + route);
         }
     }
 
-    public Route getCurrentView() {
-        Scene currentScene = stage.getScene();
-        for (Map.Entry<Route, Scene> entry : views.entrySet()) {
-            if (entry.getValue().equals(currentScene)) {
-                return entry.getKey();
-            }
+    /**
+     * Returns an existing HomeView or creates it if it does not exist.
+     */
+    private Parent getOrCreateIndexView() {
+        if (homeRoot == null) {
+            indexView = new IndexView(this);
+            homeRoot = indexView.createIndexView();
         }
-        return null;
+        return homeRoot;
     }
 }
