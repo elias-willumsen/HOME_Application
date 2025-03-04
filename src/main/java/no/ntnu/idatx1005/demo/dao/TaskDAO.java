@@ -66,6 +66,32 @@ public class TaskDAO {
     }
 
     /**
+     *  Method for deleting task from DAO.
+     * 
+     * @param task task object
+     * @return true if seccessful, false if not
+     */
+    public boolean deleteTask(Task task) {
+      Connection connection = null;
+      PreparedStatement preparedStatement = null;
+      try {
+        connection = connectionProvider.getConnection();
+        preparedStatement = connection.prepareStatement("DELETE FROM task WHERE taskId= ?");
+        preparedStatement.setInt(1, task.getTaskId());
+        int result = preparedStatement.executeUpdate();
+        
+        if(result == 1) {
+          return true;
+        }
+      } catch (SQLException e) {
+        e.printStackTrace();
+      } finally {
+        close(connection, preparedStatement, null);
+      }
+      return false;
+    }
+
+    /**
      *  Returns a Task object for given taskId.
      * 
      *  @param taskId taskId as int
@@ -199,7 +225,7 @@ public class TaskDAO {
      * @param taskDifficulty Task difficulty int
      * @param estimatedTime Task time limit int
      * @param taskUser Task user int
-     * @param duDate task do date Date
+     * @param duoDate task do date Date
      * @param isRecurring Task recurring boolean
      * @param recurrenceInterval Task recurrence interval int
      * @param taskId task id int
@@ -207,7 +233,7 @@ public class TaskDAO {
      */
     public boolean editTask(String taskName, String taskDescription, 
     boolean taskStatus, int taskDifficulty, int estimatedTime,
-    int taskUser, Date duDate, boolean isRecurring, int recurrenceInterval, int taskId) {
+    int taskUser, Date duoDate, boolean isRecurring, int recurrenceInterval, int taskId) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
 
@@ -219,7 +245,7 @@ public class TaskDAO {
         if (taskDifficulty > 0) updateList.add("taskDifficulty= ?");
         if (estimatedTime > 0) updateList.add("estimatedTime");
         if (taskUser > 0) updateList.add("taskUser= ?");
-        if (duDate != null) updateList.add("duDate= ?");
+        if (duoDate != null) updateList.add("duoDate= ?");
         if (recurrenceInterval > 0) updateList.add("recurrenceInterval");
         updateList.add("taskStatus= ?");
         updateList.add("isRecurring= ?");
@@ -235,7 +261,7 @@ public class TaskDAO {
             if (taskDifficulty > 0) preparedStatement.setInt(index++, taskDifficulty);
             if (estimatedTime > 0) preparedStatement.setInt(index++, estimatedTime);
             if (taskUser > 0) preparedStatement.setInt(index++, taskUser);
-            if (duDate != null) preparedStatement.setDate(index++, new java.sql.Date(duDate.getTime()));
+            if (duoDate != null) preparedStatement.setDate(index++, new java.sql.Date(duoDate.getTime()));
             if (recurrenceInterval > 0) preparedStatement.setInt(index++, recurrenceInterval);
             preparedStatement.setBoolean(index++, taskStatus);
             preparedStatement.setBoolean(index++, isRecurring);
