@@ -34,7 +34,7 @@ public class TaskElement extends VBox {
             HBox taskItem = new HBox(10);
             Label taskNameLabel = new Label(task.getTaskName());
             Label taskDescriptionLabel = new Label(task.getTaskDescription());
-            Label dueDateLabel = new Label(new SimpleDateFormat("yyyy-MM-dd").format(task.getDueDate()));
+            Label dueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
             CheckBox doneCheckBox = new CheckBox("");
             doneCheckBox.setSelected(task.getTaskStatus());
             doneCheckBox.setOnAction(event -> {
