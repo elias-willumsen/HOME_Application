@@ -284,6 +284,32 @@ public class UserDAO {
     }
 
     /**
+     *  Method for deleteing user for table
+     * 
+     * @param user user object
+     * @return true if seccessful, false if not
+     */
+    public boolean deleteUser(User user) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("DELETE FROM user WHERE userId= ?");
+            preparedStatement.setInt(1, user.getUserId());
+            int result = preparedStatement.executeUpdate();
+
+            if(result == 1) {
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, null);
+        }
+      return false;
+    }
+
+    /**
      *  Method that verifys if the user exists in the Database,
      *  and checks if the password and username is equal.
      * 
