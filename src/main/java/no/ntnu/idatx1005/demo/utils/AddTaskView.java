@@ -9,8 +9,6 @@ import no.ntnu.idatx1005.demo.data.Task;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZoneId;
-import java.util.Date;
 
 /**
  * The AddTaskView class represents the add task screen of the application.

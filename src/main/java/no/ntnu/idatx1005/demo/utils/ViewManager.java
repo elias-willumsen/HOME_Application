@@ -117,7 +117,6 @@ public class ViewManager {
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
                 stage.setScene(scene);
             } else {
-
                 IndexView newIndexView = new IndexView(this);
                 newIndexView.setCenterContent(view);
                 Scene scene = new Scene(newIndexView.getRoot(), 800, 600);
