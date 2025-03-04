@@ -69,10 +69,18 @@ public class TasksView {
 
         // Create dummy data
         User user = new User(1, "John Doe", "john.doe@example.com", new byte[0]);
+        User user2 = new User(2, "Trym Doe", "ads", new byte[0]);
+        User user3 = new User(3, "Elias Doe", "ads", new byte[0]);
         List<Task> tasks = Arrays.asList(
-                new Task(1, "Task 1", "Description 1", false, 3, 60, new Date(), false, 0, user),
-                new Task(2, "Task 2", "Description 2", true, 2, 30, new Date(), false, 0, user),
-                new Task(3, "Task 3", "Description 3", false, 1, 15, new Date(), false, 0,user)
+                new Task(1, "Clean kitchen", "Go clean kitchen please.", false, 3, 60, new Date(), true, 7, user),
+                new Task(2, "clean TV", "Help me", true, 2, 30, new Date(), true, 7, user),
+                new Task(3, "Clean room", "Clean the living room.", false, 1, 15, new Date(), false, 0,user),
+                new Task(4, "Go shopping", "Go shopping for food.", true, 1, 15, new Date(), false, 0, user2),
+                new Task(5, "Wash toilet", "Wash toilet, and shower.", false, 2, 30, new Date(), false, 0, user2),
+                new Task(6, "Create darkmode", "Create darmode please.", true, 3, 60, new Date(), false, 0, user3),
+                new Task(7, "Database working?", "Make database functionallity.", false, 1, 15, new Date(), false, 0, user3),
+                new Task(8, "Vacumm the ceiling", "duh", true, 2, 30, new Date(), false, 0, user),
+                new Task(9, "Joe", "Mama", false, 3, 60, new Date(), false, 0, user)
         );
 
         // TODO: Implement getting tasks for the current week
