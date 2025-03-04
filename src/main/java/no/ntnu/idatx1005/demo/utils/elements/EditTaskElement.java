@@ -7,6 +7,8 @@ import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.utils.Route;
 import no.ntnu.idatx1005.demo.utils.ViewManager;
 
+import java.text.SimpleDateFormat;
+
 public class EditTaskElement extends HBox {
     private final Task task;
     private final ViewManager viewManager;
@@ -21,7 +23,7 @@ public class EditTaskElement extends HBox {
         Label taskDescriptionLabel = new Label(task.getTaskDescription());
         taskDescriptionLabel.getStyleClass().add("task-description");
 
-        Label taskDueDateLabel = new Label(task.getDueDate().toString());
+        Label taskDueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
         taskDueDateLabel.getStyleClass().add("task-due-date");
 
         Button editButton = new Button("Edit");
