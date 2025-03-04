@@ -3,6 +3,7 @@ no/ntnu/idatx1005/demo/dao/SettingsDAO.class
 no/ntnu/idatx1005/demo/utils/ViewManager.class
 no/ntnu/idatx1005/demo/utils/TasksView.class
 no/ntnu/idatx1005/demo/data/TaskManager.class
+no/ntnu/idatx1005/demo/data/DataProvider.class
 no/ntnu/idatx1005/demo/utils/Route.class
 no/ntnu/idatx1005/demo/utils/AddTaskView.class
 no/ntnu/idatx1005/demo/utils/ManageTaskView.class

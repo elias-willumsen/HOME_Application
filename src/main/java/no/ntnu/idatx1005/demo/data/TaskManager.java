@@ -21,11 +21,9 @@ public class TaskManager {
    *  @return A list with Task objects
    */
   public List<Task> getUserTasks(User user) {
-    List<Task> userTasks = this.tasks.stream()
+    return this.tasks.stream()
     .filter(task -> task.getTaskUser().getUserId() == user.getUserId())
     .collect(Collectors.toList());
-
-  return userTasks;
   }
 
   /**
