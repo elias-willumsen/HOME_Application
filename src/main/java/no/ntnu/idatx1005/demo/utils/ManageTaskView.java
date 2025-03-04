@@ -4,14 +4,16 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
-import no.ntnu.idatx1005.demo.data.User;
 import no.ntnu.idatx1005.demo.utils.elements.EditTaskElement;
 
-import java.util.Arrays;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ManageTaskView {
 
@@ -40,8 +42,14 @@ public class ManageTaskView {
         sortDropdown.setValue("Sort by Name");
         sortDropdown.setOnAction(event -> sortTasks(sortDropdown.getValue()));
 
-        HBox header = new HBox(10, addTaskButton, sortDropdown);
+        ComboBox<String> filterDropdown = new ComboBox<>();
+        filterDropdown.getItems().addAll("All Tasks", "Overdue Tasks", "Tasks This Week", "Recurring Tasks", "Non-Recurring Tasks");
+        filterDropdown.setValue("All Tasks");
+        filterDropdown.setOnAction(event -> filterTasks(filterDropdown.getValue()));
+
+        HBox header = new HBox(10, addTaskButton, sortDropdown, filterDropdown);
         HBox.setHgrow(sortDropdown, Priority.ALWAYS);
+        HBox.setHgrow(filterDropdown, Priority.ALWAYS);
 
         taskList = new VBox(10);
         updateTaskList();
@@ -55,18 +63,15 @@ public class ManageTaskView {
     }
 
     private void setTasks() {
-        User user = new User(1, "John Doe", "john.doe@example.com", new byte[0]);
-        this.tasks = Arrays.asList(
-                new Task(1, "Task 1", "Description 1", false, 3, 60, new Date(), false, 0, user),
-                new Task(2, "Task 2", "Description 2", true, 2, 30, new Date(), false, 0, user),
-                new Task(3, "Task 3", "Description 3", false, 1, 15, new Date(), false, 0, user)
-        );
+        this.tasks = DataProvider.getTasks();
     }
 
     private void updateTaskList() {
         taskList.getChildren().clear();
         for (Task task : tasks) {
             EditTaskElement taskElement = new EditTaskElement(task, viewManager);
+            Button editButton = new Button("Edit");
+            taskElement.getChildren().add(editButton);
             taskList.getChildren().add(taskElement);
         }
     }
@@ -76,19 +81,53 @@ public class ManageTaskView {
             case "Sort by Name":
                 tasks = tasks.stream()
                         .sorted(Comparator.comparing(Task::getTaskName))
-                        .toList();
+                        .collect(Collectors.toList());
                 break;
             case "Sort by Date":
                 tasks = tasks.stream()
                         .sorted(Comparator.comparing(Task::getDueDate))
-                        .toList();
+                        .collect(Collectors.toList());
                 break;
             case "Sort by Status":
                 tasks = tasks.stream()
                         .sorted(Comparator.comparing(Task::getTaskStatus))
-                        .toList();
+                        .collect(Collectors.toList());
                 break;
             default:
+                break;
+        }
+        updateTaskList();
+    }
+
+    private void filterTasks(String filter) {
+        switch (filter) {
+            case "Overdue Tasks":
+                tasks = DataProvider.getTasks().stream()
+                        .filter(task -> task.getDueDate().before(new Date()) && !task.getTaskStatus())
+                        .collect(Collectors.toList());
+                break;
+            case "Tasks This Week":
+                tasks = DataProvider.getTasks().stream()
+                        .filter(task -> {
+                            LocalDate now = LocalDate.now();
+                            LocalDate dueDate = task.getDueDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                            return dueDate.isAfter(now.minusDays(now.getDayOfWeek().getValue())) &&
+                                    dueDate.isBefore(now.plusDays(7 - now.getDayOfWeek().getValue()));
+                        })
+                        .collect(Collectors.toList());
+                break;
+            case "Recurring Tasks":
+                tasks = DataProvider.getTasks().stream()
+                        .filter(Task::getIsRecurring)
+                        .collect(Collectors.toList());
+                break;
+            case "Non-Recurring Tasks":
+                tasks = DataProvider.getTasks().stream()
+                        .filter(task -> !task.getIsRecurring())
+                        .collect(Collectors.toList());
+                break;
+            default:
+                tasks = DataProvider.getTasks();
                 break;
         }
         updateTaskList();

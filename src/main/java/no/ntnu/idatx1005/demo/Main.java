@@ -2,6 +2,7 @@ package no.ntnu.idatx1005.demo;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.utils.ViewManager;
 import no.ntnu.idatx1005.demo.utils.Route;
 
@@ -13,6 +14,11 @@ public class Main extends Application {
   @Override
   public void start(Stage primaryStage) {
     logger.info("Starting JavaFX application");
+
+    DataProvider.loadData();
+    logger.info("Loaded data");
+
+    primaryStage.setTitle("H.O.M.E");
     ViewManager viewManager = new ViewManager(primaryStage);
     viewManager.setView(Route.LOGIN);
     primaryStage.show();
