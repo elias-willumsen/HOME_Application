@@ -1,10 +1,14 @@
 package no.ntnu.idatx1005.demo.dao;
 
+import java.util.Date;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+
 import no.ntnu.idatx1005.demo.data.Task;
+import no.ntnu.idatx1005.demo.dao.UserDAO;
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 /**
  * Data access object for Task
@@ -16,42 +20,131 @@ public class TaskDAO {
     public TaskDAO(DBConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
     }
-    /*
-    public Task addTask(Task task) {
+    
+    /**
+     *  Adds task to database.
+     * 
+     * @param task Task object
+     * @return true if user is added, false if not
+     */
+    public boolean addTask(Task task) {
         Connection connection = null;
         PreparedStatement praparedStatement = null;
         ResultSet resultSet = null;
-        Task TaskFromDb;
+        Task taskFromDb = getTaskByTaskName(task.getTaskName());
+        if(taskFromDb == null) {
+            try {
+                connection = connectionProvider.getConnection();
+                
+                praparedStatement = connection.prepareStatement
+                ("INSERT INTO task (taskName, taskDescription, taskStatus, taskDifficulty, estimatedTime, dueDate, isRecurring, recurrenceInterval, taskUser) " + 
+                "Values (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+                praparedStatement.setString(1, task.getTaskName());
+                praparedStatement.setString(2, task.getTaskDescription());
+                praparedStatement.setBoolean(3, task.getTaskStatus());
+                praparedStatement.setInt(4, task.getTaskDifficulty());
+                praparedStatement.setInt(5, task.getEstimatedTime());
+                praparedStatement.setDate(6, new java.sql.Date(task.getDueDate().getTime()));
+                praparedStatement.setBoolean(7, task.getIsRecurring());
+                praparedStatement.setInt(8, task.getRecurrenceInterval());
+                praparedStatement.setInt(9, task.getTaskUser().getUserId());
+                int result = praparedStatement.executeUpdate();
+
+                if (result == 1) {
+                    resultSet = praparedStatement.getGeneratedKeys();
+                    if(resultSet.next()) task.setTaskId(resultSet.getInt(1));
+                    return true;
+                }
+            } catch(SQLException e) {
+                e.printStackTrace();
+            } finally {
+                close(connection, praparedStatement, resultSet);
+            }
+        } 
+        return false;
     }
-    */
     
+
+    /**
+     *  Returns a Task object for given taskId.
+     * 
+     *  @param taskId taskId as int
+     *  @return requested task object if found, null if not found
+     */
+    private Task getTaskById(int taskId) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        Task task = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE taskId=?");
+            preparedStatement.setInt(1, taskId);
+            resultSet = preparedStatement.executeQuery();
+            task = getTaskFromResultSet(resultSet);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return task;
+    }
+
+    /**
+     *  Returns a Task object for given taskName.
+     * 
+     * @param taskName taskName as String
+     * @return requested task object if found, null if not found
+     */
+    public Task getTaskByTaskName(String taskName) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        Task task = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE taskName=?");
+            preparedStatement.setString(1, taskName);
+            resultSet = preparedStatement.executeQuery();
+            task = getTaskFromResultSet(resultSet);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return task;
+    }
+
+    /**
+     *  Method that gets a Task object from a Resultset.
+     * 
+     *  @param resultSet Result with the user
+     *  @return User object, or null if unseccesful
+     */
     private Task getTaskFromResultSet(ResultSet resultSet) {
         Task task = null;
+        UserDAO user = new UserDAO();
         try {
             if(resultSet.next()) {
                 task = new Task();
                 task.setTaskId(resultSet.getInt("taskId"));
-                /*
-                 * this.taskId = taskId;
-                    this.taskName = taskName;
-                    this.taskDescription = taskDescription;
-                    this.taskStatus = taskStatus;
-                    this.taskDifficulty = taskDifficulty;
-                    this.estimatedTime = estimatedTime;
-                    this.dueDate = dueDate;
-                    this.isRecurring = isRecurring;
-                    this.recurrenceInterval = recurrenceInterval;
-                    this.taskUser = taskUser;
-                 */
-
+                task.setTaskName(resultSet.getString("taskName"));
+                task.setTaskDescription(resultSet.getString("taskDescription"));
+                task.setTaskStatus(resultSet.getBoolean("taskStatus"));
+                task.setTaskDifficulty(resultSet.getInt("taskDifficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimatedTime"));
+                task.setDueDate(resultSet.getDate("dueDate"));
+                task.setIsRecurring(resultSet.getBoolean("isRecurring"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrenceInterval"));
+                task.setTaskUser(user.publicGetUserById(resultSet.getInt("taskUser")));
+                
             }
-            return task;
         }catch (SQLException e) {
             e.printStackTrace();
         } 
         finally {
             close(null, null, resultSet);
         }
-        return null;
+        return task;
     }
 }
