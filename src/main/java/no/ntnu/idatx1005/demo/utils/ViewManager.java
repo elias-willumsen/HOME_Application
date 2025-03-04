@@ -112,18 +112,15 @@ public class ViewManager {
         logger.info("Setting view for route: " + route);
         Parent view = viewSuppliers.get(route).get();
         if (view != null) {
-            if (stage.getScene() != null && stage.getScene().getRoot() == view) {
-                logger.warning("View is already in use, skipping reassignment.");
-                return;
-            }
-
             if (route == Route.LOGIN) {
                 Scene scene = new Scene(view, 800, 600);
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
                 stage.setScene(scene);
             } else {
-                indexView.setCenterContent(view);
-                Scene scene = new Scene(indexView.getRoot(), 800, 600);
+
+                IndexView newIndexView = new IndexView(this);
+                newIndexView.setCenterContent(view);
+                Scene scene = new Scene(newIndexView.getRoot(), 800, 600);
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
                 stage.setScene(scene);
             }
