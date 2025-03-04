@@ -91,6 +91,45 @@ public class TaskDAO {
     }
 
     /**
+     *  Returns a list of all registered tasks.
+     * 
+     *  @return List of Tasks 
+     */
+    public ArrayList<Task> getTasks() {
+        ArrayList<Task> tasks = new ArrayList<>();
+        PreparedStatement preparedStatement = null;
+        Connection connection = null;
+        ResultSet resultSet = null;
+        UserDAO user = new UserDAO();
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task");
+            resultSet = preparedStatement.executeQuery();
+            
+            Task task;
+            while (resultSet.next()) {
+                task = new Task();
+                task.setTaskId(resultSet.getInt("taskId"));
+                task.setTaskName(resultSet.getString("taskName"));
+                task.setTaskDescription(resultSet.getString("taskDescription"));
+                task.setTaskStatus(resultSet.getBoolean("taskStatus"));
+                task.setTaskDifficulty(resultSet.getInt("taskDifficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimatedTime"));
+                task.setDueDate(resultSet.getDate("dueDate"));
+                task.setIsRecurring(resultSet.getBoolean("isRecurring"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrenceInterval"));
+                task.setTaskUser(user.publicGetUserById(resultSet.getInt("taskUser")));
+                tasks.add(task);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return tasks;
+    }
+
+    /**
      *  Returns a Task object for given taskName.
      * 
      * @param taskName taskName as String
@@ -148,39 +187,7 @@ public class TaskDAO {
         return task;
     }
 
-    /**
-     *  Method that edits taskName in DAO.
-     * 
-     * @param newTaskName New Task name String
-     * @param task Task object
-     * @return true if successful
-     */
-    public boolean editTaskName(String newTaskName, Task task) {
-        if(newTaskName == null || newTaskName.isEmpty()) {
-            return false;
-        }
-        Connection connection = null;
-        PreparedStatement preparedStatement = null;
-        try {
-          connection = connectionProvider.getConnection();
-          preparedStatement = connection.prepareStatement
-          ("UPDATE task SET taskName= ? WHERE taskId= ?");
-          preparedStatement.setString(1, newTaskName);
-          preparedStatement.setInt(2, task.getTaskId());
-          int result = preparedStatement.executeUpdate();
-          
-          if (result == 1) {
-            task.setTaskName(newTaskName);
-            return true;
-          }
-
-        } catch(SQLException e) {
-            e.printStackTrace();
-        } finally {
-            close(connection, preparedStatement, null);
-        }
-        return false;
-    }
+    
 
     /**
      *  Edits the task Table.
