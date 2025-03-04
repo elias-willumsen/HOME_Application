@@ -31,6 +31,7 @@ public class UserDAO {
         this.connectionProvider = connectionProvider;
     }
 
+    public UserDAO(){}
     /**
      * Returns a List of all registered users
      * @return List of Users
@@ -282,6 +283,13 @@ public class UserDAO {
         return false;
     }
 
+    /**
+     *  Method that verifys if the user exists in the Database,
+     *  and checks if the password and username is equal.
+     * 
+     * @param user User object
+     * @return true if password and username is equal, false if not
+     */
     public boolean verifyLogin(User user) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
@@ -305,6 +313,10 @@ public class UserDAO {
             close(connection, preparedStatement, resultSet);
         }
         return false;
+    }
+
+    public User publicGetUserById(int id) {
+        return getUserById(id);
     }
 }
 
