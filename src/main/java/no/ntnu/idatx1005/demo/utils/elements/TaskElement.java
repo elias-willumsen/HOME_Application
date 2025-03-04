@@ -6,56 +6,119 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import no.ntnu.idatx1005.demo.data.Task;
+import no.ntnu.idatx1005.demo.data.User;
 
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class TaskElement extends VBox {
-    private final Label personNameLabel;
-    private final ProgressBar progressBar;
+    private final ProgressBar globalProgressBar;
     private final List<Task> tasks;
-    private final TitledPane titledPane;
+    private final ScrollPane scrollPane;
 
-    public TaskElement(String personName, List<Task> tasks) {
+    public TaskElement(List<Task> tasks) {
         this.tasks = tasks;
 
-        personNameLabel = new Label(personName);
-        progressBar = new ProgressBar(0);
-
-        updateProgressBar();
-
-        HBox header = new HBox(10, personNameLabel, progressBar);
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        header.getChildren().add(spacer);
+        globalProgressBar = new ProgressBar(0);
+        updateGlobalProgressBar();
 
         VBox taskList = new VBox(10);
-        for (Task task : tasks) {
-            HBox taskItem = new HBox(10);
-            Label taskNameLabel = new Label(task.getTaskName());
-            Label taskDescriptionLabel = new Label(task.getTaskDescription());
-            Label dueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
-            CheckBox doneCheckBox = new CheckBox("");
-            doneCheckBox.setSelected(task.getTaskStatus());
-            doneCheckBox.setOnAction(event -> {
-                task.setTaskStatus(doneCheckBox.isSelected());
-                updateProgressBar();
-            });
+        taskList.getStyleClass().add("task-element");
 
-            taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, dueDateLabel, doneCheckBox);
-            taskList.getChildren().add(taskItem);
+        Label globalProgressLabel = new Label("Overall Progress");
+        HBox globalProgressBox = new HBox(10, globalProgressLabel, globalProgressBar);
+        taskList.getChildren().add(globalProgressBox);
+
+        Map<User, List<Task>> tasksByUser = tasks.stream().collect(Collectors.groupingBy(Task::getTaskUser));
+
+        for (Map.Entry<User, List<Task>> entry : tasksByUser.entrySet()) {
+            String userName = entry.getKey().getUsername();
+            List<Task> userTasks = entry.getValue();
+
+            ProgressBar userProgressBar = new ProgressBar(0);
+            updateUserProgressBar(userProgressBar, userTasks);
+
+            Label userNameLabel = new Label(userName);
+            userNameLabel.getStyleClass().add("task-header");
+            HBox header = new HBox(10, userNameLabel, userProgressBar);
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);
+            header.getChildren().add(spacer);
+
+            VBox userTaskList = new VBox(10);
+            for (Task task : userTasks) {
+                HBox taskItem = new HBox(10);
+                taskItem.getStyleClass().add("task-item");
+
+                Label taskNameLabel = new Label(task.getTaskName());
+                taskNameLabel.getStyleClass().add("task-name");
+
+                Label taskDescriptionLabel = new Label(task.getTaskDescription());
+                taskDescriptionLabel.getStyleClass().add("task-description");
+
+                Label dueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
+                dueDateLabel.getStyleClass().add("task-due-date");
+
+                Label countdownLabel = new Label(getCountdown(task.getDueDate()));
+                countdownLabel.getStyleClass().add("task-countdown");
+
+                CheckBox doneCheckBox = new CheckBox("");
+                doneCheckBox.setSelected(task.getTaskStatus());
+                doneCheckBox.getStyleClass().add("task-checkbox");
+                doneCheckBox.setOnAction(event -> {
+                    task.setTaskStatus(doneCheckBox.isSelected());
+                    updateGlobalProgressBar();
+                    updateUserProgressBar(userProgressBar, userTasks);
+                });
+
+                taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, dueDateLabel, countdownLabel, doneCheckBox);
+                userTaskList.getChildren().add(taskItem);
+            }
+
+            TitledPane userTitledPane = new TitledPane(userName, userTaskList);
+            userTitledPane.setGraphic(header);
+            userTitledPane.setExpanded(false);
+
+            taskList.getChildren().add(userTitledPane);
         }
 
-        titledPane = new TitledPane("", taskList);
-        titledPane.setGraphic(header);
-        titledPane.setExpanded(false);
+        scrollPane = new ScrollPane(taskList);
 
-        getChildren().add(titledPane);
+        getChildren().add(scrollPane);
         setSpacing(10);
     }
 
-    private void updateProgressBar() {
+    private void updateGlobalProgressBar() {
         long completedTasks = tasks.stream().filter(Task::getTaskStatus).count();
-        progressBar.setProgress((double) completedTasks / tasks.size());
+        globalProgressBar.setProgress((double) completedTasks / tasks.size());
+    }
+
+    private void updateUserProgressBar(ProgressBar progressBar, List<Task> userTasks) {
+        long completedTasks = userTasks.stream().filter(Task::getTaskStatus).count();
+        progressBar.setProgress((double) completedTasks / userTasks.size());
+    }
+
+    private String getCountdown(Date dueDate) {
+        LocalDateTime localDueDate = dueDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        Duration duration = Duration.between(LocalDateTime.now(), localDueDate);
+        long days = duration.toDays();
+        long hours = duration.toHours() % 24;
+        long minutes = duration.toMinutes() % 60;
+
+        if (duration.isNegative()) {
+            return "Overdue";
+        } else if (days > 0) {
+            return days + " days";
+        } else if (hours > 0) {
+            return hours + " hours";
+        } else {
+            return minutes + " minutes";
+        }
     }
 }
