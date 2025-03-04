@@ -1,3 +1,17 @@
+
+no\ntnu\idatx1005\demo\data\Settings.class
+no\ntnu\idatx1005\demo\utils\SettingsView.class
+no\ntnu\idatx1005\demo\utils\LoginView.class
+no\ntnu\idatx1005\demo\data\TaskManager.class
+no\ntnu\idatx1005\demo\utils\elements\TaskElement.class
+no\ntnu\idatx1005\demo\utils\TasksView.class
+no\ntnu\idatx1005\demo\utils\IndexView.class
+no\ntnu\idatx1005\demo\utils\ViewManager.class
+no\ntnu\idatx1005\demo\utils\Route.class
+no\ntnu\idatx1005\demo\Main.class
+no\ntnu\idatx1005\demo\data\Group.class
+no\ntnu\idatx1005\demo\utils\EditTaskView.class
+
 no/ntnu/idatx1005/demo/utils/SettingsView.class
 no/ntnu/idatx1005/demo/dao/SettingsDAO.class
 no/ntnu/idatx1005/demo/utils/ViewManager.class
@@ -14,3 +28,4 @@ no/ntnu/idatx1005/demo/utils/elements/TaskElement.class
 no/ntnu/idatx1005/demo/data/Settings.class
 no/ntnu/idatx1005/demo/data/Group.class
 no/ntnu/idatx1005/demo/utils/EditTaskView.class
+

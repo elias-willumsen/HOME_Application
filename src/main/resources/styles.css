@@ -1,42 +1,127 @@
-/* styles.css */
-.root {
-    -fx-padding: 10;
+/* Gjør bakgrunnen lys og gir litt ekstra plass rundt innholdet */
+.login-root {
+    -fx-padding: 20;
+    -fx-background-color: #f2f2f2;
+    -fx-alignment: center;
 }
 
+/* Header med lys tekst og sterk kontrast bakgrunn */
 .header {
-    -fx-background-color: #336699;
+    -fx-background-color: linear-gradient(to bottom, #2c2c2c, #3c3c3c);
     -fx-alignment: center;
-    -fx-padding: 10;
+    -fx-padding: 15 20;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-color: #1a1a1a;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 4);
 }
 
 .header-label {
-    -fx-font-size: 24px;
+    -fx-font-size: 32px;
     -fx-font-weight: bold;
-    -fx-text-fill: #333;
+    -fx-text-fill: #ffffff !important;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0, 0, 3);
+    -fx-font-family: "Arial", sans-serif;
 }
 
-.sidebar {
-    -fx-background-color: #f0f0f0;
-    -fx-border-color: #ccc;
-    -fx-border-width: 1px;
+/* GridPane midtstilt med justert posisjon og responsiv design */
+.login-root .grid-pane {
+    -fx-alignment: center;
+    -fx-hgap: 15;
+    -fx-vgap: 15;
+    -fx-padding: 20 20 20 20; /* Maintain padding */
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-max-width: 400; /* Fixed width */
+    -fx-pref-width: 400; /* Fixed width */
+    -fx-min-height: 200;
+}
+
+.login-root .grid-pane > * {
+    -fx-max-width: 100%;
+}
+
+/* Tekstfeltene får større høyde og kortere bredde, avrundede hjørner og skygge */
+.text-field, .password-field {
+    -fx-min-height: 45;
+    -fx-pref-width: 200; /* Maintained shorter width */
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
     -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
 }
 
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #4a90e2;
+    -fx-border-width: 2;
+}
+
+/* Knapp med gradient, avrundede hjørner og hover-effekt */
 .button {
-    -fx-font-size: 14px;
-    -fx-padding: 10px 20px;
-    -fx-background-color: #336699;
-    -fx-text-fill: white;
-    -fx-background-radius: 5px;
-    -fx-border-radius: 5px;
+    -fx-font-size: 16px;
+    -fx-padding: 12 20; /* Adjusted padding to fit shorter width */
+    -fx-background-color: linear-gradient(to bottom, #888888, #999999);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
 }
 
 .button:hover {
-    -fx-background-color: #5588cc;
+    -fx-background-color: linear-gradient(to bottom, #999999, #aaaaaa);
 }
 
-.toggle-button-container {
-    -fx-background-color: #336699;
-    -fx-alignment: center;
-    -fx-padding: 10;
+.button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #777777, #888888);
+}
+
+/* Custom style for Sign Up button with darker blue-gray */
+.sign-up-button {
+    -fx-background-color: linear-gradient(to bottom, #6D8299, #5D6B7D);
+}
+
+.sign-up-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #5D6B7D, #4D5B6D);
+}
+
+.sign-up-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #4D5B6D, #3D4B5D);
+}
+
+/* Meldinger eller annen info */
+.label {
+    -fx-text-fill: #333;
+    -fx-font-size: 14px;
+    -fx-padding: 5 0 0 0;
+}
+
+.error-label {
+    -fx-text-fill: #d32f2f;
+    -fx-font-size: 13px;
+    -fx-padding: 5 0 0 0;
+}
+
+/* Valgfri: Legg til en subtil ramme rundt hele grensesnittet */
+.root {
+    -fx-background-color: #e0e0e0;
+}
+
+/* Responsivitet for mindre skjermer */
+@media screen and (max-width: 600px) {
+    .login-root .grid-pane {
+        -fx-max-width: 90%;
+        -fx-pref-width: 90%;
+        -fx-padding: 20 20 20 20;
+    }
+
+    .text-field, .password-field {
+        -fx-pref-width: 150;
+    }
+
+    .header-label {
+        -fx-font-size: 24px;
+    }
 }

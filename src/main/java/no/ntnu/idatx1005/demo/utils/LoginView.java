@@ -1,11 +1,18 @@
 package no.ntnu.idatx1005.demo.utils;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 
 import java.util.logging.Logger;
 
@@ -14,20 +21,10 @@ public class LoginView {
     private static final Logger logger = Logger.getLogger(LoginView.class.getName());
     private final ViewManager viewManager;
 
-    /**
-     * Constructor for the LoginView class.
-     *
-     * @param viewManager The view manager to use.
-     */
     public LoginView(ViewManager viewManager) {
         this.viewManager = viewManager;
     }
 
-    /**
-     * Create the login view.
-     *
-     * @return The login view.
-     */
     public BorderPane createLoginView() {
         logger.info("Creating login view");
         BorderPane root = new BorderPane();
@@ -36,6 +33,7 @@ public class LoginView {
         // Header
         Label titleLabel = new Label("H.O.M.E");
         titleLabel.getStyleClass().add("header-label");
+        titleLabel.setStyle("-fx-text-fill: #ffffff;"); // Inline style as a fallback
 
         BorderPane header = new BorderPane();
         header.setCenter(titleLabel);
@@ -43,33 +41,53 @@ public class LoginView {
 
         // Login form
         GridPane grid = new GridPane();
-        grid.setHgap(10);
+        grid.setHgap(15); // Consistent horizontal spacing
         grid.setVgap(10);
+        grid.setMaxWidth(400); // Fixed width
+        grid.setPrefWidth(400); // Fixed width
+        grid.setPadding(new Insets(0, 0, 0, 0)); // Reset padding to avoid forcing left
 
+        // Add column constraints to balance space
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(20); // Space for labels
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(80); // Space for fields and buttons
+        grid.getColumnConstraints().addAll(col1, col2);
+
+        // Username row
         Label usernameLabel = new Label("Username:");
         grid.add(usernameLabel, 0, 0);
-
         TextField usernameField = new TextField();
         grid.add(usernameField, 1, 0);
 
+        // Password row
         Label passwordLabel = new Label("Password:");
         grid.add(passwordLabel, 0, 1);
-
         PasswordField passwordField = new PasswordField();
         grid.add(passwordField, 1, 1);
 
+        // Buttons row with HBox for centering
+        HBox buttonBox = new HBox(10); // 10px padding between buttons
+        buttonBox.setAlignment(Pos.CENTER);
         Button loginButton = new Button("Login");
-        grid.add(loginButton, 1, 2);
+        loginButton.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(loginButton, Priority.ALWAYS); // Take half the space
+        Button signUpButton = new Button("Sign Up");
+        signUpButton.getStyleClass().add("sign-up-button");
+        signUpButton.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(signUpButton, Priority.ALWAYS); // Take half the space
+        buttonBox.getChildren().addAll(loginButton, signUpButton);
+        grid.add(buttonBox, 1, 2); // Place HBox in the second column, third row
 
         Label errorLabel = new Label();
-        grid.add(errorLabel, 1, 3);
+        errorLabel.getStyleClass().add("error-label");
+        grid.add(errorLabel, 1, 3); // Error label below buttons
 
+        // Action for Login button
         loginButton.setOnAction(event -> {
             String username = usernameField.getText();
             String password = passwordField.getText();
-
             logger.info("Login button clicked");
-
             if (authenticate(username, password)) {
                 logger.info("Authentication successful");
                 errorLabel.setText("Login successful!");
@@ -80,14 +98,29 @@ public class LoginView {
             }
         });
 
+        // Action for Sign Up button (example navigation)
+        signUpButton.setOnAction(event -> {
+            logger.info("Sign Up button clicked");
+            // TODO: Implement navigation to Sign Up view
+            errorLabel.setText("Sign Up feature not implemented yet.");
+        });
+
+        // Adjusted VBox for vertical and horizontal centering
+        VBox centerContent = new VBox();
+        centerContent.setAlignment(Pos.CENTER); // Ensure centering
+        Region spacerTop = new Region();
+        VBox.setVgrow(spacerTop, Priority.ALWAYS);
+        Region spacerBottom = new Region();
+        VBox.setVgrow(spacerBottom, Priority.ALWAYS);
+        centerContent.getChildren().addAll(spacerTop, grid, spacerBottom);
+
         root.setTop(header);
-        root.setCenter(grid);
+        root.setCenter(centerContent);
 
         return root;
     }
 
     private boolean authenticate(String username, String password) {
-        // TODO: Replace with actual authentication logic
-        return true;
+        return true; // TODO: Replace with actual authentication logic
     }
 }
