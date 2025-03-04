@@ -125,3 +125,39 @@
         -fx-font-size: 24px;
     }
 }
+
+.task-element {
+    padding: 10px;
+}
+
+.task-header {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.task-name {
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 150px;
+}
+
+.task-description {
+    font-size: 12px;
+    color: gray;
+    min-width: 200px;
+}
+
+.task-due-date, .task-countdown, .task-checkbox {
+    min-width: 100px;
+    text-align: center;
+}
+
+.task-checkbox {
+    min-width: 50px;
+}

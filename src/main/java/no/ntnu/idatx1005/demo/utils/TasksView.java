@@ -86,7 +86,7 @@ public class TasksView {
         // TODO: Implement getting tasks for the current week
 
         // Create TaskElement
-        TaskElement taskElement = new TaskElement(user.getUsername(), tasks);
+        TaskElement taskElement = new TaskElement(tasks);
 
         // Add TaskElement to the root
         root.getChildren().add(taskElement);
