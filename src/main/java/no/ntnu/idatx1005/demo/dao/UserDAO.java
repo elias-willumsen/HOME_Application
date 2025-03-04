@@ -315,6 +315,12 @@ public class UserDAO {
         return false;
     }
 
+    /**
+     *  Access method for private getUserById method.
+     * 
+     * @param id user Id
+     * @return requested user object if found, null if not found
+     */
     public User publicGetUserById(int id) {
         return getUserById(id);
     }
