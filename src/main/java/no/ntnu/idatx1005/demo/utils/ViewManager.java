@@ -63,6 +63,47 @@ public class ViewManager {
     }
 
     /**
+     * Enables dark mode for the application.
+     */
+    public void enableDarkMode() {
+        stage.getScene().getStylesheets().add(getClass().getResource("/dark-mode.css").toExternalForm());
+    }
+
+    /**
+     * Disables dark mode for the application.
+     */
+    public void disableDarkMode() {
+        stage.getScene().getStylesheets().remove(getClass().getResource("/dark-mode.css").toExternalForm());
+    }
+
+    /**
+     * Sets the font size for the application.
+     *
+     * @param size The font size to set.
+     */
+    public void setFontSize(double size) {
+        stage.getScene().getRoot().setStyle("-fx-font-size: " + size + "px;");
+    }
+
+    /**
+     * Sets the font for the application.
+     *
+     * @param font The font to set.
+     */
+    public void setFont(String font) {
+        stage.getScene().getRoot().setStyle("-fx-font-family: " + font + ";");
+    }
+
+    /**
+     * Sets the language for the application.
+     *
+     * @param language The language to set.
+     */
+    public void setLanguage(String language) {
+        // TODO: Implement logic to set the language
+    }
+
+    /**
      * Sets the active view.
      *
      * @param route The route to navigate to.
@@ -101,5 +142,12 @@ public class ViewManager {
     private Parent getOrCreateIndexView() {
         indexView = new IndexView(this);
         return indexView.createIndexView();
+    }
+
+    public static void loadSettings() {
+        //TODO: ADD logic to get the setting from the user.
+        //enableDarkMode();
+        //setFontSize(14);
+        //setFont("Arial");
     }
 }
