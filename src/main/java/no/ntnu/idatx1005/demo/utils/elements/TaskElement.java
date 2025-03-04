@@ -5,7 +5,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-import javafx.scene.control.ProgressBar;
 import no.ntnu.idatx1005.demo.data.Task;
 
 import java.text.SimpleDateFormat;
@@ -36,13 +35,14 @@ public class TaskElement extends VBox {
             Label taskNameLabel = new Label(task.getTaskName());
             Label taskDescriptionLabel = new Label(task.getTaskDescription());
             Label dueDateLabel = new Label(new SimpleDateFormat("yyyy-MM-dd").format(task.getDueDate()));
-            Button doneButton = new Button("Done");
-            doneButton.setOnAction(event -> {
-                task.setTaskStatus(true);
+            CheckBox doneCheckBox = new CheckBox("");
+            doneCheckBox.setSelected(task.getTaskStatus());
+            doneCheckBox.setOnAction(event -> {
+                task.setTaskStatus(doneCheckBox.isSelected());
                 updateProgressBar();
             });
 
-            taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, dueDateLabel, doneButton);
+            taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, dueDateLabel, doneCheckBox);
             taskList.getChildren().add(taskItem);
         }
 

@@ -7,6 +7,7 @@ import java.util.logging.Logger;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import no.ntnu.idatx1005.demo.data.Task;
 
 /**
  * The ViewManager class is responsible for managing views in the application.
@@ -17,6 +18,7 @@ public class ViewManager {
     private final Map<Route, Supplier<Parent>> viewSuppliers = new HashMap<>();
     private Parent homeRoot;
     private IndexView indexView;
+    private Task currentTask;
 
     /**
      * Constructor for the ViewManager.
@@ -30,14 +32,34 @@ public class ViewManager {
     }
 
     /**
+     * Returns the current task.
+     *
+     * @return The current task.
+     */
+    public Task getCurrentTask() {
+        return currentTask;
+    }
+
+    /**
+     * Sets the current task.
+     *
+     * @param task The task to set as current.
+     */
+    public void setCurrentTask(Task task) {
+        this.currentTask = task;
+    }
+
+    /**
      * Registers view suppliers to create views only when needed.
      */
     private void initializeViews() {
-        viewSuppliers.put(Route.LOGIN, new LoginView(this)::createLoginView);
-        viewSuppliers.put(Route.TASKS, new TasksView(this)::createTasksView);
+        viewSuppliers.put(Route.LOGIN, () -> new LoginView(this).createLoginView());
+        viewSuppliers.put(Route.TASKS, () -> new TasksView(this).createTasksView());
         viewSuppliers.put(Route.HOME, this::getOrCreateIndexView);
-        viewSuppliers.put(Route.SETTINGS, new SettingsView(this)::createSettingsView);
-        viewSuppliers.put(Route.EDIT_TASK, new EditTaskView(this)::createEditTaskView);
+        viewSuppliers.put(Route.SETTINGS, () -> new SettingsView(this).createSettingsView());
+        viewSuppliers.put(Route.MANAGE_TASK, () ->  new ManageTaskView(this).createManageTaskView());
+        viewSuppliers.put(Route.EDIT_TASK, () -> new EditTaskView(this, currentTask).createEditTaskView());
+        viewSuppliers.put(Route.ADD_TASK, () -> new AddTaskView(this).createAddTaskView());
     }
 
     /**
@@ -49,6 +71,11 @@ public class ViewManager {
         logger.info("Setting view for route: " + route);
         Parent view = viewSuppliers.get(route).get();
         if (view != null) {
+            if (stage.getScene() != null && stage.getScene().getRoot() == view) {
+                logger.warning("View is already in use, skipping reassignment.");
+                return;
+            }
+
             if (route == Route.LOGIN) {
                 Scene scene = new Scene(view, 800, 600);
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
@@ -59,6 +86,7 @@ public class ViewManager {
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
                 stage.setScene(scene);
             }
+
             stage.setTitle("H.O.M.E - " + route);
             logger.info("View set successfully for route: " + route);
         } else {
@@ -71,10 +99,7 @@ public class ViewManager {
      * Returns an existing HomeView or creates it if it does not exist.
      */
     private Parent getOrCreateIndexView() {
-        if (homeRoot == null) {
-            indexView = new IndexView(this);
-            homeRoot = indexView.createIndexView();
-        }
-        return homeRoot;
+        indexView = new IndexView(this);
+        return indexView.createIndexView();
     }
 }

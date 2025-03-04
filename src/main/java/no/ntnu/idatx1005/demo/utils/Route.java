@@ -6,6 +6,7 @@ public enum Route {
     SETTINGS,
     ADD_TASK,
     EDIT_TASK,
+    MANAGE_TASK,
     REMOVE_TASK,
     LOGIN,
     REGISTER,
