@@ -16,15 +16,30 @@ import javafx.scene.layout.VBox;
 
 import java.util.logging.Logger;
 
+/**
+ * The LoginView class represents the login view of the application.
+ * This class is responsible for creating the UI elements for the login view.
+ */
 public class LoginView {
 
     private static final Logger logger = Logger.getLogger(LoginView.class.getName());
     private final ViewManager viewManager;
 
+    /**
+     * Constructor for the LoginView class.
+     *
+     * @param viewManager The view manager to use.
+     */
     public LoginView(ViewManager viewManager) {
         this.viewManager = viewManager;
     }
 
+
+    /**
+     * Creates the login view layout.
+     *
+     * @return A new BorderPane containing the login view layout.
+     */
     public BorderPane createLoginView() {
         logger.info("Creating login view");
         BorderPane root = new BorderPane();
@@ -123,6 +138,13 @@ public class LoginView {
         return root;
     }
 
+    /**
+     * Authenticates the user with the given username and password.
+     *
+     * @param username The username to authenticate.
+     * @param password The password to authenticate.
+     * @return True if the authentication is successful, false otherwise.
+     */
     private boolean authenticate(String username, String password) {
         return true; // TODO: Replace with actual authentication logic
     }

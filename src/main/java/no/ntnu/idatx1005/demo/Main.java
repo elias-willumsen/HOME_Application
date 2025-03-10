@@ -8,6 +8,9 @@ import no.ntnu.idatx1005.demo.utils.Route;
 
 import java.util.logging.Logger;
 
+/**
+ * The Main class is the entry point of the application.
+ */
 public class Main extends Application {
   private static final Logger logger = Logger.getLogger(Main.class.getName());
 

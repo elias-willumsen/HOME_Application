@@ -11,7 +11,8 @@ import no.ntnu.idatx1005.demo.data.Settings;
 import java.util.logging.Logger;
 
 /**
- * The SettingsView class represents the settings screen of the application.
+ * The SettingsView class represents the settings view of the application.
+ * This class is responsible for creating the UI elements for the settings view.
  */
 public class SettingsView {
 
@@ -21,9 +22,9 @@ public class SettingsView {
     private static final Logger logger = Logger.getLogger(SettingsView.class.getName());
 
     /**
-     * Constructor for SettingsView.
+     * Constructor for the SettingsView class.
      *
-     * @param viewManager The ViewManager handling scene transitions.
+     * @param viewManager The view manager to use.
      */
     public SettingsView(ViewManager viewManager) {
         this.viewManager = viewManager;
@@ -34,7 +35,7 @@ public class SettingsView {
     /**
      * Creates the settings view layout.
      *
-     * @return A VBox containing the settings screen UI.
+     * @return A new VBox containing the settings view layout.
      */
     public VBox createSettingsView() {
         VBox root = new VBox(10);
@@ -43,13 +44,11 @@ public class SettingsView {
         Label titleLabel = new Label("Settings");
         titleLabel.getStyleClass().add("settings-title");
 
-        // Dark Mode Toggle
         Label darkModeLabel = new Label("Dark Mode:");
         ComboBox<String> darkModeComboBox = new ComboBox<>();
         darkModeComboBox.getItems().addAll("On", "Off");
         darkModeComboBox.setValue(settings.getDarkMode() ? "On" : "Off");
 
-        // Font Size Slider
         Label fontSizeLabel = new Label("Font Size:");
         Slider fontSizeSlider = new Slider(10, 14, settings.getFontSize());
         Label fontSizeValueLabel = new Label(String.valueOf(settings.getFontSize()));
@@ -57,19 +56,16 @@ public class SettingsView {
                 fontSizeValueLabel.setText(String.valueOf(newVal.intValue()))
         );
 
-        // Font Selection
         Label fontLabel = new Label("Font:");
         ComboBox<String> fontComboBox = new ComboBox<>();
         fontComboBox.getItems().addAll("Arial", "Verdana", "Tahoma");
         fontComboBox.setValue(settings.getFont());
 
-        // Language Selection
         Label languageLabel = new Label("Language:");
         ComboBox<String> languageComboBox = new ComboBox<>();
         languageComboBox.getItems().addAll("English", "Norwegian");
         languageComboBox.setValue(settings.getLanguage());
 
-        // Save Button
         Button saveButton = new Button("Save");
         saveButton.setOnAction(event -> {
             logger.info("Saving settings");
@@ -77,13 +73,17 @@ public class SettingsView {
             settings.setFontSize((int) fontSizeSlider.getValue());
             settings.setFont(fontComboBox.getValue());
             settings.setLanguage(languageComboBox.getValue());
-            settings.saveUserSettings(viewManager.getCurrentUserId());
-            viewManager.loadSettings(viewManager.getCurrentUserId());
+            if (settings.saveUserSettings(viewManager.getCurrentUserId())) {
+                logger.info("Settings saved successfully");
+                viewManager.loadSettings(viewManager.getCurrentUserId());
+            } else {
+                logger.warning("Failed to save settings");
+            }
+            viewManager.setFontSize(settings.getFontSize());
+            viewManager.setFont(settings.getFont());
         });
         saveButton.getStyleClass().add("button");
 
-
-        // Layout
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(10);

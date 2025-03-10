@@ -11,7 +11,7 @@ import no.ntnu.idatx1005.demo.data.Settings;
 import no.ntnu.idatx1005.demo.data.Task;
 
 /**
- * The ViewManager class is responsible for managing views in the application.
+ * The ViewManager class is responsible for managing the views of the application.
  */
 public class ViewManager {
     private static final Logger logger = Logger.getLogger(ViewManager.class.getName());
@@ -23,9 +23,9 @@ public class ViewManager {
     private int currentUserId;
 
     /**
-     * Constructor for the ViewManager.
+     * Constructor for the ViewManager class.
      *
-     * @param stage The main application stage.
+     * @param stage The stage to set the views on.
      */
     public ViewManager(Stage stage) {
         this.stage = stage;
@@ -34,7 +34,7 @@ public class ViewManager {
     }
 
     /**
-     * Returns the current task.
+     * Gets the current task.
      *
      * @return The current task.
      */
@@ -52,43 +52,43 @@ public class ViewManager {
     }
 
     /**
-     * Registers view suppliers to create views only when needed.
+     * Initializes the views.
      */
     private void initializeViews() {
         viewSuppliers.put(Route.LOGIN, () -> new LoginView(this).createLoginView());
         viewSuppliers.put(Route.TASKS, () -> new TasksView(this).createTasksView());
         viewSuppliers.put(Route.HOME, this::getOrCreateIndexView);
         viewSuppliers.put(Route.SETTINGS, () -> new SettingsView(this).createSettingsView());
-        viewSuppliers.put(Route.MANAGE_TASK, () ->  new ManageTaskView(this).createManageTaskView());
+        viewSuppliers.put(Route.MANAGE_TASK, () -> new ManageTaskView(this).createManageTaskView());
         viewSuppliers.put(Route.EDIT_TASK, () -> new EditTaskView(this, currentTask).createEditTaskView());
         viewSuppliers.put(Route.ADD_TASK, () -> new AddTaskView(this).createAddTaskView());
     }
 
     /**
-     * Enables dark mode for the application.
+     * Enables dark mode.
      */
     public void enableDarkMode() {
         stage.getScene().getStylesheets().add(getClass().getResource("/dark-mode.css").toExternalForm());
     }
 
     /**
-     * Disables dark mode for the application.
+     * Disables dark mode.
      */
     public void disableDarkMode() {
         stage.getScene().getStylesheets().remove(getClass().getResource("/dark-mode.css").toExternalForm());
     }
 
     /**
-     * Sets the font size for the application.
+     * Sets the font size.
      *
-     * @param size The font size to set.
+     * @param size The size to set.
      */
     public void setFontSize(double size) {
         stage.getScene().getRoot().setStyle("-fx-font-size: " + size + "px;");
     }
 
     /**
-     * Sets the font for the application.
+     * Sets the font.
      *
      * @param font The font to set.
      */
@@ -97,7 +97,7 @@ public class ViewManager {
     }
 
     /**
-     * Sets the language for the application.
+     * Sets the language.
      *
      * @param language The language to set.
      */
@@ -106,27 +106,9 @@ public class ViewManager {
     }
 
     /**
-     * Sets the current user id.
+     * Sets the view for a given route.
      *
-     * @param userId The id of the current user.
-     */
-    public void setCurrentUserId(int userId) {
-        this.currentUserId = userId;
-    }
-
-    /**
-     * Returns the current user id.
-     *
-     * @return The id of the current user.
-     */
-    public int getCurrentUserId() {
-        return currentUserId;
-    }
-
-    /**
-     * Sets the active view.
-     *
-     * @param route The route to navigate to.
+     * @param route The route to set the view for.
      */
     public void setView(Route route) {
         logger.info("Setting view for route: " + route);
@@ -153,13 +135,20 @@ public class ViewManager {
     }
 
     /**
-     * Returns an existing HomeView or creates it if it does not exist.
+     * Gets or creates the index view.
+     *
+     * @return The index view.
      */
     private Parent getOrCreateIndexView() {
         indexView = new IndexView(this);
         return indexView.createIndexView();
     }
 
+    /**
+     * Loads the settings for a given user.
+     *
+     * @param userId The ID of the user to load settings for.
+     */
     public void loadSettings(int userId) {
         Settings settings = new Settings();
         if (settings.loadUserSettings(userId)) {
@@ -174,5 +163,23 @@ public class ViewManager {
         } else {
             logger.warning("Failed to load settings for user with id: " + userId);
         }
+    }
+
+    /**
+     * Gets the current user ID.
+     *
+     * @return The current user ID.
+     */
+    public int getCurrentUserId() {
+        return currentUserId;
+    }
+
+    /**
+     * Sets the current user ID.
+     *
+     * @param userId The user ID to set as current.
+     */
+    public void setCurrentUserId(int userId) {
+        this.currentUserId = userId;
     }
 }
