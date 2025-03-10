@@ -1,4 +1,9 @@
 /* Gjør bakgrunnen lys og gir litt ekstra plass rundt innholdet */
+.root {
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial", sans-serif;
+}
+
 .login-root {
     -fx-padding: 20;
     -fx-background-color: #f2f2f2;
@@ -60,7 +65,8 @@
 
 /* Knapp med gradient, avrundede hjørner og hover-effekt */
 .button {
-    -fx-font-size: 16px;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 12 20; /* Adjusted padding to fit shorter width */
     -fx-background-color: linear-gradient(to bottom, #888888, #999999);
     -fx-text-fill: #ffffff;
@@ -95,12 +101,14 @@
 .label {
     -fx-text-fill: #333;
     -fx-font-size: 14px;
+    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
 .error-label {
     -fx-text-fill: #d32f2f;
-    -fx-font-size: 13px;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
@@ -148,7 +156,8 @@
 }
 
 .task-description {
-    font-size: 12px;
+    font-size: 14px;
+    font-family: "Arial", sans-serif;
     color: gray;
     min-width: 200px;
 }
