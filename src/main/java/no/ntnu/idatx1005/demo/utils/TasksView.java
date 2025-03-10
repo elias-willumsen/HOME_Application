@@ -32,9 +32,7 @@ public class TasksView {
     }
 
     /**
-     * Creates the tasks view layout.
-     *
-     * @return A new VBox containing the tasks view layout.
+     * Create the tasks view.
      */
     public VBox createTasksView() {
         VBox root = new VBox(10);
@@ -71,7 +69,7 @@ public class TasksView {
     }
 
     /**
-     * Updates the tasks displayed in the view.
+     * Update the tasks displayed in the view.
      *
      * @param root The root element of the view.
      */
@@ -86,7 +84,7 @@ public class TasksView {
     }
 
     /**
-     * Gets the current week number.
+     * Get the current week number.
      *
      * @return The current week number.
      */

@@ -5,10 +5,13 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
+import java.util.Date;
 
 /**
  * The AddTaskView class represents the add task screen of the application.
@@ -17,15 +20,16 @@ import java.time.LocalTime;
 public class AddTaskView {
 
     private final ViewManager viewManager;
-    private Task task;
     private TextField nameField;
+    private TextField estimateField;
     private TextArea descriptionField;
     private DatePicker datePicker;
     private CheckBox recurrableCheckBox;
     private TextField recurrenceIntervalField;
+    private Spinner<LocalTime> timeSpinner;
 
     /**
-     * Constructor for the EditTaskView class.
+     * Constructor for the AddTaskView class.
      *
      * @param viewManager The view manager to use.
      */
@@ -34,13 +38,13 @@ public class AddTaskView {
     }
 
     /**
-     * Create the edit task view.
+     * Create the add task view.
      */
     public VBox createAddTaskView() {
         VBox root = new VBox(10);
         root.getStyleClass().add("edit-task-root");
 
-        Label titleLabel = new Label("Edit Task");
+        Label titleLabel = new Label("Add Task");
         titleLabel.getStyleClass().add("edit-task-title");
 
         nameField = new TextField();
@@ -55,7 +59,7 @@ public class AddTaskView {
         datePicker.setValue(LocalDate.now());
         datePicker.getStyleClass().add("input-field");
 
-        Spinner<LocalTime> timeSpinner = new Spinner<>(new SpinnerValueFactory.ListSpinnerValueFactory<>(
+        timeSpinner = new Spinner<>(new SpinnerValueFactory.ListSpinnerValueFactory<>(
                 FXCollections.observableArrayList(
                         LocalTime.of(0, 0), LocalTime.of(1, 0), LocalTime.of(2, 0), LocalTime.of(3, 0),
                         LocalTime.of(4, 0), LocalTime.of(5, 0), LocalTime.of(6, 0), LocalTime.of(7, 0),
@@ -67,6 +71,10 @@ public class AddTaskView {
         ));
         timeSpinner.getValueFactory().setValue(LocalTime.now());
         timeSpinner.getStyleClass().add("input-field");
+
+        estimateField = new TextField();
+        estimateField.setPromptText("Estimated Time (minutes)");
+        estimateField.getStyleClass().add("input-field");
 
         recurrableCheckBox = new CheckBox("Recurrable");
         recurrableCheckBox.setSelected(false);
@@ -100,10 +108,12 @@ public class AddTaskView {
         form.add(datePicker, 1, 2);
         form.add(new Label("Time:"), 0, 3);
         form.add(timeSpinner, 1, 3);
-        form.add(new Label("Reoccurring:"), 0, 4);
-        form.add(recurrableCheckBox, 1, 4);
-        form.add(new Label("Interval:"), 0, 5);
-        form.add(recurrenceIntervalField, 1, 5);
+        form.add(new Label("Estimated Time:"), 0, 4);
+        form.add(estimateField, 1, 4);
+        form.add(new Label("Reoccurring:"), 0, 5);
+        form.add(recurrableCheckBox, 1, 5);
+        form.add(new Label("Interval:"), 0, 6);
+        form.add(recurrenceIntervalField, 1, 6);
 
         root.getChildren().addAll(titleLabel, form, buttons);
 
@@ -122,6 +132,28 @@ public class AddTaskView {
      * saveTask method saves the task with the updated information.
      */
     private void saveTask() {
-        // TODO: Implement the logic to save the task with the updated information
+        String name = nameField.getText();
+        String description = descriptionField.getText();
+        LocalDate date = datePicker.getValue();
+        LocalTime time = timeSpinner.getValue();
+        int estimateTime = Integer.parseInt(estimateField.getText());
+        boolean isRecurring = recurrableCheckBox.isSelected();
+        int recurrenceInterval = isRecurring ? Integer.parseInt(recurrenceIntervalField.getText()) : 0;
+
+        Task newTask = new Task(
+                DataProvider.getTasks().size() + 1, // Generate a new ID
+                name,
+                description,
+                false,
+                1,
+                estimateTime,
+                Date.from(date.atTime(time).atZone(ZoneId.systemDefault()).toInstant()),
+                isRecurring,
+                recurrenceInterval,
+                DataProvider.getUsers().get(0)
+        );
+
+        DataProvider.getTasks().add(newTask);
+        viewManager.setView(Route.MANAGE_TASK);
     }
 }

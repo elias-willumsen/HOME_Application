@@ -16,12 +16,12 @@ public class DataProvider {
     private static final List<Task> tasks = new ArrayList<>();
 
     public static void loadData() {
-        users.add(new User(1, "John Doe", "john.doe@example.com", new byte[0]));
-        users.add(new User(2, "Trym Doe", "ads", new byte[0]));
-        users.add(new User(3, "Elias Doe", "ads", new byte[0]));
-        users.add(new User(4, "Oleander Doe", "ads", new byte[0]));
-        users.add(new User(5, "Lily Doe", "ads", new byte[0]));
-        users.add(new User(6, "Kasper Doe", "ads", new byte[0]));
+        users.add(new User(1, "JohnDoe", "john.doe@example.com", new byte[0]));
+        users.add(new User(2, "TrymDoe", "ads", new byte[0]));
+        users.add(new User(3, "EliasDoe", "ads", new byte[0]));
+        users.add(new User(4, "OleanderDoe", "ads", new byte[0]));
+        users.add(new User(5, "LilyDoe", "ads", new byte[0]));
+        users.add(new User(6, "KasperDoe", "ads", new byte[0]));
 
         tasks.add(new Task(1, "Task 1", "Description 1", false, 3, 60, generateDueDate(1), false, 0, users.get(0)));
         tasks.add(new Task(2, "Clean kitchen", "Go clean kitchen please.", false, 3, 60, generateDueDate(2), true, 7, users.get(1)));
@@ -67,7 +67,8 @@ public class DataProvider {
         return tasks.stream()
                 .filter(task -> {
                     LocalDate dueDate = task.getDueDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-                    return dueDate.get(weekFields.weekOfWeekBasedYear()) == weekNumber;
+                    return dueDate.get(weekFields.weekOfWeekBasedYear()) == weekNumber ||
+                            (task.getIsRecurring() && task.isDueInWeek(weekNumber));
                 })
                 .collect(Collectors.toList());
     }
