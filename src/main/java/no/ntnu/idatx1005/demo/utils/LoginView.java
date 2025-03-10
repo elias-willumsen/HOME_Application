@@ -92,6 +92,9 @@ public class LoginView {
                 logger.info("Authentication successful");
                 errorLabel.setText("Login successful!");
                 viewManager.setView(Route.HOME);
+                int userId = 1; // TODO: Replace with actual user ID
+                viewManager.setCurrentUserId(userId);
+                viewManager.loadSettings(userId);
             } else {
                 logger.warning("Authentication failed");
                 errorLabel.setText("Invalid username or password.");
