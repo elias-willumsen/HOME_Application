@@ -10,6 +10,9 @@ import javafx.stage.Stage;
 import no.ntnu.idatx1005.demo.data.Settings;
 import no.ntnu.idatx1005.demo.data.Task;
 
+/**
+ * The ViewManager class is responsible for managing the views of the application.
+ */
 public class ViewManager {
     private static final Logger logger = Logger.getLogger(ViewManager.class.getName());
     private final Stage stage;
@@ -19,20 +22,38 @@ public class ViewManager {
     private Task currentTask;
     private int currentUserId;
 
+    /**
+     * Constructor for the ViewManager class.
+     *
+     * @param stage The stage to set the views on.
+     */
     public ViewManager(Stage stage) {
         this.stage = stage;
         this.indexView = new IndexView(this);
         initializeViews();
     }
 
+    /**
+     * Gets the current task.
+     *
+     * @return The current task.
+     */
     public Task getCurrentTask() {
         return currentTask;
     }
 
+    /**
+     * Sets the current task.
+     *
+     * @param task The task to set as current.
+     */
     public void setCurrentTask(Task task) {
         this.currentTask = task;
     }
 
+    /**
+     * Initializes the views.
+     */
     private void initializeViews() {
         viewSuppliers.put(Route.LOGIN, () -> new LoginView(this).createLoginView());
         viewSuppliers.put(Route.TASKS, () -> new TasksView(this).createTasksView());
@@ -43,26 +64,52 @@ public class ViewManager {
         viewSuppliers.put(Route.ADD_TASK, () -> new AddTaskView(this).createAddTaskView());
     }
 
+    /**
+     * Enables dark mode.
+     */
     public void enableDarkMode() {
         stage.getScene().getStylesheets().add(getClass().getResource("/dark-mode.css").toExternalForm());
     }
 
+    /**
+     * Disables dark mode.
+     */
     public void disableDarkMode() {
         stage.getScene().getStylesheets().remove(getClass().getResource("/dark-mode.css").toExternalForm());
     }
 
+    /**
+     * Sets the font size.
+     *
+     * @param size The size to set.
+     */
     public void setFontSize(double size) {
         stage.getScene().getRoot().setStyle("-fx-font-size: " + size + "px;");
     }
 
+    /**
+     * Sets the font.
+     *
+     * @param font The font to set.
+     */
     public void setFont(String font) {
         stage.getScene().getRoot().setStyle("-fx-font-family: " + font + ";");
     }
 
+    /**
+     * Sets the language.
+     *
+     * @param language The language to set.
+     */
     public void setLanguage(String language) {
         // TODO: Implement logic to set the language
     }
 
+    /**
+     * Sets the view for a given route.
+     *
+     * @param route The route to set the view for.
+     */
     public void setView(Route route) {
         logger.info("Setting view for route: " + route);
         Parent view = viewSuppliers.get(route).get();
@@ -87,11 +134,21 @@ public class ViewManager {
         }
     }
 
+    /**
+     * Gets or creates the index view.
+     *
+     * @return The index view.
+     */
     private Parent getOrCreateIndexView() {
         indexView = new IndexView(this);
         return indexView.createIndexView();
     }
 
+    /**
+     * Loads the settings for a given user.
+     *
+     * @param userId The ID of the user to load settings for.
+     */
     public void loadSettings(int userId) {
         Settings settings = new Settings();
         if (settings.loadUserSettings(userId)) {
@@ -108,10 +165,20 @@ public class ViewManager {
         }
     }
 
+    /**
+     * Gets the current user ID.
+     *
+     * @return The current user ID.
+     */
     public int getCurrentUserId() {
         return currentUserId;
     }
 
+    /**
+     * Sets the current user ID.
+     *
+     * @param userId The user ID to set as current.
+     */
     public void setCurrentUserId(int userId) {
         this.currentUserId = userId;
     }
