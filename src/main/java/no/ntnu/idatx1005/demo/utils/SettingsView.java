@@ -10,6 +10,10 @@ import no.ntnu.idatx1005.demo.data.Settings;
 
 import java.util.logging.Logger;
 
+/**
+ * The SettingsView class represents the settings view of the application.
+ * This class is responsible for creating the UI elements for the settings view.
+ */
 public class SettingsView {
 
     private final ViewManager viewManager;
@@ -17,12 +21,22 @@ public class SettingsView {
 
     private static final Logger logger = Logger.getLogger(SettingsView.class.getName());
 
+    /**
+     * Constructor for the SettingsView class.
+     *
+     * @param viewManager The view manager to use.
+     */
     public SettingsView(ViewManager viewManager) {
         this.viewManager = viewManager;
         this.settings = new Settings();
         this.settings.loadUserSettings(viewManager.getCurrentUserId());
     }
 
+    /**
+     * Creates the settings view layout.
+     *
+     * @return A new VBox containing the settings view layout.
+     */
     public VBox createSettingsView() {
         VBox root = new VBox(10);
         root.getStyleClass().add("settings-root");
