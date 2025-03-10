@@ -7,6 +7,7 @@ import java.util.logging.Logger;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import no.ntnu.idatx1005.demo.data.Settings;
 import no.ntnu.idatx1005.demo.data.Task;
 
 /**
@@ -19,6 +20,7 @@ public class ViewManager {
     private Parent homeRoot;
     private IndexView indexView;
     private Task currentTask;
+    private int currentUserId;
 
     /**
      * Constructor for the ViewManager.
@@ -104,6 +106,24 @@ public class ViewManager {
     }
 
     /**
+     * Sets the current user id.
+     *
+     * @param userId The id of the current user.
+     */
+    public void setCurrentUserId(int userId) {
+        this.currentUserId = userId;
+    }
+
+    /**
+     * Returns the current user id.
+     *
+     * @return The id of the current user.
+     */
+    public int getCurrentUserId() {
+        return currentUserId;
+    }
+
+    /**
      * Sets the active view.
      *
      * @param route The route to navigate to.
@@ -140,10 +160,19 @@ public class ViewManager {
         return indexView.createIndexView();
     }
 
-    public static void loadSettings() {
-        //TODO: ADD logic to get the setting from the user.
-        //enableDarkMode();
-        //setFontSize(14);
-        //setFont("Arial");
+    public void loadSettings(int userId) {
+        Settings settings = new Settings();
+        if (settings.loadUserSettings(userId)) {
+            if (settings.getDarkMode()) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+            setFontSize(settings.getFontSize());
+            setFont(settings.getFont());
+            setLanguage(settings.getLanguage());
+        } else {
+            logger.warning("Failed to load settings for user with id: " + userId);
+        }
     }
 }
