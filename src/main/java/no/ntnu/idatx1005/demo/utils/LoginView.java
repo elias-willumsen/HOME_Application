@@ -106,7 +106,7 @@ public class LoginView {
             if (authenticate(username, password)) {
                 logger.info("Authentication successful");
                 errorLabel.setText("Login successful!");
-                viewManager.setView(Route.HOME);
+                viewManager.setView(Route.TASKS);
                 int userId = 1; // TODO: Replace with actual user ID
                 viewManager.setCurrentUserId(userId);
                 viewManager.loadSettings(userId);

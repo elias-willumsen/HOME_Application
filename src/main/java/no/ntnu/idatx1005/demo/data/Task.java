@@ -208,4 +208,14 @@ public class Task {
     public void setTaskUser(User taskUser) {
         this.taskUser = taskUser;
     }
+
+    /**
+     * Check if the task is due in the given week.
+     * @param weekNumber The week number to check.
+     * @return True if the task is due in the given week, false otherwise.
+     */
+    public boolean isDueInWeek(int weekNumber) {
+        long daysBetween = (new Date().getTime() - dueDate.getTime()) / (1000 * 60 * 60 * 24);
+        return daysBetween % recurrenceInterval == 0;
+    }
 }
