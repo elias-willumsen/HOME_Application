@@ -15,17 +15,31 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * The ManageTaskView class represents the manage task view of the application.
+ * This class is responsible for creating the UI elements for managing tasks.
+ */
 public class ManageTaskView {
 
     private final ViewManager viewManager;
     private List<Task> tasks;
     private VBox taskList;
 
+    /**
+     * Constructor for the ManageTaskView class.
+     *
+     * @param viewManager The view manager to use.
+     */
     public ManageTaskView(ViewManager viewManager) {
         this.viewManager = viewManager;
         setTasks();
     }
 
+    /**
+     * Creates the manage task view layout.
+     *
+     * @return A new VBox containing the manage task view layout.
+     */
     public VBox createManageTaskView() {
         VBox root = new VBox(10);
         root.getStyleClass().add("manage-task-root");
@@ -62,10 +76,16 @@ public class ManageTaskView {
         return root;
     }
 
+    /**
+     * Sets the tasks list.
+     */
     private void setTasks() {
         this.tasks = DataProvider.getTasks();
     }
 
+    /**
+     * Updates the task list.
+     */
     private void updateTaskList() {
         taskList.getChildren().clear();
         for (Task task : tasks) {
@@ -76,6 +96,11 @@ public class ManageTaskView {
         }
     }
 
+    /**
+     * Sorts the tasks based on the given criteria.
+     *
+     * @param criteria The sorting criteria.
+     */
     private void sortTasks(String criteria) {
         switch (criteria) {
             case "Sort by Name":
@@ -99,6 +124,11 @@ public class ManageTaskView {
         updateTaskList();
     }
 
+    /**
+     * Filters the tasks based on the given filter.
+     *
+     * @param filter The filter to apply.
+     */
     private void filterTasks(String filter) {
         switch (filter) {
             case "Overdue Tasks":
