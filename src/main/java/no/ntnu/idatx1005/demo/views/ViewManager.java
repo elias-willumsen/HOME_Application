@@ -1,4 +1,4 @@
-package no.ntnu.idatx1005.demo.utils;
+package no.ntnu.idatx1005.demo.views;
 
 import java.util.HashMap;
 import java.util.Map;

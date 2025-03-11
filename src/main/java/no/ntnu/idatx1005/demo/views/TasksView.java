@@ -1,11 +1,11 @@
-package no.ntnu.idatx1005.demo.utils;
+package no.ntnu.idatx1005.demo.views;
 
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
-import no.ntnu.idatx1005.demo.utils.elements.TaskElement;
+import no.ntnu.idatx1005.demo.views.elements.TaskElement;
 
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
