@@ -173,13 +173,18 @@ public class LoginView {
 
     private boolean register(String username, String password) {
         try {
-            UserDAO userDAO = new UserDAO();
-            User newUser = new User();
-            newUser.setUsername(username);
-            newUser.setPassword(password);
-            User registeredUser = userDAO.addUser(newUser);
-            logger.info("Adding user to database");
-            return registeredUser.getUserId() != 0;
+            if(!password.isEmpty() && password.length()>4 && password != null) {
+                UserDAO userDAO = new UserDAO();
+                User newUser = new User();
+                newUser.setUsername(username);
+                newUser.setPassword(password);
+                User registeredUser = userDAO.addUser(newUser);
+                logger.info("Adding user to database");
+                return registeredUser.getUserId() != 0;
+            } else {
+                logger.info("Password must be longer then 4 characters");
+                return false;
+            }
         } catch (Exception e) {
             logger.warning("Error creating user");
             e.printStackTrace();
