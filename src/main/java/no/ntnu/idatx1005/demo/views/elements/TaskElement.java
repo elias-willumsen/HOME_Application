@@ -1,4 +1,4 @@
-package no.ntnu.idatx1005.demo.utils.elements;
+package no.ntnu.idatx1005.demo.views.elements;
 
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;

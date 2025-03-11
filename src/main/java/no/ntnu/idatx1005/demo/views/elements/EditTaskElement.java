@@ -1,11 +1,11 @@
-package no.ntnu.idatx1005.demo.utils.elements;
+package no.ntnu.idatx1005.demo.views.elements;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import no.ntnu.idatx1005.demo.data.Task;
-import no.ntnu.idatx1005.demo.utils.Route;
-import no.ntnu.idatx1005.demo.utils.ViewManager;
+import no.ntnu.idatx1005.demo.views.Route;
+import no.ntnu.idatx1005.demo.views.ViewManager;
 
 import java.text.SimpleDateFormat;
 

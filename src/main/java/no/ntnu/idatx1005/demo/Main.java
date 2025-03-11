@@ -3,8 +3,8 @@ package no.ntnu.idatx1005.demo;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import no.ntnu.idatx1005.demo.data.DataProvider;
-import no.ntnu.idatx1005.demo.utils.ViewManager;
-import no.ntnu.idatx1005.demo.utils.Route;
+import no.ntnu.idatx1005.demo.views.ViewManager;
+import no.ntnu.idatx1005.demo.views.Route;
 
 import java.util.logging.Logger;
 

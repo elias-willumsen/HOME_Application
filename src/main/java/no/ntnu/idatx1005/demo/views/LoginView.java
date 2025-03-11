@@ -1,4 +1,4 @@
-package no.ntnu.idatx1005.demo.utils;
+package no.ntnu.idatx1005.demo.views;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
