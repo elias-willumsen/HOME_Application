@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import no.ntnu.idatx1005.demo.dao.SettingsDAO;
 import no.ntnu.idatx1005.demo.data.Settings;
 
 import java.util.logging.Logger;
@@ -69,6 +70,7 @@ public class SettingsView {
         Button saveButton = new Button("Save");
         saveButton.setOnAction(event -> {
             logger.info("Saving settings");
+            SettingsDAO settingsDAO = new SettingsDAO();
             settings.setDarkMode("On".equals(darkModeComboBox.getValue()));
             settings.setFontSize((int) fontSizeSlider.getValue());
             settings.setFont(fontComboBox.getValue());
@@ -76,6 +78,7 @@ public class SettingsView {
             if (settings.saveUserSettings(viewManager.getCurrentUserId())) {
                 logger.info("Settings saved successfully");
                 viewManager.loadSettings(viewManager.getCurrentUserId());
+                settingsDAO.saveUserSettings(settings, viewManager.getCurrentUserId());
             } else {
                 logger.warning("Failed to save settings");
             }

@@ -21,7 +21,12 @@ public class TaskDAO {
     public TaskDAO(DBConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
     }
-    
+
+
+    public TaskDAO() {
+        this.connectionProvider = DBConnectionProvider.instance();
+    }
+
     /**
      *  Adds task to database.
      * 

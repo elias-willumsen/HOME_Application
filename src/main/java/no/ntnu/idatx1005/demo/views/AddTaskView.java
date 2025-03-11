@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
 
@@ -150,10 +151,10 @@ public class AddTaskView {
                 Date.from(date.atTime(time).atZone(ZoneId.systemDefault()).toInstant()),
                 isRecurring,
                 recurrenceInterval,
-                DataProvider.getUsers().get(0)
+                DataProvider.getUsers().get(0) //TODO: CHANGE TO make it dynamic, or let them assign a user. 
         );
-
-        DataProvider.getTasks().add(newTask);
+        TaskDAO taskDAO = new TaskDAO();
+        taskDAO.addTask(newTask);
         viewManager.setView(Route.MANAGE_TASK);
     }
 }
