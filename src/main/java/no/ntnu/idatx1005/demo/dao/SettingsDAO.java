@@ -16,11 +16,9 @@ public class SettingsDAO {
 
   /**
    * Constructor that establishes the connection provider.
-   *
-   * @param connectionProvider provides the database connection.
    */
-  public SettingsDAO(DBConnectionProvider connectionProvider) {
-    this.connectionProvider = connectionProvider;
+  public SettingsDAO() {
+    this.connectionProvider = DBConnectionProvider.instance();
   }
 
   /**

@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.data.Task;
 
 import java.time.LocalDate;
@@ -125,7 +126,7 @@ public class EditTaskView {
      * saveTask method saves the task with the updated information.
      */
     private void saveTask() {
-        // TODO: Implement the logic to save the task with the updated information
+        TaskDAO taskDAO = new TaskDAO();
         task.setTaskName(nameField.getText());
         task.setTaskDescription(descriptionField.getText());
         task.setDueDate(Date.from(datePicker.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant()));
@@ -133,6 +134,7 @@ public class EditTaskView {
         if (recurrableCheckBox.isSelected()) {
             task.setRecurrenceInterval(Integer.parseInt(recurrenceIntervalField.getText()));
         }
+        //taskDAO.updateTask(task);
         viewManager.setView(Route.MANAGE_TASK);
     }
 }
