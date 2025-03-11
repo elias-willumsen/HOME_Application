@@ -11,11 +11,10 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.spec.InvalidKeySpecException;
 import java.util.Base64;
+import java.util.logging.Logger;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
-import javax.management.InvalidApplicationException;
 
-import javafx.scene.Scene;
 
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 import no.ntnu.idatx1005.demo.data.User;
@@ -27,11 +26,16 @@ import no.ntnu.idatx1005.demo.data.User;
 public class UserDAO {
     private DBConnectionProvider connectionProvider;
 
+    private static Logger logger =  Logger.getLogger(UserDAO.class.getName());
+
     public UserDAO(DBConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
     }
 
-    public UserDAO(){}
+    public UserDAO(){
+        this.connectionProvider = DBConnectionProvider.instance();
+    }
+
     /**
      * Returns a List of all registered users
      * @return List of Users
@@ -45,15 +49,17 @@ public class UserDAO {
             connection = connectionProvider.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM user");
             resultSet = preparedStatement.executeQuery();
-
+            logger.info("Getting users");
             User user;
             while (resultSet.next()) {
                 user = new User();
                 user.setUserId(resultSet.getInt("userId"));
                 user.setUsername(resultSet.getString("username"));
                 users.add(user);
+                logger.info("User added to list");
             }
         } catch (SQLException e) {
+            logger.info("Error in getUsers");
             e.printStackTrace();
         } finally{
             close(connection, preparedStatement, resultSet);
@@ -73,11 +79,13 @@ public class UserDAO {
         User user = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM user WHERE username=?");
+            preparedStatement = connection.prepareStatement("SELECT user_id, username, password, salt FROM user WHERE username=?");
             preparedStatement.setString(1, username);
             resultSet = preparedStatement.executeQuery();
             user = getUserFromResultSet(resultSet);
+            logger.info("Getting user by username");
         } catch (SQLException e) {
+            logger.warning("Error in getUserByUsername");
             e.printStackTrace();
         }finally{
             close(connection, preparedStatement, resultSet);
@@ -101,7 +109,9 @@ public class UserDAO {
             preparedStatement.setInt(1, userId);
             resultSet = preparedStatement.executeQuery();
             user = getUserFromResultSet(resultSet);
+            logger.info("Getting user by userId");
         } catch (SQLException e) {
+            logger.warning("Error in getUserById");
             e.printStackTrace();
         }finally {
             close(connection, preparedStatement, resultSet);
@@ -119,12 +129,14 @@ public class UserDAO {
         try{
             if(resultSet.next()){
                 user = new User();
-                user.setUserId(resultSet.getInt("userId"));
+                user.setUserId(resultSet.getInt("user_id"));
                 user.setUsername(resultSet.getString("username"));
                 user.setPassword(resultSet.getString("password"));
                 user.setSalt(resultSet.getBytes("salt"));
+                logger.info("User created from ResultSet");
             }
         }catch (SQLException e){
+            logger.warning("Error in getUserFromResultSet");
             e.printStackTrace();
         } finally {
             close(null, null, resultSet);
@@ -160,10 +172,12 @@ public class UserDAO {
                 if (result == 1) {
                     resultSet = preparedStatement.getGeneratedKeys();
                     if (resultSet.next()) newUser.setUserId(resultSet.getInt(1));
+                    logger.info("User added to database");
                     return newUser;
                 }
 
             }catch(SQLException e){
+                logger.warning("Error in addUser");
                 e.printStackTrace();
 
             }finally{
@@ -218,9 +232,10 @@ public class UserDAO {
             PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, interations, keyLength);
             SecretKeyFactory skf = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
             byte[] hash = skf.generateSecret(spec).getEncoded();
+            logger.info("Hashing password");
             return Base64.getEncoder().encodeToString(hash);
         }catch (NoSuchAlgorithmException | InvalidKeySpecException e){
-            System.out.println("Caught exception: " + e.getClass().getSimpleName());
+            logger.warning("Error in hashPassword");
             e.printStackTrace();
         }
         return null;

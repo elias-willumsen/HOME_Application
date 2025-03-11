@@ -1,15 +1,14 @@
 
-drop database if exists task_manager;
 
 drop table if exists task;
 drop table if exists user;
 -- drop table if exists group;
 
 create table user (
-    id int primary key auto_increment,
+    user_id int primary key auto_increment,
     username varchar(255) not null,
     password varchar(255) not null,
-    salt varchar(255) not null
+    salt varbinary(255) not null
 );
 
 create table task (

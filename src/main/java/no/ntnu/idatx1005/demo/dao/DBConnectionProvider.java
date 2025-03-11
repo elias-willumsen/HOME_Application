@@ -15,14 +15,14 @@ public class DBConnectionProvider {
 
     private static DBConnectionProvider databaseConnectionProvider;
 
-    private static final String IP_TO_DB_SERVER = "127.0.0.1";
-    private static String DB_NAME = "idatt1005-team16-db";
+    private static final String IP_TO_DB_SERVER = "namox.idi.ntnu.no";
+    private static String DB_NAME = "oleandet";
     private static final String DB_USE_SSL = "?useSSL=false";
 
     public DBConnectionProvider() {
         this.url = "jdbc:mysql://" + IP_TO_DB_SERVER + ":3306/" + DB_NAME + DB_USE_SSL;
-        this.username = "user";
-        this.password = "password";
+        this.username = "oleandet";
+        this.password = "EaKEEp9e";
     }
 
     public DBConnectionProvider(String url, String username, String password) {
