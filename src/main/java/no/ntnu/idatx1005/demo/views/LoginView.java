@@ -13,6 +13,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import no.ntnu.idatx1005.demo.dao.DBConnectionProvider;
+import no.ntnu.idatx1005.demo.dao.UserDAO;
+import no.ntnu.idatx1005.demo.data.User;
 
 import java.util.logging.Logger;
 
@@ -100,7 +103,7 @@ public class LoginView {
 
         // Action for Login button
         loginButton.setOnAction(event -> {
-            String username = usernameField.getText();
+            String username = usernameField.getText().toLowerCase();
             String password = passwordField.getText();
             logger.info("Login button clicked");
             if (authenticate(username, password)) {
@@ -118,9 +121,16 @@ public class LoginView {
 
         // Action for Sign Up button (example navigation)
         signUpButton.setOnAction(event -> {
-            logger.info("Sign Up button clicked");
-            // TODO: Implement navigation to Sign Up view
-            errorLabel.setText("Sign Up feature not implemented yet.");
+            String username = usernameField.getText().toLowerCase();
+            String password = passwordField.getText();
+            logger.info("Register button clicked");
+            if (register(username, password)) {
+                logger.info("Registration successful");
+                errorLabel.setText("Registration successful! Please log in.");
+            } else {
+                logger.warning("Registration failed");
+                errorLabel.setText("Registration failed. Username may already be taken.");
+            }
         });
 
         // Adjusted VBox for vertical and horizontal centering
@@ -146,6 +156,34 @@ public class LoginView {
      * @return True if the authentication is successful, false otherwise.
      */
     private boolean authenticate(String username, String password) {
-        return true; // TODO: Replace with actual authentication logic
+        try {
+            UserDAO userDAO = new UserDAO();
+            User userFromDb = userDAO.getUserByUsername(username);
+
+            if (userFromDb != null) {
+                String hashedPassword = userDAO.hashPassword(password, userFromDb.getSalt());
+                return hashedPassword.equals(userFromDb.getPassword());
+            }
+        } catch (Exception e) {
+            logger.warning("Error during authentication");
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private boolean register(String username, String password) {
+        try {
+            UserDAO userDAO = new UserDAO();
+            User newUser = new User();
+            newUser.setUsername(username);
+            newUser.setPassword(password);
+            User registeredUser = userDAO.addUser(newUser);
+            logger.info("Adding user to database");
+            return registeredUser.getUserId() != 0;
+        } catch (Exception e) {
+            logger.warning("Error creating user");
+            e.printStackTrace();
+            return false;
+        }
     }
 }
