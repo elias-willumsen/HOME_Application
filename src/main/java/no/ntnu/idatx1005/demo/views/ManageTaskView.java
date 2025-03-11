@@ -55,13 +55,16 @@ public class ManageTaskView {
         sortDropdown.getItems().addAll("Sort by Name", "Sort by Date", "Sort by Status");
         sortDropdown.setValue("Sort by Name");
         sortDropdown.setOnAction(event -> sortTasks(sortDropdown.getValue()));
+        sortDropdown.getStyleClass().add("sort-dropdown");
 
         ComboBox<String> filterDropdown = new ComboBox<>();
         filterDropdown.getItems().addAll("All Tasks", "Overdue Tasks", "Tasks This Week", "Recurring Tasks", "Non-Recurring Tasks");
         filterDropdown.setValue("All Tasks");
         filterDropdown.setOnAction(event -> filterTasks(filterDropdown.getValue()));
+        filterDropdown.getStyleClass().add("filter-dropdown");
 
         HBox header = new HBox(10, addTaskButton, sortDropdown, filterDropdown);
+        header.getStyleClass().add("manage-task-header");
         HBox.setHgrow(sortDropdown, Priority.ALWAYS);
         HBox.setHgrow(filterDropdown, Priority.ALWAYS);
 
@@ -70,6 +73,7 @@ public class ManageTaskView {
 
         ScrollPane scrollPane = new ScrollPane(taskList);
         scrollPane.setFitToWidth(true);
+        scrollPane.getStyleClass().add("manage-task-scroll");
 
         root.getChildren().addAll(titleLabel, header, scrollPane);
 
@@ -90,8 +94,6 @@ public class ManageTaskView {
         taskList.getChildren().clear();
         for (Task task : tasks) {
             EditTaskElement taskElement = new EditTaskElement(task, viewManager);
-            Button editButton = new Button("Edit");
-            taskElement.getChildren().add(editButton);
             taskList.getChildren().add(taskElement);
         }
     }

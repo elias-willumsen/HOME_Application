@@ -1,8 +1,11 @@
 package no.ntnu.idatx1005.demo.views.elements;
 
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.views.Route;
 import no.ntnu.idatx1005.demo.views.ViewManager;
@@ -35,8 +38,23 @@ public class EditTaskElement extends HBox {
         editButton.setOnAction(event -> openEditTaskView());
         removeButton.setOnAction(event -> removeTask());
 
-        getChildren().addAll(taskNameLabel, taskDescriptionLabel, taskDueDateLabel, editButton, removeButton);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        getChildren().addAll(
+            taskNameLabel,
+            taskDescriptionLabel,
+            taskDueDateLabel,
+            spacer,
+            editButton,
+            removeButton
+        );
+
         setSpacing(10);
+        setAlignment(Pos.CENTER_LEFT);
+
+        // CSS Class for background / frame
+        getStyleClass().add("task-element-row");
     }
 
     private void openEditTaskView() {
