@@ -1,6 +1,8 @@
 package no.ntnu.idatx1005.demo.data;
 
 
+import java.util.Objects;
+
 /**
  * Class for the User object as saved in database
  */
@@ -96,5 +98,27 @@ public class User {
      */
     public void setSalt(byte[] salt) {
         this.salt = salt;
+    }
+
+    /**
+     * Equals method for the User class
+     * @param o The object to compare
+     * @return True if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User)) return false;
+        User user = (User) o;
+        return userId == user.userId;
+    }
+
+    /**
+     * Hashcode for the User class
+     * @return The hashcode
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(userId);
     }
 }
