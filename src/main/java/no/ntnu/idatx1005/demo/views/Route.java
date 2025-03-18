@@ -10,6 +10,7 @@ public enum Route {
     REMOVE_TASK,
     LOGIN,
     REGISTER,
-    LOGOUT
+    LOGOUT,
+    OWN_TASKS
     // Add other routes as needed
 }

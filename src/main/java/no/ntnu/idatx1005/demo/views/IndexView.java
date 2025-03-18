@@ -63,14 +63,21 @@ public class IndexView {
         viewTasksButton.setOnAction(event -> viewManager.setView(Route.TASKS));
         Button settingsButton = new Button("Settings");
         settingsButton.setOnAction(event -> viewManager.setView(Route.SETTINGS));
-        Button addMemberButton = new Button("Add Member");
+        Button ownTasksButton = new Button("own taskss");
+        ownTasksButton.setOnAction(event -> viewManager.setView(Route.OWN_TASKS));
+        Button logoutButton = new Button("Logout");
+        logoutButton.setOnAction(event -> {
+            viewManager.setCurrentUserId(-1);
+            viewManager.setView(Route.LOGIN);
+        });
 
         styleButton(addTaskButton);
         styleButton(viewTasksButton);
         styleButton(settingsButton);
-        styleButton(addMemberButton);
+        styleButton(ownTasksButton);
+        styleButton(logoutButton);
 
-        sidebar.getChildren().addAll(addTaskButton, viewTasksButton, settingsButton, addMemberButton);
+        sidebar.getChildren().addAll(addTaskButton, viewTasksButton, settingsButton, ownTasksButton, logoutButton);
 
         root.setTop(header);
         root.setLeft(sidebar);

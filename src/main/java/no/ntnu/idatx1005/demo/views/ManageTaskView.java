@@ -4,6 +4,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.views.elements.EditTaskElement;
@@ -24,6 +25,7 @@ public class ManageTaskView {
     private final ViewManager viewManager;
     private List<Task> tasks;
     private VBox taskList;
+    private final TaskDAO taskDAO;
 
     /**
      * Constructor for the ManageTaskView class.
@@ -32,6 +34,7 @@ public class ManageTaskView {
      */
     public ManageTaskView(ViewManager viewManager) {
         this.viewManager = viewManager;
+        this.taskDAO = new TaskDAO();
         setTasks();
     }
 
@@ -84,7 +87,7 @@ public class ManageTaskView {
      * Sets the tasks list.
      */
     private void setTasks() {
-        this.tasks = DataProvider.getTasks();
+        this.tasks = taskDAO.getTasks();
     }
 
     /**

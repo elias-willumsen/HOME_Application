@@ -27,6 +27,7 @@ public class LoginView {
 
     private static final Logger logger = Logger.getLogger(LoginView.class.getName());
     private final ViewManager viewManager;
+    private final UserDAO userDAO;
 
     /**
      * Constructor for the LoginView class.
@@ -35,6 +36,8 @@ public class LoginView {
      */
     public LoginView(ViewManager viewManager) {
         this.viewManager = viewManager;
+        this.userDAO = new UserDAO();
+
     }
 
 
@@ -157,7 +160,6 @@ public class LoginView {
      */
     private boolean authenticate(String username, String password) {
         try {
-            UserDAO userDAO = new UserDAO();
             User userFromDb = userDAO.getUserByUsername(username);
 
             if (userFromDb != null) {
@@ -174,7 +176,6 @@ public class LoginView {
     private boolean register(String username, String password) {
         try {
             if(!password.isEmpty() && password.length()>4 && password != null) {
-                UserDAO userDAO = new UserDAO();
                 User newUser = new User();
                 newUser.setUsername(username);
                 newUser.setPassword(password);
