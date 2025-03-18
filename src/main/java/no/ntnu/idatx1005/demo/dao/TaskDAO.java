@@ -31,6 +31,7 @@ public class TaskDAO {
 
     public TaskDAO() {
         this.connectionProvider = DBConnectionProvider.instance();
+        this.userDAO = new UserDAO();
     }
 
     /**

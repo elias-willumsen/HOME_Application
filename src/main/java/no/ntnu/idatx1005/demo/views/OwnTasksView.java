@@ -4,6 +4,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
+import no.ntnu.idatx1005.demo.dao.TaskSwapDAO;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.data.TaskSwapRequest;
 import no.ntnu.idatx1005.demo.data.User;
@@ -27,7 +28,7 @@ public class OwnTasksView {
 
     private void loadTasks() {
         TaskDAO taskDAO = new TaskDAO();
-        this.tasks = taskDAO.getTasksByUser(currentUser);
+        this.tasks = taskDAO.getTasksForUser(currentUser);
     }
 
     private void loadPendingRequests() {
@@ -94,24 +95,21 @@ public class OwnTasksView {
     }
 
     private void requestTaskSwap(Task task) {
-        // Implement task swap request logic
-        TaskDAO taskDAO = new TaskDAO();
-        taskDAO.requestTaskSwap(currentUser, task);
+        TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
+        taskSwapDAO.requestTaskSwap(currentUser, task);
         loadPendingRequests();
     }
 
     private void acceptTaskSwap(TaskSwapRequest request) {
-        // Implement task swap acceptance logic
-        TaskDAO taskDAO = new TaskDAO();
-        taskDAO.acceptTaskSwap(request);
+        TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
+        taskSwapDAO.acceptTaskSwap(request);
         loadTasks();
         loadPendingRequests();
     }
 
     private void rejectTaskSwap(TaskSwapRequest request) {
-        // Implement task swap rejection logic
-        TaskDAO taskDAO = new TaskDAO();
-        taskDAO.rejectTaskSwap(request);
+        TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
+        taskSwapDAO.rejectTaskSwap(request);
         loadPendingRequests();
     }
 }
