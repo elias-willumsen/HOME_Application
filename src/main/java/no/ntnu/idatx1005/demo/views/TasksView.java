@@ -52,7 +52,7 @@ public class TasksView {
         weekLabel.getStyleClass().add("week-label");
 
         prevButton.setOnAction(event -> {
-            currentWeek = getCurrentWeek();
+            currentWeek = getPreviousWeek(currentWeek);
             weekLabel.setText("Week " + currentWeek);
             updateTasks(root);
         });

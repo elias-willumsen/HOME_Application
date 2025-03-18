@@ -5,6 +5,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.dao.TaskSwapDAO;
+import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.data.TaskSwapRequest;
 import no.ntnu.idatx1005.demo.data.User;
@@ -18,10 +19,14 @@ public class OwnTasksView {
     private final User currentUser;
     private List<Task> tasks;
     private List<TaskSwapRequest> pendingRequests;
+    private final TaskDAO taskDAO;
+    private final UserDAO userDAO;
 
-    public OwnTasksView(ViewManager viewManager, User currentUser) {
+    public OwnTasksView(ViewManager viewManager, int currentUserID) {
         this.viewManager = viewManager;
-        this.currentUser = currentUser;
+        this.taskDAO = new TaskDAO();
+        this.userDAO = new UserDAO();
+        this.currentUser = userDAO.publicGetUserById(currentUserID);
         loadTasks();
         loadPendingRequests();
     }

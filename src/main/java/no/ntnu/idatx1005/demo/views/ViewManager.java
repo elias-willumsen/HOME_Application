@@ -62,8 +62,9 @@ public class ViewManager {
         viewSuppliers.put(Route.MANAGE_TASK, () -> new ManageTaskView(this).createManageTaskView());
         viewSuppliers.put(Route.EDIT_TASK, () -> new EditTaskView(this, currentTask).createEditTaskView());
         viewSuppliers.put(Route.ADD_TASK, () -> new AddTaskView(this).createAddTaskView());
+        viewSuppliers.put(Route.OWN_TASKS, () -> new OwnTasksView(this, currentUserId).createOwnTasksView());
+        viewSuppliers.put(Route.ABOUT, () -> new AboutView(this).createAboutView());
     }
-
     /**
      * Enables dark mode.
      */
