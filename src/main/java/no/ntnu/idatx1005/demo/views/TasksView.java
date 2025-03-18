@@ -40,10 +40,14 @@ public class TasksView {
         root.getStyleClass().add("task-view-root");
 
         HBox header = new HBox(10);
+        header.getStyleClass().add("task-view-header");
+
         Button prevButton = new Button("Previous");
-        prevButton.getStyleClass().add("button prev-button");
+        prevButton.getStyleClass().addAll("button", "prev-button");
+
         Button nextButton = new Button("Next");
-        nextButton.getStyleClass().add("button next-button");
+        nextButton.getStyleClass().addAll("button", "next-button");
+
         Label weekLabel = new Label("Week " + currentWeek);
         weekLabel.getStyleClass().add("week-label");
 

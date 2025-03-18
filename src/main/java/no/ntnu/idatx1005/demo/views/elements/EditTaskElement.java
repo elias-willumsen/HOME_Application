@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.views.Route;
 import no.ntnu.idatx1005.demo.views.ViewManager;
@@ -26,6 +27,9 @@ public class EditTaskElement extends HBox {
         Label taskDescriptionLabel = new Label(task.getTaskDescription());
         taskDescriptionLabel.getStyleClass().add("task-description");
 
+        VBox textWrapper = new VBox(3);
+        textWrapper.getChildren().addAll(taskNameLabel, taskDescriptionLabel);
+
         Label taskDueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
         taskDueDateLabel.getStyleClass().add("task-due-date");
 
@@ -42,8 +46,7 @@ public class EditTaskElement extends HBox {
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         getChildren().addAll(
-            taskNameLabel,
-            taskDescriptionLabel,
+            textWrapper,
             taskDueDateLabel,
             spacer,
             editButton,
