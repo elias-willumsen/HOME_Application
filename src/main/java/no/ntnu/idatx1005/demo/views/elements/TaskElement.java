@@ -10,6 +10,7 @@ import no.ntnu.idatx1005.demo.data.User;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
@@ -105,8 +106,19 @@ public class TaskElement extends VBox {
     }
 
     private String getCountdown(Date dueDate) {
-        LocalDateTime localDueDate = dueDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-        Duration duration = Duration.between(LocalDateTime.now(), localDueDate);
+        // Convert java.sql.Date to java.util.Date if necessary
+        java.util.Date utilDate;
+        if (dueDate instanceof java.sql.Date) {
+            utilDate = new java.util.Date(dueDate.getTime());
+        } else {
+            utilDate = dueDate;
+        }
+
+        LocalDateTime localDateTimeDueDate = utilDate.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime();
+
+        Duration duration = Duration.between(LocalDateTime.now(), localDateTimeDueDate);
         long days = duration.toDays();
         long hours = duration.toHours() % 24;
         long minutes = duration.toMinutes() % 60;
@@ -121,4 +133,5 @@ public class TaskElement extends VBox {
             return minutes + " minutes";
         }
     }
+
 }

@@ -44,8 +44,9 @@ public class TaskDAO {
                 connection = connectionProvider.getConnection();
                 
                 praparedStatement = connection.prepareStatement
-                ("INSERT INTO task (title, description, status, task_difficulty, estimated_time, due_date, is_recurrent, recurrence_interval, user_id, created_at) " + 
-                "Values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+
+                ("INSERT INTO task (title, description, status, task_difficulty, estimated_time, due_date, is_recurrent, recurrence_interval, user_id) " +
+                "Values (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
                 praparedStatement.setString(1, task.getTaskName());
                 praparedStatement.setString(2, task.getTaskDescription());
                 praparedStatement.setBoolean(3, task.getTaskStatus());
@@ -250,13 +251,13 @@ public class TaskDAO {
         if (taskName != null) updateList.add("title= ?");
         if (taskDescription != null) updateList.add("description= ?");
         if (taskDifficulty > 0) updateList.add("task_difficulty= ?");
-        if (estimatedTime > 0) updateList.add("estimated_time");
+        if (estimatedTime > 0) updateList.add("estimated_time= ?");
         if (taskUser > 0) updateList.add("user_id= ?");
         if (duoDate != null) updateList.add("due_date= ?");
-        if (recurrenceInterval > 0) updateList.add("recurrence_interval");
+        if (recurrenceInterval > 0) updateList.add("recurrence_interval= ?");
         updateList.add("status= ?");
         updateList.add("is_recurrent= ?");
-        updateList.add("updated_at= ?");
+
 
         sql += String.join(", ", updateList) + " WHERE taskId = ?";
         try {
