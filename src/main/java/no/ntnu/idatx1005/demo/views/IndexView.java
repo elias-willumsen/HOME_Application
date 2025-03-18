@@ -32,7 +32,7 @@ public class IndexView {
      * @return A new BorderPane containing the index layout.
      */
     public BorderPane createIndexView() {
-        BorderPane root = new BorderPane();
+        this.root = new BorderPane();
         root.getStyleClass().add("root");
 
         // Top Header
@@ -108,7 +108,6 @@ public class IndexView {
      *
      * @param button The button to style.
      */
-    private void styleButton(Button button) {
-        button.getStyleClass().add("button");
-    }
+
+    private void styleButton(Button button) { button.getStyleClass().addAll("button", "sidebar-button"); };
 }
