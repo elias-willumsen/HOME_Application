@@ -8,9 +8,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
+import java.util.List;
 
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
+import no.ntnu.idatx1005.demo.data.User;
+
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 /**
  * Data access object for Task
@@ -18,9 +21,11 @@ import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 public class TaskDAO {
 
     private DBConnectionProvider connectionProvider;
+    private UserDAO userDAO;
 
     public TaskDAO(DBConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
+        this.userDAO = new UserDAO(connectionProvider);
     }
 
 
@@ -134,7 +139,6 @@ public class TaskDAO {
         PreparedStatement preparedStatement = null;
         Connection connection = null;
         ResultSet resultSet = null;
-        UserDAO user = new UserDAO();
         try {
             connection = connectionProvider.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM task");
@@ -152,7 +156,7 @@ public class TaskDAO {
                 task.setDueDate(resultSet.getDate("due_date"));
                 task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
                 task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
-                task.setTaskUser(user.publicGetUserById(resultSet.getInt("user_id")));
+                task.setTaskUser(userDAO.publicGetUserById(resultSet.getInt("user_id")));
                 tasks.add(task);
             }
         } catch (SQLException e) {
@@ -288,5 +292,128 @@ public class TaskDAO {
             close(connection, preparedStatement, null);
         }
         return false;
+    }
+
+
+    /**
+     * Get the tasks corresponding to a given user.
+     *
+     * @param user The user to get tasks for.
+     * @return A list of tasks for the given user.
+     */
+    public ArrayList<Task> getTasksForUser(User user) {
+        ArrayList<Task> tasks = new ArrayList<>();
+        PreparedStatement preparedStatement = null;
+        Connection connection = null;
+        ResultSet resultSet = null;
+
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE user_id=?");
+            preparedStatement.setInt(1, user.getUserId());
+            resultSet = preparedStatement.executeQuery();
+
+            Task task;
+            while (resultSet.next()) {
+                task = new Task();
+                task.setTaskId(resultSet.getInt("id"));
+                task.setTaskName(resultSet.getString("title"));
+                task.setTaskDescription(resultSet.getString("description"));
+                task.setTaskStatus(resultSet.getBoolean("status"));
+                task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimated_time"));
+                task.setDueDate(resultSet.getDate("due_date"));
+                task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
+                task.setTaskUser(user);
+                tasks.add(task);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return tasks;
+    }
+
+    /**
+     * Get the tasks corresponding to a given user ID.
+     *
+     * @param userId The ID of the user to get tasks for.
+     * @return A list of tasks for the given user ID.
+     */
+    public ArrayList<Task> getTasksForUserID(int userId) {
+        ArrayList<Task> tasks = new ArrayList<>();
+        PreparedStatement preparedStatement = null;
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE user_id=?");
+            preparedStatement.setInt(1, userId);
+            resultSet = preparedStatement.executeQuery();
+            Task task;
+            while (resultSet.next()) {
+                task = new Task();
+                task.setTaskId(resultSet.getInt("id"));
+                task.setTaskName(resultSet.getString("title"));
+                task.setTaskDescription(resultSet.getString("description"));
+                task.setTaskStatus(resultSet.getBoolean("status"));
+                task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimated_time"));
+                task.setDueDate(resultSet.getDate("due_date"));
+                task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
+                task.setTaskUser(userDAO.publicGetUserById(resultSet.getInt("user_id")));
+                tasks.add(task);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+
+        return tasks;
+    }
+
+    /**
+     * Get the tasks corresponding to a given week.
+     *
+     * @param week The week to get tasks for.
+     * @return A list of tasks for the given week.
+     */
+    public ArrayList<Task> getTasksForWeek(int week) {
+        ArrayList<Task> tasks = new ArrayList<>();
+        PreparedStatement preparedStatement = null;
+        Connection connection = null;
+        ResultSet resultSet = null;
+
+        try {
+            connection = connectionProvider.getConnection();
+            String sql = "SELECT * FROM task WHERE WEEK(due_date) = ?";
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, week);
+            resultSet = preparedStatement.executeQuery();
+
+            while (resultSet.next()) {
+                Task task = new Task();
+                task.setTaskId(resultSet.getInt("id"));
+                task.setTaskName(resultSet.getString("title"));
+                task.setTaskDescription(resultSet.getString("description"));
+                task.setTaskStatus(resultSet.getBoolean("status"));
+                task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimated_time"));
+                task.setDueDate(resultSet.getDate("due_date"));
+                task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
+                task.setTaskUser(userDAO.publicGetUserById(resultSet.getInt("user_id")));
+                tasks.add(task);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return tasks;
     }
 }
