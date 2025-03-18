@@ -37,6 +37,33 @@ public class UserDAO {
     }
 
     /**
+     * Method for getting a user id from the database
+     *
+     * @param username
+     * @return userId as int
+     */
+    public static int getUserId(String username) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        int userId = 0;
+        try {
+            connection = DBConnectionProvider.instance().getConnection();
+            preparedStatement = connection.prepareStatement("SELECT user_id FROM user WHERE username = ?");
+            preparedStatement.setString(1, username);
+            resultSet = preparedStatement.executeQuery();
+            if(resultSet.next()) {
+                userId = resultSet.getInt("user_id");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return userId;
+    }
+
+    /**
      * Returns a List of all registered users
      * @return List of Users
      */
