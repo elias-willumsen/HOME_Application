@@ -243,22 +243,25 @@ public class TaskDAO {
      * @param taskId task id int
      * @return true if edits was successful, false if not
      */
-    public boolean editTask(String taskName, String taskDescription, 
-    boolean taskStatus, int taskDifficulty, int estimatedTime,
-    int taskUser, Date duoDate, boolean isRecurring, int recurrenceInterval, int taskId) {
+    public boolean editTask(Task task){
+        
+        //String taskName, String taskDescription, 
+        //boolean taskStatus, int taskDifficulty, int estimatedTime,
+        //int taskUser, Date duoDate, boolean isRecurring, int recurrenceInterval, int taskId 
+    
         Connection connection = null;
         PreparedStatement preparedStatement = null;
 
         String sql = "UPDATE task SET ";
 
         ArrayList<String> updateList = new ArrayList<>();
-        if (taskName != null) updateList.add("title= ?");
-        if (taskDescription != null) updateList.add("description= ?");
-        if (taskDifficulty > 0) updateList.add("task_difficulty= ?");
-        if (estimatedTime > 0) updateList.add("estimated_time= ?");
-        if (taskUser > 0) updateList.add("user_id= ?");
-        if (duoDate != null) updateList.add("due_date= ?");
-        if (recurrenceInterval > 0) updateList.add("recurrence_interval= ?");
+        if (task.getTaskName() != null) updateList.add("title= ?");
+        if (task.getTaskDescription() != null) updateList.add("description= ?");
+        if (task.getTaskDifficulty() > 0) updateList.add("task_difficulty= ?");
+        if (task.getEstimatedTime() > 0) updateList.add("estimated_time= ?");
+        if (task.getTaskUser().getUserId() > 0) updateList.add("user_id= ?");
+        if (task.getDueDate() != null) updateList.add("due_date= ?");
+        if (task.getRecurrenceInterval() > 0) updateList.add("recurrence_interval= ?");
         updateList.add("status= ?");
         updateList.add("is_recurrent= ?");
 
@@ -269,16 +272,16 @@ public class TaskDAO {
             preparedStatement = connection.prepareStatement(sql);
 
             int index = 1;
-            if (taskName != null) preparedStatement.setString(index++, taskName);
-            if (taskDescription != null) preparedStatement.setString(index++, taskDescription);
-            if (taskDifficulty > 0) preparedStatement.setInt(index++, taskDifficulty);
-            if (estimatedTime > 0) preparedStatement.setInt(index++, estimatedTime);
-            if (taskUser > 0) preparedStatement.setInt(index++, taskUser);
-            if (duoDate != null) preparedStatement.setDate(index++, new java.sql.Date(duoDate.getTime()));
-            if (recurrenceInterval > 0) preparedStatement.setInt(index++, recurrenceInterval);
-            preparedStatement.setBoolean(index++, taskStatus);
-            preparedStatement.setBoolean(index++, isRecurring);
-            preparedStatement.setInt(index, taskId);
+            if (task.getTaskName() != null) preparedStatement.setString(index++, task.getTaskName());
+            if (task.getTaskDescription() != null) preparedStatement.setString(index++, task.getTaskDescription());
+            if (task.getTaskDifficulty() > 0) preparedStatement.setInt(index++, task.getTaskDifficulty());
+            if (task.getEstimatedTime() > 0) preparedStatement.setInt(index++, task.getEstimatedTime());
+            if (task.getTaskUser().getUserId() > 0) preparedStatement.setInt(index++, task.getTaskUser().getUserId());
+            if (task.getDueDate() != null) preparedStatement.setDate(index++, new java.sql.Date(task.getDueDate().getTime()));
+            if (task.getRecurrenceInterval() > 0) preparedStatement.setInt(index++, task.getRecurrenceInterval());
+            preparedStatement.setBoolean(index++, task.getTaskStatus());
+            preparedStatement.setBoolean(index++, task.getIsRecurring());
+            preparedStatement.setInt(index, task.getTaskId());
             
             int result = preparedStatement.executeUpdate();
             if(result == 1) return true;
