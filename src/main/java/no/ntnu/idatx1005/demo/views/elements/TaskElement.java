@@ -27,9 +27,12 @@ public class TaskElement extends VBox {
         this.tasks = tasks;
 
         globalProgressBar = new ProgressBar(0);
+        globalProgressBar.setPrefWidth(300);
         updateGlobalProgressBar();
 
         VBox taskList = new VBox(10);
+        taskList.setMaxWidth(Double.MAX_VALUE);
+        VBox.setVgrow(taskList, Priority.ALWAYS);
         taskList.getStyleClass().add("task-element");
 
         Label globalProgressLabel = new Label("Overall Progress");
@@ -43,6 +46,7 @@ public class TaskElement extends VBox {
             List<Task> userTasks = entry.getValue();
 
             ProgressBar userProgressBar = new ProgressBar(0);
+            userProgressBar.setPrefWidth(200);
             updateUserProgressBar(userProgressBar, userTasks);
 
             Label userNameLabel = new Label(userName);
@@ -85,11 +89,18 @@ public class TaskElement extends VBox {
             TitledPane userTitledPane = new TitledPane(userName, userTaskList);
             userTitledPane.setGraphic(header);
             userTitledPane.setExpanded(false);
+            userTitledPane.setMaxWidth(Double.MAX_VALUE);
+            userTitledPane.setCollapsible(true);
 
             taskList.getChildren().add(userTitledPane);
         }
 
         scrollPane = new ScrollPane(taskList);
+        scrollPane.getStyleClass().add("scroll-pane");
+        scrollPane.setFitToWidth(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.setPrefHeight(600);
 
         getChildren().add(scrollPane);
         setSpacing(10);
