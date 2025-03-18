@@ -11,6 +11,7 @@ public enum Route {
     LOGIN,
     REGISTER,
     LOGOUT,
-    OWN_TASKS
+    OWN_TASKS,
+    ABOUT
     // Add other routes as needed
 }

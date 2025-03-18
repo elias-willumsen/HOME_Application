@@ -57,15 +57,17 @@ public class IndexView {
         sidebar = new VBox(10);
         sidebar.getStyleClass().add("sidebar");
 
-        Button addTaskButton = new Button("Manage Task");
+        Button addTaskButton = new Button("Manage tasks");
         addTaskButton.setOnAction(event -> viewManager.setView(Route.MANAGE_TASK));
         Button viewTasksButton = new Button("Home");
         viewTasksButton.setOnAction(event -> viewManager.setView(Route.TASKS));
         Button settingsButton = new Button("Settings");
         settingsButton.setOnAction(event -> viewManager.setView(Route.SETTINGS));
-        Button ownTasksButton = new Button("own taskss");
+        Button ownTasksButton = new Button("Your tasks");
         ownTasksButton.setOnAction(event -> viewManager.setView(Route.OWN_TASKS));
-        Button logoutButton = new Button("Logout");
+        Button aboutButton = new Button("About");
+        aboutButton.setOnAction(event -> viewManager.setView(Route.ABOUT));
+        Button logoutButton = new Button("Log out");
         logoutButton.setOnAction(event -> {
             viewManager.setCurrentUserId(-1);
             viewManager.setView(Route.LOGIN);
@@ -76,8 +78,9 @@ public class IndexView {
         styleButton(settingsButton);
         styleButton(ownTasksButton);
         styleButton(logoutButton);
+        styleButton(aboutButton);
 
-        sidebar.getChildren().addAll(addTaskButton, viewTasksButton, settingsButton, ownTasksButton, logoutButton);
+        sidebar.getChildren().addAll(viewTasksButton, addTaskButton, ownTasksButton, settingsButton, aboutButton, logoutButton);
 
         root.setTop(header);
         root.setLeft(sidebar);
