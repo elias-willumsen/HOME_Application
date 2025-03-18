@@ -43,3 +43,13 @@ create table settings (
     font_size int not null,
     foreign key (user_id) references user(id)
 );
+
+CREATE TABLE task_swap_requests (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    task_id INT NOT NULL,
+    requester_id INT NOT NULL,
+    requested_user_id INT NOT NULL,
+    FOREIGN KEY (task_id) REFERENCES task(id),
+    FOREIGN KEY (requester_id) REFERENCES user(user_id),
+    FOREIGN KEY (requested_user_id) REFERENCES user(user_id)
+);

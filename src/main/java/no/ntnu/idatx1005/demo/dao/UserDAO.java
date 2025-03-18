@@ -125,7 +125,7 @@ public class UserDAO {
      * @param userId userId as int
      * @return requested user object if found, null if not found
      */
-    private User getUserById(int userId) {
+    User getUserById(int userId) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;

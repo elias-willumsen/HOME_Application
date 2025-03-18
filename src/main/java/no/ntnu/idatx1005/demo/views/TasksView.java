@@ -48,13 +48,14 @@ public class TasksView {
         weekLabel.getStyleClass().add("week-label");
 
         prevButton.setOnAction(event -> {
-            currentWeek--;
+            currentWeek = getCurrentWeek();
             weekLabel.setText("Week " + currentWeek);
             updateTasks(root);
         });
 
         nextButton.setOnAction(event -> {
-            currentWeek++;
+
+            currentWeek = getNextWeek(currentWeek);
             weekLabel.setText("Week " + currentWeek);
             updateTasks(root);
         });
@@ -94,5 +95,31 @@ public class TasksView {
         LocalDate now = LocalDate.now();
         WeekFields weekFields = WeekFields.of(Locale.getDefault());
         return now.get(weekFields.weekOfWeekBasedYear());
+    }
+
+    /**
+     * Get the next week number.
+     *
+     * @param currentWeek The current week number.
+     * @return The next week number.
+     */
+    private int getNextWeek(int currentWeek) {
+        if (currentWeek == 52) {
+            return 1;
+        }
+        return currentWeek + 1;
+    }
+
+    /**
+     * Get the previous week number.
+     *
+     * @param currentWeek The current week number.
+     * @return The previous week number.
+     */
+    private int getPreviousWeek(int currentWeek) {
+        if (currentWeek == 1) {
+            return 52;
+        }
+        return currentWeek - 1;
     }
 }

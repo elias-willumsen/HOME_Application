@@ -8,10 +8,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
-import java.util.List;
 
 import no.ntnu.idatx1005.demo.data.Task;
-import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.User;
 
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
@@ -62,7 +60,6 @@ public class TaskDAO {
                 praparedStatement.setBoolean(7, task.getIsRecurring());
                 praparedStatement.setInt(8, task.getRecurrenceInterval());
                 praparedStatement.setInt(9, task.getTaskUser().getUserId());
-                praparedStatement.setTimestamp(10, new Timestamp(System.currentTimeMillis()));
                 int result = praparedStatement.executeUpdate();
 
                 if (result == 1) {
@@ -111,7 +108,7 @@ public class TaskDAO {
      *  @param taskId taskId as int
      *  @return requested task object if found, null if not found
      */
-    private Task getTaskById(int taskId) {
+    Task getTaskById(int taskId) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;
