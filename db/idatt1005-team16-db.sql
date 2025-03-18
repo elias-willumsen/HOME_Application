@@ -33,7 +33,7 @@ create table task (
 --     invite_code varchar(255) not null,
 --     foreign key (user_id) references user(id),
 --    foreign key (task_id) references task(id)
---);
+-- );
 
 create table settings (
     user_id int not null,

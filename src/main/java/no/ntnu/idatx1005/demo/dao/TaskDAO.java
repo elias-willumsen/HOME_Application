@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
 
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
@@ -43,6 +44,7 @@ public class TaskDAO {
                 connection = connectionProvider.getConnection();
                 
                 praparedStatement = connection.prepareStatement
+
                 ("INSERT INTO task (title, description, status, task_difficulty, estimated_time, due_date, is_recurrent, recurrence_interval, user_id) " +
                 "Values (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
                 praparedStatement.setString(1, task.getTaskName());
@@ -54,6 +56,7 @@ public class TaskDAO {
                 praparedStatement.setBoolean(7, task.getIsRecurring());
                 praparedStatement.setInt(8, task.getRecurrenceInterval());
                 praparedStatement.setInt(9, task.getTaskUser().getUserId());
+                praparedStatement.setTimestamp(10, new Timestamp(System.currentTimeMillis()));
                 int result = praparedStatement.executeUpdate();
 
                 if (result == 1) {
@@ -81,7 +84,7 @@ public class TaskDAO {
       PreparedStatement preparedStatement = null;
       try {
         connection = connectionProvider.getConnection();
-        preparedStatement = connection.prepareStatement("DELETE FROM task WHERE taskId= ?");
+        preparedStatement = connection.prepareStatement("DELETE FROM task WHERE id= ?");
         preparedStatement.setInt(1, task.getTaskId());
         int result = preparedStatement.executeUpdate();
         
@@ -109,7 +112,7 @@ public class TaskDAO {
         Task task = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE taskId=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE id=?");
             preparedStatement.setInt(1, taskId);
             resultSet = preparedStatement.executeQuery();
             task = getTaskFromResultSet(resultSet);
@@ -173,7 +176,7 @@ public class TaskDAO {
         Task task = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE taskName=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE title=?");
             preparedStatement.setString(1, taskName);
             resultSet = preparedStatement.executeQuery();
             task = getTaskFromResultSet(resultSet);
@@ -255,6 +258,7 @@ public class TaskDAO {
         updateList.add("status= ?");
         updateList.add("is_recurrent= ?");
 
+
         sql += String.join(", ", updateList) + " WHERE taskId = ?";
         try {
             connection = connectionProvider.getConnection();
@@ -270,6 +274,7 @@ public class TaskDAO {
             if (recurrenceInterval > 0) preparedStatement.setInt(index++, recurrenceInterval);
             preparedStatement.setBoolean(index++, taskStatus);
             preparedStatement.setBoolean(index++, isRecurring);
+            preparedStatement.setTimestamp(index++, new Timestamp(System.currentTimeMillis()));
             preparedStatement.setInt(index, taskId);
             
             int result = preparedStatement.executeUpdate();
