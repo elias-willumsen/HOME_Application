@@ -55,22 +55,21 @@ public class EditTaskView {
         descriptionField.setPromptText("Task Description");
         descriptionField.getStyleClass().add("input-field");
 
-        datePicker = new DatePicker(LocalDate.now());
-        datePicker.setValue(task.getDueDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
-        datePicker.getStyleClass().add("input-field");
+        // Handle java.sql.Date to java.util.Date conversion
+        Date dueDate = task.getDueDate();
+        LocalDate localDueDate;
+        if (dueDate instanceof java.sql.Date) {
+            localDueDate = new java.util.Date(dueDate.getTime()).toInstant()
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate();
+        } else {
+            localDueDate = dueDate.toInstant()
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate();
+        }
 
-        Spinner<LocalTime> timeSpinner = new Spinner<>(new SpinnerValueFactory.ListSpinnerValueFactory<>(
-                FXCollections.observableArrayList(
-                        LocalTime.of(0, 0), LocalTime.of(1, 0), LocalTime.of(2, 0), LocalTime.of(3, 0),
-                        LocalTime.of(4, 0), LocalTime.of(5, 0), LocalTime.of(6, 0), LocalTime.of(7, 0),
-                        LocalTime.of(8, 0), LocalTime.of(9, 0), LocalTime.of(10, 0), LocalTime.of(11, 0),
-                        LocalTime.of(12, 0), LocalTime.of(13, 0), LocalTime.of(14, 0), LocalTime.of(15, 0),
-                        LocalTime.of(16, 0), LocalTime.of(17, 0), LocalTime.of(18, 0), LocalTime.of(19, 0),
-                        LocalTime.of(20, 0), LocalTime.of(21, 0), LocalTime.of(22, 0), LocalTime.of(23, 0)
-                )
-        ));
-        timeSpinner.getValueFactory().setValue(task.getDueDate().toInstant().atZone(ZoneId.systemDefault()).toLocalTime());
-        timeSpinner.getStyleClass().add("input-field");
+        datePicker = new DatePicker(localDueDate);
+        datePicker.getStyleClass().add("input-field");
 
         recurrableCheckBox = new CheckBox("Recurrable");
         recurrableCheckBox.setSelected(task.getIsRecurring());
@@ -102,8 +101,6 @@ public class EditTaskView {
         form.add(descriptionField, 1, 1);
         form.add(new Label("Date:"), 0, 2);
         form.add(datePicker, 1, 2);
-        form.add(new Label("Time:"), 0, 3);
-        form.add(timeSpinner, 1, 3);
         form.add(new Label("Reoccurring:"), 0, 4);
         form.add(recurrableCheckBox, 1, 4);
         form.add(new Label("Interval:"), 0, 5);
@@ -132,7 +129,12 @@ public class EditTaskView {
         task.setDueDate(Date.from(datePicker.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant()));
         task.setIsRecurring(recurrableCheckBox.isSelected());
         if (recurrableCheckBox.isSelected()) {
-            task.setRecurrenceInterval(Integer.parseInt(recurrenceIntervalField.getText()));
+            String intervalText = recurrenceIntervalField.getText();
+            if (!intervalText.isEmpty()) {
+                task.setRecurrenceInterval(Integer.parseInt(intervalText));
+            } else {
+                task.setRecurrenceInterval(0); // or handle as needed
+            }
         }
         //taskDAO.updateTask(task);
         viewManager.setView(Route.MANAGE_TASK);
