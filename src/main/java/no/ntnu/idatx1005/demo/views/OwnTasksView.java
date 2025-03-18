@@ -32,7 +32,7 @@ public class OwnTasksView {
     }
 
     private void loadPendingRequests() {
-        TaskDAO taskDAO = new TaskDAO();
+        TaskSwapDAO taskDAO = new TaskSwapDAO();
         this.pendingRequests = taskDAO.getPendingRequestsForUser(currentUser);
     }
 
