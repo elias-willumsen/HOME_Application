@@ -80,7 +80,7 @@ public class UserDAO {
             User user;
             while (resultSet.next()) {
                 user = new User();
-                user.setUserId(resultSet.getInt("userId"));
+                user.setUserId(resultSet.getInt("user_id"));
                 user.setUsername(resultSet.getString("username"));
                 users.add(user);
                 logger.info("User added to list");
@@ -132,7 +132,7 @@ public class UserDAO {
         User user = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM user WHERE userId=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM user WHERE user_id=?");
             preparedStatement.setInt(1, userId);
             resultSet = preparedStatement.executeQuery();
             user = getUserFromResultSet(resultSet);
@@ -284,17 +284,17 @@ public class UserDAO {
         String hashedPassword = "";
         User user = null;
         if(password == null){
-            sql = "UPDATE user SET username = ? WHERE userId = ?";
+            sql = "UPDATE user SET username = ? WHERE user_id = ?";
         }else {
             user = getUserById(userId);
             if(user.getPassword() == null){
                 user.setSalt(generateSalt());
                 hashedPassword = hashPassword(password, user.getSalt());
-                sql = "UPDATE user SET username = ?, password = ?, salt = ? WHERE userId = ?";
+                sql = "UPDATE user SET username = ?, password = ?, salt = ? WHERE user_id = ?";
                 updatePasswordWithSalt = true;
             }else{
                 hashedPassword = hashPassword(password, user.getSalt());
-                sql = "UPDATE user SET username = ?, password = ? WHERE userId = ?";
+                sql = "UPDATE user SET username = ?, password = ? WHERE user_id = ?";
                 updatePassword = true;
             }
         }
@@ -336,7 +336,7 @@ public class UserDAO {
         PreparedStatement preparedStatement = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("DELETE FROM user WHERE userId= ?");
+            preparedStatement = connection.prepareStatement("DELETE FROM user WHERE user_id= ?");
             preparedStatement.setInt(1, user.getUserId());
             int result = preparedStatement.executeUpdate();
 
@@ -364,7 +364,7 @@ public class UserDAO {
         ResultSet resultSet = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM user WHERE userId = ?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM user WHERE user_id = ?");
             preparedStatement.setInt(1, user.getUserId());
             resultSet = preparedStatement.executeQuery();
             if(resultSet.next()) {

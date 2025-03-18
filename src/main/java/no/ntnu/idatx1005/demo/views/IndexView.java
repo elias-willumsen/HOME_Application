@@ -57,7 +57,7 @@ public class IndexView {
         sidebar = new VBox(10);
         sidebar.getStyleClass().add("sidebar");
 
-        Button addTaskButton = new Button("Add Task");
+        Button addTaskButton = new Button("Manage Task");
         addTaskButton.setOnAction(event -> viewManager.setView(Route.MANAGE_TASK));
         Button viewTasksButton = new Button("Home");
         viewTasksButton.setOnAction(event -> viewManager.setView(Route.TASKS));

@@ -6,6 +6,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
+import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
 
@@ -60,6 +61,7 @@ public class AddTaskView {
         datePicker.setValue(LocalDate.now());
         datePicker.getStyleClass().add("input-field");
 
+        /*
         timeSpinner = new Spinner<>(new SpinnerValueFactory.ListSpinnerValueFactory<>(
                 FXCollections.observableArrayList(
                         LocalTime.of(0, 0), LocalTime.of(1, 0), LocalTime.of(2, 0), LocalTime.of(3, 0),
@@ -72,7 +74,7 @@ public class AddTaskView {
         ));
         timeSpinner.getValueFactory().setValue(LocalTime.now());
         timeSpinner.getStyleClass().add("input-field");
-
+        */
         estimateField = new TextField();
         estimateField.setPromptText("Estimated Time (minutes)");
         estimateField.getStyleClass().add("input-field");
@@ -107,8 +109,8 @@ public class AddTaskView {
         form.add(descriptionField, 1, 1);
         form.add(new Label("Date:"), 0, 2);
         form.add(datePicker, 1, 2);
-        form.add(new Label("Time:"), 0, 3);
-        form.add(timeSpinner, 1, 3);
+        //form.add(new Label("Time:"), 0, 3);
+        //form.add(timeSpinner, 1, 3);
         form.add(new Label("Estimated Time:"), 0, 4);
         form.add(estimateField, 1, 4);
         form.add(new Label("Reoccurring:"), 0, 5);
@@ -136,11 +138,12 @@ public class AddTaskView {
         String name = nameField.getText();
         String description = descriptionField.getText();
         LocalDate date = datePicker.getValue();
-        LocalTime time = timeSpinner.getValue();
+        //LocalTime time = timeSpinner.getValue();
         int estimateTime = Integer.parseInt(estimateField.getText());
         boolean isRecurring = recurrableCheckBox.isSelected();
         int recurrenceInterval = isRecurring ? Integer.parseInt(recurrenceIntervalField.getText()) : 0;
 
+        UserDAO userDAO = new UserDAO();
         Task newTask = new Task(
                 DataProvider.getTasks().size() + 1, // Generate a new ID
                 name,
@@ -148,10 +151,10 @@ public class AddTaskView {
                 false,
                 1,
                 estimateTime,
-                Date.from(date.atTime(time).atZone(ZoneId.systemDefault()).toInstant()),
+                Date.from(date.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()),
                 isRecurring,
                 recurrenceInterval,
-                DataProvider.getUsers().get(0) //TODO: CHANGE TO make it dynamic, or let them assign a user. 
+                userDAO.getUserByUsername("oleander")
         );
         TaskDAO taskDAO = new TaskDAO();
         taskDAO.addTask(newTask);
