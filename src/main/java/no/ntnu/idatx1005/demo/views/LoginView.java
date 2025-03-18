@@ -110,7 +110,7 @@ public class LoginView {
                 logger.info("Authentication successful");
                 errorLabel.setText("Login successful!");
                 viewManager.setView(Route.TASKS);
-                int userId = 1; // TODO: Replace with actual user ID
+                int userId = UserDAO.getUserId(username);
                 viewManager.setCurrentUserId(userId);
                 viewManager.loadSettings(userId);
             } else {

@@ -17,7 +17,7 @@ public class DBConnectionProvider {
 
     private static final String IP_TO_DB_SERVER = "namox.idi.ntnu.no";
     private static String DB_NAME = "oleandet";
-    private static final String DB_USE_SSL = "?useSSL=false";
+    private static final String DB_USE_SSL = "?useSSL=false&allowPublicKeyRetrieval=true";
 
     public DBConnectionProvider() {
         this.url = "jdbc:mysql://" + IP_TO_DB_SERVER + ":3306/" + DB_NAME + DB_USE_SSL;
