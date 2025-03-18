@@ -80,7 +80,7 @@ public class UserDAO {
             User user;
             while (resultSet.next()) {
                 user = new User();
-                user.setUserId(resultSet.getInt("userId"));
+                user.setUserId(resultSet.getInt("user_id"));
                 user.setUsername(resultSet.getString("username"));
                 users.add(user);
                 logger.info("User added to list");
@@ -284,7 +284,7 @@ public class UserDAO {
         String hashedPassword = "";
         User user = null;
         if(password == null){
-            sql = "UPDATE user SET username = ? WHERE userId = ?";
+            sql = "UPDATE user SET username = ? WHERE user_id = ?";
         }else {
             user = getUserById(userId);
             if(user.getPassword() == null){

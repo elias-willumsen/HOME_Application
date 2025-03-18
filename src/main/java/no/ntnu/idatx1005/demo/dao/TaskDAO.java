@@ -56,7 +56,6 @@ public class TaskDAO {
                 praparedStatement.setBoolean(7, task.getIsRecurring());
                 praparedStatement.setInt(8, task.getRecurrenceInterval());
                 praparedStatement.setInt(9, task.getTaskUser().getUserId());
-                praparedStatement.setTimestamp(10, new Timestamp(System.currentTimeMillis()));
                 int result = praparedStatement.executeUpdate();
 
                 if (result == 1) {
@@ -259,7 +258,7 @@ public class TaskDAO {
         updateList.add("is_recurrent= ?");
 
 
-        sql += String.join(", ", updateList) + " WHERE taskId = ?";
+        sql += String.join(", ", updateList) + " WHERE id = ?";
         try {
             connection = connectionProvider.getConnection();
             preparedStatement = connection.prepareStatement(sql);
@@ -274,7 +273,6 @@ public class TaskDAO {
             if (recurrenceInterval > 0) preparedStatement.setInt(index++, recurrenceInterval);
             preparedStatement.setBoolean(index++, taskStatus);
             preparedStatement.setBoolean(index++, isRecurring);
-            preparedStatement.setTimestamp(index++, new Timestamp(System.currentTimeMillis()));
             preparedStatement.setInt(index, taskId);
             
             int result = preparedStatement.executeUpdate();
