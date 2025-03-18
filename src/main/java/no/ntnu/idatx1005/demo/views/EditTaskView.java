@@ -136,7 +136,7 @@ public class EditTaskView {
                 task.setRecurrenceInterval(0); // or handle as needed
             }
         }
-        //taskDAO.updateTask(task);
+        taskDAO.editTask(task);
         viewManager.setView(Route.MANAGE_TASK);
     }
 }
