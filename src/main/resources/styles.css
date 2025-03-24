@@ -147,16 +147,15 @@
 }
 
 .task-name {
-    font-size: 14px;
-    font-weight: bold;
-    min-width: 150px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
 }
 
 .task-description {
-    font-size: 14px;
-    font-family: "Arial", sans-serif;
-    color: gray;
-    min-width: 200px;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial", sans-serif;
+    -fx-text-fill: #666;
 }
 
 .task-due-date, .task-countdown, .task-checkbox {
@@ -165,6 +164,7 @@
 }
 
 .task-checkbox {
+    -fx-alignment: center-right;
     min-width: 50px;
 }
 
