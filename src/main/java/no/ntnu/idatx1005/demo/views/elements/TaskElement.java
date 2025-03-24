@@ -10,7 +10,6 @@ import no.ntnu.idatx1005.demo.data.User;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
@@ -117,7 +116,6 @@ public class TaskElement extends VBox {
     }
 
     private String getCountdown(Date dueDate) {
-        // Convert java.sql.Date to java.util.Date if necessary
         java.util.Date utilDate;
         if (dueDate instanceof java.sql.Date) {
             utilDate = new java.util.Date(dueDate.getTime());
