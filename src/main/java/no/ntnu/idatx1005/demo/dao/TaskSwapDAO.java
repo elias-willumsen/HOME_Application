@@ -124,4 +124,30 @@ public class TaskSwapDAO {
         }
         return requests;
     }
+
+    /**
+     * Get all sent task swap requests by the current user.
+     * @param currentUser The current user.
+     * @return A list of sent task swap requests.
+     */
+    public List<TaskSwapRequest> getSentRequestsByUser(User currentUser) {
+        List<TaskSwapRequest> requests = new ArrayList<>();
+        String sql = "SELECT * FROM task_swap_requests WHERE requester_id = ?";
+        try (Connection connection = connectionProvider.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, currentUser.getUserId());
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                TaskSwapRequest request = new TaskSwapRequest();
+                request.setId(resultSet.getInt("id"));
+                request.setTask(taskDAO.getTaskById(resultSet.getInt("task_id")));
+                request.setRequester(userDAO.getUserById(resultSet.getInt("requester_id")));
+                request.setRequestedUser(userDAO.getUserById(resultSet.getInt("requested_user_id")));
+                requests.add(request);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return requests;
+    }
 }

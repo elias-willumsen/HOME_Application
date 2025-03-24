@@ -20,6 +20,7 @@ public class OwnTasksView {
     private final User currentUser;
     private List<Task> tasks;
     private List<TaskSwapRequest> pendingRequests;
+    private List<TaskSwapRequest> sentRequests;
     private final TaskDAO taskDAO;
     private final UserDAO userDAO;
     private final List<User> allUsers;
@@ -33,6 +34,7 @@ public class OwnTasksView {
         this.allUsers = userDAO.getUsers();
         loadTasks();
         loadPendingRequests();
+        loadSentRequests();
     }
 
     private void loadTasks() {
@@ -43,6 +45,11 @@ public class OwnTasksView {
     private void loadPendingRequests() {
         TaskSwapDAO taskDAO = new TaskSwapDAO();
         this.pendingRequests = taskDAO.getPendingRequestsForUser(currentUser);
+    }
+
+    private void loadSentRequests() {
+        TaskSwapDAO taskDAO = new TaskSwapDAO();
+        this.sentRequests = taskDAO.getSentRequestsByUser(currentUser);
     }
 
     public VBox createOwnTasksView() {
@@ -141,10 +148,30 @@ public class OwnTasksView {
         ScrollPane pendingRequestScrollPane = new ScrollPane(pendingRequestList);
         pendingRequestScrollPane.setFitToWidth(true);
 
+        VBox sentRequestList = new VBox(10);
+        sentRequestList.getStyleClass().add("sent-request-list");
+
+        Label sentRequestsLabel = new Label("Sent Task Swap Requests");
+        sentRequestsLabel.getStyleClass().add("sent-requests-title");
+
+        for (TaskSwapRequest request : sentRequests) {
+            HBox requestItem = new HBox(10);
+            requestItem.getStyleClass().add("request-item");
+
+            Label requestLabel = new Label("Task: " + request.getTask().getTaskName() + " to " + request.getRequestedUser().getUsername());
+            requestLabel.getStyleClass().add("request-label");
+
+            requestItem.getChildren().add(requestLabel);
+            sentRequestList.getChildren().add(requestItem);
+        }
+
+        ScrollPane sentRequestScrollPane = new ScrollPane(sentRequestList);
+        sentRequestScrollPane.setFitToWidth(true);
+
         pendingRequestStatusLabel = new Label();
         updatePendingRequestStatus();
 
-        root.getChildren().addAll(titleLabel, taskScrollPane, pendingRequestsLabel, pendingRequestScrollPane, pendingRequestStatusLabel);
+        root.getChildren().addAll(titleLabel, taskScrollPane, pendingRequestsLabel, pendingRequestScrollPane, sentRequestsLabel, sentRequestScrollPane, pendingRequestStatusLabel);
 
         return root;
     }
@@ -153,6 +180,7 @@ public class OwnTasksView {
         TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
         taskSwapDAO.requestTaskSwap(currentUser, task, selectedUser);
         loadPendingRequests();
+        loadSentRequests();
         updatePendingRequestStatus();
     }
 
@@ -161,6 +189,7 @@ public class OwnTasksView {
         taskSwapDAO.acceptTaskSwap(request);
         loadTasks();
         loadPendingRequests();
+        loadSentRequests();
         updatePendingRequestStatus();
     }
 
@@ -168,6 +197,7 @@ public class OwnTasksView {
         TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
         taskSwapDAO.rejectTaskSwap(request);
         loadPendingRequests();
+        loadSentRequests();
         updatePendingRequestStatus();
     }
 
