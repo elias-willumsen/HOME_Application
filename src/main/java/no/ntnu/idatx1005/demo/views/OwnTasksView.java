@@ -27,6 +27,12 @@ public class OwnTasksView {
     private VBox sentRequestList;
     private final TaskSwapDAO taskSwapDAO;
 
+    /**
+     * Constructor for the OwnTasksView class.
+     *
+     * @param viewManager The view manager to use.
+     * @param currentUserID The ID of the current user.
+     */
     public OwnTasksView(ViewManager viewManager, int currentUserID) {
         this.viewManager = viewManager;
         this.taskDAO = new TaskDAO();
