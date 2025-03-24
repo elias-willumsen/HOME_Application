@@ -54,8 +54,8 @@ public class EditTaskElement extends HBox {
 
         getChildren().addAll(
             textWrapper,
-            taskDueDateLabel,
             spacer,
+            taskDueDateLabel,
             editButton,
             removeButton
         );
