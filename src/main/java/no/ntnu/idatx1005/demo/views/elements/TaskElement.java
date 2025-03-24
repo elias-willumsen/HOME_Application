@@ -5,6 +5,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import no.ntnu.idatx1005.demo.dao.TaskDAO;
+import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.data.User;
 
@@ -17,13 +19,27 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * The TaskElement class represents the task element of the application.
+ * This class is responsible for creating the UI elements for tasks.
+ */
 public class TaskElement extends VBox {
     private final ProgressBar globalProgressBar;
     private final List<Task> tasks;
     private final ScrollPane scrollPane;
+    private final TaskDAO taskDAO = new TaskDAO();
+    private final UserDAO userDAO = new UserDAO();
+    private final User currentUser;
 
-    public TaskElement(List<Task> tasks) {
+    /**
+     * Constructor for the TaskElement class.
+     *
+     * @param tasks      The list of tasks to display.
+     * @param currentUser The current user.
+     */
+    public TaskElement(List<Task> tasks, int currentUser) {
         this.tasks = tasks;
+        this.currentUser = userDAO.publicGetUserById(currentUser);
 
         globalProgressBar = new ProgressBar(0);
         globalProgressBar.setPrefWidth(300);
@@ -75,8 +91,10 @@ public class TaskElement extends VBox {
                 CheckBox doneCheckBox = new CheckBox("");
                 doneCheckBox.setSelected(task.getTaskStatus());
                 doneCheckBox.getStyleClass().add("task-checkbox");
+                doneCheckBox.setDisable(!task.getTaskUser().equals(this.currentUser));
                 doneCheckBox.setOnAction(event -> {
                     task.setTaskStatus(doneCheckBox.isSelected());
+                    taskDAO.changeTaskStatus(task);
                     updateGlobalProgressBar();
                     updateUserProgressBar(userProgressBar, userTasks);
                 });
@@ -105,16 +123,31 @@ public class TaskElement extends VBox {
         setSpacing(10);
     }
 
+    /**
+     * Updates the progress bars.
+     */
     private void updateGlobalProgressBar() {
         long completedTasks = tasks.stream().filter(Task::getTaskStatus).count();
         globalProgressBar.setProgress((double) completedTasks / tasks.size());
     }
 
+    /**
+     * Updates the user progress bar.
+     *
+     * @param progressBar The progress bar to update.
+     * @param userTasks   The list of tasks for the user.
+     */
     private void updateUserProgressBar(ProgressBar progressBar, List<Task> userTasks) {
         long completedTasks = userTasks.stream().filter(Task::getTaskStatus).count();
         progressBar.setProgress((double) completedTasks / userTasks.size());
     }
 
+    /**
+     * Get the countdown to the due date.
+     *
+     * @param dueDate The due date.
+     * @return The countdown to the due date.
+     */
     private String getCountdown(Date dueDate) {
         java.util.Date utilDate;
         if (dueDate instanceof java.sql.Date) {
@@ -142,5 +175,4 @@ public class TaskElement extends VBox {
             return minutes + " minutes";
         }
     }
-
 }
