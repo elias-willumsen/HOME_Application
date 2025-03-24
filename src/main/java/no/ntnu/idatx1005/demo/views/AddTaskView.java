@@ -144,8 +144,9 @@ public class AddTaskView {
         int recurrenceInterval = isRecurring ? Integer.parseInt(recurrenceIntervalField.getText()) : 0;
 
         UserDAO userDAO = new UserDAO();
+        TaskDAO taskDAO = new TaskDAO();
         Task newTask = new Task(
-                DataProvider.getTasks().size() + 1, // Generate a new ID
+                taskDAO.getTasks().size() + 1, // Generate a new ID
                 name,
                 description,
                 false,
@@ -154,9 +155,8 @@ public class AddTaskView {
                 Date.from(date.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()),
                 isRecurring,
                 recurrenceInterval,
-                userDAO.getUserByUsername("oleander")
+                userDAO.getUserByUsername("oleander") //Fix this.
         );
-        TaskDAO taskDAO = new TaskDAO();
         taskDAO.addTask(newTask);
         viewManager.setView(Route.MANAGE_TASK);
     }

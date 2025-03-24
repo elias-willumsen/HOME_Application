@@ -10,11 +10,17 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+/**
+ * The DataProvider class is responsible for providing data to the application.
+ */
 public class DataProvider {
 
     private static final List<User> users = new ArrayList<>();
     private static final List<Task> tasks = new ArrayList<>();
 
+    /**
+     * Load data into the data provider.
+     */
     public static void loadData() {
         users.add(new User(1, "JohnDoe", "john.doe@example.com", new byte[0]));
         users.add(new User(2, "TrymDoe", "ads", new byte[0]));
@@ -46,20 +52,39 @@ public class DataProvider {
         tasks.add(new Task(21, "Task 12", "Description 12", true, 3, 60, generateMinusDueDate(1), false, 0, users.get(0)));
     }
 
+    /**
+     * Generate a due date for a task.
+     * @param daysFromNow The number of days from now to generate the due date.
+     * @return A new Date object representing the due date.
+     */
     private static Date generateDueDate(int daysFromNow) {
         return Date.from(LocalDate.now().plusDays(daysFromNow).atTime(LocalTime.now()).atZone(ZoneId.systemDefault()).toInstant());
     }
 
+    /**
+     * Generate a due date for a task.
+     * @param daysMinusNow The number of days from now to generate the due date.
+     * @return A new Date object representing the due date.
+     */
     private static Date generateMinusDueDate(int daysMinusNow) {
         return Date.from(LocalDate.now().minusDays(daysMinusNow).atTime(LocalTime.now()).atZone(ZoneId.systemDefault()).toInstant());
     }
 
+    /**
+     * Get the list of users.
+     * @return The list of users.
+     */
     public static List<User> getUsers() {
         return users;
     }
 
+    /**
+     * Get the list of tasks.
+     * @return The list of tasks.
+     */
     public static List<Task> getTasks() {
         return tasks;
+
     }
 
     public static List<Task> getTasksForWeek(int weekNumber) {
