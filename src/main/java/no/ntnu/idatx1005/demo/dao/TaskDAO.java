@@ -1,16 +1,16 @@
 package no.ntnu.idatx1005.demo.dao;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.Timestamp;
+import java.util.logging.Logger;
 
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.data.User;
+import org.slf4j.LoggerFactory;
 
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 /**
@@ -18,8 +18,10 @@ import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
  */
 public class TaskDAO {
 
+    private static final org.slf4j.Logger log = LoggerFactory.getLogger(TaskDAO.class);
     private DBConnectionProvider connectionProvider;
     private UserDAO userDAO;
+    private static final Logger logger = Logger.getLogger(TaskDAO.class.getName());
 
     public TaskDAO(DBConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
@@ -69,6 +71,7 @@ public class TaskDAO {
                 }
             } catch(SQLException e) {
                 e.printStackTrace();
+                logger.warning("Error adding task to database");
             } finally {
                 close(connection, praparedStatement, resultSet);
             }
@@ -96,6 +99,7 @@ public class TaskDAO {
         }
       } catch (SQLException e) {
         e.printStackTrace();
+        logger.warning("Error deleting task from database");
       } finally {
         close(connection, preparedStatement, null);
       }
@@ -121,6 +125,7 @@ public class TaskDAO {
             task = getTaskFromResultSet(resultSet);
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting task from database");
         } finally {
             close(connection, preparedStatement, resultSet);
         }
@@ -159,6 +164,7 @@ public class TaskDAO {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting tasks from database");
         } finally {
             close(connection, preparedStatement, resultSet);
         }
@@ -184,6 +190,7 @@ public class TaskDAO {
             task = getTaskFromResultSet(resultSet);
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting task from database");
         } finally {
             close(connection, preparedStatement, resultSet);
         }
@@ -216,6 +223,7 @@ public class TaskDAO {
             }
         }catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting task from database");
         } 
         finally {
             close(null, null, resultSet);
@@ -279,6 +287,7 @@ public class TaskDAO {
 
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error editing task in database");
         } finally {
             close(connection, preparedStatement, null);
         }
@@ -321,6 +330,7 @@ public class TaskDAO {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting tasks from database");
         } finally {
             close(connection, preparedStatement, resultSet);
         }
@@ -360,6 +370,7 @@ public class TaskDAO {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting tasks from database");
         } finally {
             close(connection, preparedStatement, resultSet);
         }
@@ -402,9 +413,30 @@ public class TaskDAO {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            logger.warning("Error getting tasks from database");
         } finally {
             close(connection, preparedStatement, resultSet);
         }
         return tasks;
+    }
+
+    /**
+     * Change the task status for a given task.
+     *
+     * @param task the task we want to change the status for
+     */
+    public void changeTaskStatus(Task task) {
+        String sql = "UPDATE task SET status = ? WHERE id = ?";
+        try (Connection connection = connectionProvider.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setBoolean(1, task.getTaskStatus());
+            statement.setInt(2, task.getTaskId());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            logger.warning("Error changing task status in database");
+        } finally {
+            close(connectionProvider.getConnection(), null, null);
+        }
     }
 }

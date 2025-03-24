@@ -82,7 +82,7 @@ public class TasksView {
     private void updateTasks(VBox root) {
         TaskDAO taskDAO = new TaskDAO();
         List<Task> tasks = taskDAO.getTasks();
-        TaskElement taskElement = new TaskElement(tasks);
+        TaskElement taskElement = new TaskElement(tasks, viewManager.getCurrentUserId());
         if (root.getChildren().size() > 1) {
             root.getChildren().set(1, taskElement);
         } else {
