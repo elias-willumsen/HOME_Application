@@ -43,13 +43,13 @@ public class TaskSwapDAO {
      * @param currentUser The current user.
      * @param task The task to swap.
      */
-    public void requestTaskSwap(User currentUser, Task task) {
+    public void requestTaskSwap(User currentUser, Task task, User requestedUser) {
         String sql = "INSERT INTO task_swap_requests (task_id, requester_id, requested_user_id) VALUES (?, ?, ?)";
         try (Connection connection = connectionProvider.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, task.getTaskId());
             preparedStatement.setInt(2, currentUser.getUserId());
-            preparedStatement.setInt(3, task.getTaskUser().getUserId());
+            preparedStatement.setInt(3, requestedUser.getUserId());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();

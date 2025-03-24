@@ -3,6 +3,7 @@ package no.ntnu.idatx1005.demo.views;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.dao.TaskSwapDAO;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
@@ -21,12 +22,15 @@ public class OwnTasksView {
     private List<TaskSwapRequest> pendingRequests;
     private final TaskDAO taskDAO;
     private final UserDAO userDAO;
+    private final List<User> allUsers;
+    private Label pendingRequestStatusLabel;
 
     public OwnTasksView(ViewManager viewManager, int currentUserID) {
         this.viewManager = viewManager;
         this.taskDAO = new TaskDAO();
         this.userDAO = new UserDAO();
         this.currentUser = userDAO.publicGetUserById(currentUserID);
+        this.allUsers = userDAO.getUsers();
         loadTasks();
         loadPendingRequests();
     }
@@ -61,13 +65,53 @@ public class OwnTasksView {
             Label taskDescriptionLabel = new Label(task.getTaskDescription());
             taskDescriptionLabel.getStyleClass().add("task-description");
 
+            ComboBox<User> userComboBox = new ComboBox<>();
+            userComboBox.getItems().addAll(allUsers.stream().filter(user -> !user.equals(currentUser)).collect(Collectors.toList()));
+            userComboBox.setPromptText("Select user");
+
+            userComboBox.setCellFactory(param -> new ListCell<User>() {
+                @Override
+                protected void updateItem(User user, boolean empty) {
+                    super.updateItem(user, empty);
+                    if (empty || user == null) {
+                        setText(null);
+                    } else {
+                        setText(user.getUsername());
+                    }
+                }
+            });
+
+            userComboBox.setButtonCell(new ListCell<User>() {
+                @Override
+                protected void updateItem(User user, boolean empty) {
+                    super.updateItem(user, empty);
+                    if (empty || user == null) {
+                        setText("Select user");
+                    } else {
+                        setText(user.getUsername());
+                    }
+                }
+            });
+
             Button swapButton = new Button("Request Swap");
             swapButton.getStyleClass().add("swap-button");
-            swapButton.setOnAction(event -> requestTaskSwap(task));
+            swapButton.setOnAction(event -> {
+                User selectedUser = userComboBox.getValue();
+                if (selectedUser != null) {
+                    requestTaskSwap(task, selectedUser);
+                } else {
+                    // Handle case where no user is selected
+                    Alert alert = new Alert(Alert.AlertType.WARNING, "Please select a user to swap with.");
+                    alert.showAndWait();
+                }
+            });
 
-            taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, swapButton);
+            taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, userComboBox, swapButton);
             taskList.getChildren().add(taskItem);
         }
+
+        ScrollPane taskScrollPane = new ScrollPane(taskList);
+        taskScrollPane.setFitToWidth(true);
 
         VBox pendingRequestList = new VBox(10);
         pendingRequestList.getStyleClass().add("pending-request-list");
@@ -94,15 +138,22 @@ public class OwnTasksView {
             pendingRequestList.getChildren().add(requestItem);
         }
 
-        root.getChildren().addAll(titleLabel, taskList, pendingRequestsLabel, pendingRequestList);
+        ScrollPane pendingRequestScrollPane = new ScrollPane(pendingRequestList);
+        pendingRequestScrollPane.setFitToWidth(true);
+
+        pendingRequestStatusLabel = new Label();
+        updatePendingRequestStatus();
+
+        root.getChildren().addAll(titleLabel, taskScrollPane, pendingRequestsLabel, pendingRequestScrollPane, pendingRequestStatusLabel);
 
         return root;
     }
 
-    private void requestTaskSwap(Task task) {
+    private void requestTaskSwap(Task task, User selectedUser) {
         TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
-        taskSwapDAO.requestTaskSwap(currentUser, task);
+        taskSwapDAO.requestTaskSwap(currentUser, task, selectedUser);
         loadPendingRequests();
+        updatePendingRequestStatus();
     }
 
     private void acceptTaskSwap(TaskSwapRequest request) {
@@ -110,11 +161,21 @@ public class OwnTasksView {
         taskSwapDAO.acceptTaskSwap(request);
         loadTasks();
         loadPendingRequests();
+        updatePendingRequestStatus();
     }
 
     private void rejectTaskSwap(TaskSwapRequest request) {
         TaskSwapDAO taskSwapDAO = new TaskSwapDAO();
         taskSwapDAO.rejectTaskSwap(request);
         loadPendingRequests();
+        updatePendingRequestStatus();
+    }
+
+    private void updatePendingRequestStatus() {
+        if (pendingRequests.isEmpty()) {
+            pendingRequestStatusLabel.setText("No pending requests.");
+        } else {
+            pendingRequestStatusLabel.setText("You have " + pendingRequests.size() + " pending request(s).");
+        }
     }
 }
