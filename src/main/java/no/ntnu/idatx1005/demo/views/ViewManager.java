@@ -116,9 +116,9 @@ public class ViewManager {
         Parent view = viewSuppliers.get(route).get();
         if (view != null) {
             if (route == Route.LOGIN) {
-                Scene scene = new Scene(view, 100, 800);
+                Scene scene = new Scene(view, 1000, 800);
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
-                stage.setScene(scene);
+                stage.setScene(scene)
             } else {
                 IndexView newIndexView = new IndexView(this);
                 newIndexView.setCenterContent(view);
