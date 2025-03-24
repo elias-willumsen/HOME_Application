@@ -8,24 +8,41 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The TaskSwapDAO class is responsible for handling task swap requests in the database.
+ */
 public class TaskSwapDAO {
 
     private DBConnectionProvider connectionProvider;
     private UserDAO userDAO;
     private TaskDAO taskDAO;
 
+    /**
+     * Constructor for the TaskSwapDAO class.
+     *
+     * @param connectionProvider The connection provider to use.
+     */
     public TaskSwapDAO(DBConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
         this.userDAO = new UserDAO(connectionProvider);
         this.taskDAO = new TaskDAO(connectionProvider);
     }
 
+    /**
+     * Constructor for the TaskSwapDAO class.
+     */
     public TaskSwapDAO() {
         this.connectionProvider = DBConnectionProvider.instance();
         this.userDAO = new UserDAO();
         this.taskDAO = new TaskDAO();
     }
 
+    /**
+     * Request a task swap.
+     *
+     * @param currentUser The current user.
+     * @param task The task to swap.
+     */
     public void requestTaskSwap(User currentUser, Task task) {
         String sql = "INSERT INTO task_swap_requests (task_id, requester_id, requested_user_id) VALUES (?, ?, ?)";
         try (Connection connection = connectionProvider.getConnection();
@@ -39,6 +56,11 @@ public class TaskSwapDAO {
         }
     }
 
+    /**
+     * Accept a task swap request.
+     *
+     * @param request The request to accept.
+     */
     public void acceptTaskSwap(TaskSwapRequest request) {
         String updateTaskSql = "UPDATE task SET user_id = ? WHERE id = ?";
         String deleteRequestSql = "DELETE FROM task_swap_requests WHERE id = ?";
@@ -60,6 +82,11 @@ public class TaskSwapDAO {
         }
     }
 
+    /**
+     * Reject a task swap request.
+     *
+     * @param request The request to reject.
+     */
     public void rejectTaskSwap(TaskSwapRequest request) {
         String sql = "DELETE FROM task_swap_requests WHERE id = ?";
         try (Connection connection = connectionProvider.getConnection();
@@ -71,6 +98,12 @@ public class TaskSwapDAO {
         }
     }
 
+    /**
+     * Get all pending task swap requests for the current user.
+     *
+     * @param currentUser The current user.
+     * @return A list of pending task swap requests.
+     */
     public List<TaskSwapRequest> getPendingRequestsForUser(User currentUser) {
         List<TaskSwapRequest> requests = new ArrayList<>();
         String sql = "SELECT * FROM task_swap_requests WHERE requested_user_id = ?";

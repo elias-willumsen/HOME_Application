@@ -383,6 +383,12 @@ public class UserDAO {
         return false;
     }
 
+    /**
+     *  Method that returns a user object with the given id
+     *
+     * @param id the users id as an int.
+     * @return User object
+     */
     public User publicGetUserById(int id) {
         return getUserById(id);
     }
