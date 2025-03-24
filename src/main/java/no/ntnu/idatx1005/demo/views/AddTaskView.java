@@ -28,7 +28,7 @@ public class AddTaskView {
     private DatePicker datePicker;
     private CheckBox recurrableCheckBox;
     private TextField recurrenceIntervalField;
-    private Spinner<LocalTime> timeSpinner;
+    private Spinner<Integer> difficultySpinner;
 
     /**
      * Constructor for the AddTaskView class.
@@ -61,20 +61,11 @@ public class AddTaskView {
         datePicker.setValue(LocalDate.now());
         datePicker.getStyleClass().add("input-field");
 
-        /*
-        timeSpinner = new Spinner<>(new SpinnerValueFactory.ListSpinnerValueFactory<>(
-                FXCollections.observableArrayList(
-                        LocalTime.of(0, 0), LocalTime.of(1, 0), LocalTime.of(2, 0), LocalTime.of(3, 0),
-                        LocalTime.of(4, 0), LocalTime.of(5, 0), LocalTime.of(6, 0), LocalTime.of(7, 0),
-                        LocalTime.of(8, 0), LocalTime.of(9, 0), LocalTime.of(10, 0), LocalTime.of(11, 0),
-                        LocalTime.of(12, 0), LocalTime.of(13, 0), LocalTime.of(14, 0), LocalTime.of(15, 0),
-                        LocalTime.of(16, 0), LocalTime.of(17, 0), LocalTime.of(18, 0), LocalTime.of(19, 0),
-                        LocalTime.of(20, 0), LocalTime.of(21, 0), LocalTime.of(22, 0), LocalTime.of(23, 0)
-                )
-        ));
-        timeSpinner.getValueFactory().setValue(LocalTime.now());
-        timeSpinner.getStyleClass().add("input-field");
-        */
+
+        difficultySpinner = new Spinner<>(1, 5, 1);
+        difficultySpinner.getStyleClass().add(Spinner.STYLE_CLASS_SPLIT_ARROWS_HORIZONTAL);
+
+
         estimateField = new TextField();
         estimateField.setPromptText("Estimated Time (minutes)");
         estimateField.getStyleClass().add("input-field");
@@ -109,8 +100,8 @@ public class AddTaskView {
         form.add(descriptionField, 1, 1);
         form.add(new Label("Date:"), 0, 2);
         form.add(datePicker, 1, 2);
-        //form.add(new Label("Time:"), 0, 3);
-        //form.add(timeSpinner, 1, 3);
+        form.add(new Label("Difficulty:"), 0, 3);
+        form.add(difficultySpinner, 1, 3);
         form.add(new Label("Estimated Time:"), 0, 4);
         form.add(estimateField, 1, 4);
         form.add(new Label("Reoccurring:"), 0, 5);
@@ -138,7 +129,7 @@ public class AddTaskView {
         String name = nameField.getText();
         String description = descriptionField.getText();
         LocalDate date = datePicker.getValue();
-        //LocalTime time = timeSpinner.getValue();
+        int diffeculty  = difficultySpinner.getValue();
         int estimateTime = Integer.parseInt(estimateField.getText());
         boolean isRecurring = recurrableCheckBox.isSelected();
         int recurrenceInterval = isRecurring ? Integer.parseInt(recurrenceIntervalField.getText()) : 0;
@@ -150,7 +141,7 @@ public class AddTaskView {
                 name,
                 description,
                 false,
-                1,
+                diffeculty,
                 estimateTime,
                 Date.from(date.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant()),
                 isRecurring,
