@@ -63,18 +63,18 @@ public class TaskSwapDAO {
      */
     public void acceptTaskSwap(TaskSwapRequest request) {
         String updateTaskSql = "UPDATE task SET user_id = ? WHERE id = ?";
-        String deleteRequestSql = "DELETE FROM task_swap_requests WHERE id = ?";
+        String deleteRequestsSql = "DELETE FROM task_swap_requests WHERE task_id = ?";
         try (Connection connection = connectionProvider.getConnection();
              PreparedStatement updateTaskStmt = connection.prepareStatement(updateTaskSql);
-             PreparedStatement deleteRequestStmt = connection.prepareStatement(deleteRequestSql)) {
+             PreparedStatement deleteRequestsStmt = connection.prepareStatement(deleteRequestsSql)) {
             connection.setAutoCommit(false);
 
             updateTaskStmt.setInt(1, request.getRequestedUser().getUserId());
             updateTaskStmt.setInt(2, request.getTask().getTaskId());
             updateTaskStmt.executeUpdate();
 
-            deleteRequestStmt.setInt(1, request.getId());
-            deleteRequestStmt.executeUpdate();
+            deleteRequestsStmt.setInt(1, request.getTask().getTaskId());
+            deleteRequestsStmt.executeUpdate();
 
             connection.commit();
         } catch (SQLException e) {

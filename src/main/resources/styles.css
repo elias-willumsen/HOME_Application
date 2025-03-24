@@ -409,4 +409,41 @@
     -fx-background-radius: 5;
 }
 
+.own-tasks-root {
+    -fx-padding: 20px;
+    -fx-background-color: #f9f9f9;
+}
+
+.own-tasks-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-margin-bottom: 20px;
+}
+
+.pending-request-list, .sent-request-list {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 5px;
+    -fx-padding: 10px;
+}
+.request-item {
+    -fx-padding: 10px;
+}
+
+.swap-button, .accept-button, .reject-button {
+    -fx-background-color: #007bff;
+    -fx-color: #ffffff;
+    -fx-border: none;
+    -fx-padding: 5px 10px;
+    -fx-border-radius: 3px;
+    -fx-cursor: pointer;
+}
+
+.swap-button:hover, .accept-button:hover, .reject-button:hover {
+    -fx-background-color: #0056b3;
+}
+
+.swap-button:disabled, .accept-button:disabled, .reject-button:disabled {
+    -fx-background-color: #cccccc;
+    -fx-cursor: not-allowed;
+}
 

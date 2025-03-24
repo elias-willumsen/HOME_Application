@@ -26,6 +26,7 @@ public class EditTaskView {
     private DatePicker datePicker;
     private CheckBox recurrableCheckBox;
     private TextField recurrenceIntervalField;
+    private Spinner<Integer> difficultySpinner;
 
     /**
      * Constructor for the EditTaskView class.
@@ -89,6 +90,9 @@ public class EditTaskView {
         cancelButton.getStyleClass().add("button");
         cancelButton.setOnAction(event -> viewManager.setView(Route.MANAGE_TASK));
 
+        difficultySpinner = new Spinner<>(1, 5, task.getTaskDifficulty());
+        difficultySpinner.getStyleClass().add("input-field");
+
         HBox buttons = new HBox(10, saveButton, cancelButton);
         buttons.getStyleClass().add("button-container");
 
@@ -105,6 +109,8 @@ public class EditTaskView {
         form.add(recurrableCheckBox, 1, 4);
         form.add(new Label("Interval:"), 0, 5);
         form.add(recurrenceIntervalField, 1, 5);
+        form.add(new Label("Difficulty:"), 0, 6);
+        form.add(difficultySpinner, 1, 6);
 
         root.getChildren().addAll(titleLabel, form, buttons);
 
@@ -128,6 +134,7 @@ public class EditTaskView {
         task.setTaskDescription(descriptionField.getText());
         task.setDueDate(Date.from(datePicker.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant()));
         task.setIsRecurring(recurrableCheckBox.isSelected());
+        task.setTaskDifficulty(difficultySpinner.getValue());
         if (recurrableCheckBox.isSelected()) {
             String intervalText = recurrenceIntervalField.getText();
             if (!intervalText.isEmpty()) {
