@@ -111,7 +111,7 @@ public class TaskElement extends VBox {
                 userTaskList.getChildren().add(taskItem);
             }
 
-            TitledPane userTitledPane = new TitledPane(userName, userTaskList);
+            TitledPane userTitledPane = new TitledPane(null, userTaskList);
             userTitledPane.setGraphic(header);
             userTitledPane.setExpanded(false);
             userTitledPane.setMaxWidth(Double.MAX_VALUE);
