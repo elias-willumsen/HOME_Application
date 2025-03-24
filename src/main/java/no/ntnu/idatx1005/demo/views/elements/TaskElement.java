@@ -60,12 +60,16 @@ public class TaskElement extends VBox {
                 HBox taskItem = new HBox(10);
                 taskItem.getStyleClass().add("task-item");
 
+                VBox leftBox = new VBox(2);
                 Label taskNameLabel = new Label(task.getTaskName());
                 taskNameLabel.getStyleClass().add("task-name");
 
                 Label taskDescriptionLabel = new Label(task.getTaskDescription());
                 taskDescriptionLabel.getStyleClass().add("task-description");
+                leftBox.getChildren().addAll(taskNameLabel, taskDescriptionLabel);
 
+                HBox rightBox = new HBox(10);
+                rightBox.setPrefWidth(300);
                 Label dueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
                 dueDateLabel.getStyleClass().add("task-due-date");
 
@@ -80,8 +84,12 @@ public class TaskElement extends VBox {
                     updateGlobalProgressBar();
                     updateUserProgressBar(userProgressBar, userTasks);
                 });
+                rightBox.getChildren().addAll(dueDateLabel, countdownLabel, doneCheckBox);
 
-                taskItem.getChildren().addAll(taskNameLabel, taskDescriptionLabel, dueDateLabel, countdownLabel, doneCheckBox);
+                Region taskSpacer = new Region();
+                HBox.setHgrow(taskSpacer, Priority.ALWAYS);
+
+                taskItem.getChildren().addAll(leftBox, taskSpacer, rightBox);
                 userTaskList.getChildren().add(taskItem);
             }
 
