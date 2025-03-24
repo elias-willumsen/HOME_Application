@@ -137,12 +137,12 @@ public class ManageTaskView {
     private void filterTasks(String filter) {
         switch (filter) {
             case "Overdue Tasks":
-                tasks = DataProvider.getTasks().stream()
+                tasks = taskDAO.getTasks().stream()
                         .filter(task -> task.getDueDate().before(new Date()) && !task.getTaskStatus())
                         .collect(Collectors.toList());
                 break;
             case "Tasks This Week":
-                tasks = DataProvider.getTasks().stream()
+                tasks = taskDAO.getTasks().stream()
                         .filter(task -> {
                             LocalDate now = LocalDate.now();
                             LocalDate dueDate = task.getDueDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -152,17 +152,17 @@ public class ManageTaskView {
                         .collect(Collectors.toList());
                 break;
             case "Recurring Tasks":
-                tasks = DataProvider.getTasks().stream()
+                tasks = taskDAO.getTasks().stream()
                         .filter(Task::getIsRecurring)
                         .collect(Collectors.toList());
                 break;
             case "Non-Recurring Tasks":
-                tasks = DataProvider.getTasks().stream()
+                tasks = taskDAO.getTasks().stream()
                         .filter(task -> !task.getIsRecurring())
                         .collect(Collectors.toList());
                 break;
             default:
-                tasks = DataProvider.getTasks();
+                tasks = taskDAO.getTasks();
                 break;
         }
         updateTaskList();
