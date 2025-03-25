@@ -1,5 +1,6 @@
 package no.ntnu.idatx1005.demo.dao;
 
+import com.mysql.cj.log.Log;
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.data.TaskSwapRequest;
 import no.ntnu.idatx1005.demo.data.User;
@@ -7,6 +8,7 @@ import no.ntnu.idatx1005.demo.data.User;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * The TaskSwapDAO class is responsible for handling task swap requests in the database.
@@ -16,6 +18,7 @@ public class TaskSwapDAO {
     private DBConnectionProvider connectionProvider;
     private UserDAO userDAO;
     private TaskDAO taskDAO;
+    private static Logger logger = Logger.getLogger(TaskSwapDAO.class.getName());
 
     /**
      * Constructor for the TaskSwapDAO class.
@@ -44,15 +47,34 @@ public class TaskSwapDAO {
      * @param task The task to swap.
      */
     public void requestTaskSwap(User currentUser, Task task, User requestedUser) {
-        String sql = "INSERT INTO task_swap_requests (task_id, requester_id, requested_user_id) VALUES (?, ?, ?)";
+        // First, check if a similar request already exists
+        String checkDuplicateSql = "SELECT COUNT(*) FROM task_swap_requests " +
+                "WHERE task_id = ? AND requester_id = ? AND requested_user_id = ?";
+
+        String insertSql = "INSERT INTO task_swap_requests (task_id, requester_id, requested_user_id) VALUES (?, ?, ?)";
+
         try (Connection connection = connectionProvider.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setInt(1, task.getTaskId());
-            preparedStatement.setInt(2, currentUser.getUserId());
-            preparedStatement.setInt(3, requestedUser.getUserId());
-            preparedStatement.executeUpdate();
+             PreparedStatement checkStmt = connection.prepareStatement(checkDuplicateSql);
+             PreparedStatement insertStmt = connection.prepareStatement(insertSql)) {
+
+            // Check for existing duplicate requests
+            checkStmt.setInt(1, task.getTaskId());
+            checkStmt.setInt(2, currentUser.getUserId());
+            checkStmt.setInt(3, requestedUser.getUserId());
+
+            ResultSet resultSet = checkStmt.executeQuery();
+            if (resultSet.next() && resultSet.getInt(1) > 0) {
+                throw new IllegalStateException("A similar task swap request already exists.");
+            }
+
+            insertStmt.setInt(1, task.getTaskId());
+            insertStmt.setInt(2, currentUser.getUserId());
+            insertStmt.setInt(3, requestedUser.getUserId());
+            insertStmt.executeUpdate();
+
         } catch (SQLException e) {
-            e.printStackTrace();
+            logger.warning("Failed to request task swap.");
+            logger.warning(e.getMessage());
         }
     }
 
