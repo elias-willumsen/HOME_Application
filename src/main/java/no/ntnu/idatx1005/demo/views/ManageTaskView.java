@@ -145,7 +145,7 @@ public class ManageTaskView {
                 tasks = taskDAO.getTasks().stream()
                         .filter(task -> {
                             LocalDate now = LocalDate.now();
-                            LocalDate dueDate = task.getDueDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                            LocalDate dueDate = ((java.sql.Date) task.getDueDate()).toLocalDate();
                             return dueDate.isAfter(now.minusDays(now.getDayOfWeek().getValue())) &&
                                     dueDate.isBefore(now.plusDays(7 - now.getDayOfWeek().getValue()));
                         })
