@@ -498,6 +498,58 @@
     -fx-background-color: linear-gradient(to bottom, #4D5B6D, #3D4B5D);
 }
 
+/* Styling for SettingsView */
+.settings-root {
+    -fx-padding: 40;
+    -fx-spacing: 30;
+    -fx-alignment: top-center;
+}
+
+.settings-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.settings-container {
+    -fx-background-color: #f9f9f9;
+    -fx-padding: 25;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1);
+}
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 10;
+    -fx-font-size: 14px;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4, 0, 0, 1);
+}
+
+.combo-box:hover {
+    -fx-border-color: #6D8299;
+}
+
+.slider {
+    -fx-padding: 5 0 5 0;
+}
+
+.slider .track {
+    -fx-background-color: #ddd;
+    -fx-background-radius: 5;
+}
+
+.slider .thumb {
+    -fx-background-color: #6D8299;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 14;
+    -fx-pref-height: 14;
+}
 
 
 
