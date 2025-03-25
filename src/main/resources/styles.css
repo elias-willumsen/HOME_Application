@@ -477,6 +477,27 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 3, 0, 0, 1);
 }
 
+/* Styling for menu toggle button */
+.menu-toggle {
+    -fx-background-color: linear-gradient(to bottom, #6D8299, #5D6B7D);
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 2);
+}
+
+.menu-toggle:hover {
+    -fx-background-color: linear-gradient(to bottom, #5D6B7D, #4D5B6D);
+}
+
+.menu-toggle:selected {
+    -fx-background-color: linear-gradient(to bottom, #4D5B6D, #3D4B5D);
+}
+
 
 
 
