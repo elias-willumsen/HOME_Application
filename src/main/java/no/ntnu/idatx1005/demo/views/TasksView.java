@@ -9,6 +9,7 @@ import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.views.elements.TaskElement;
 
 import java.time.LocalDate;
+import java.time.temporal.IsoFields;
 import java.time.temporal.WeekFields;
 import java.util.List;
 import java.util.Locale;
@@ -81,7 +82,7 @@ public class TasksView {
      */
     private void updateTasks(VBox root) {
         TaskDAO taskDAO = new TaskDAO();
-        List<Task> tasks = taskDAO.getTasks();
+        List<Task> tasks = taskDAO.getTasksForWeek(currentWeek);
         TaskElement taskElement = new TaskElement(tasks, viewManager.getCurrentUserId());
         if (root.getChildren().size() > 1) {
             root.getChildren().set(1, taskElement);
@@ -97,8 +98,7 @@ public class TasksView {
      */
     private int getCurrentWeek() {
         LocalDate now = LocalDate.now();
-        WeekFields weekFields = WeekFields.of(Locale.getDefault());
-        return now.get(weekFields.weekOfWeekBasedYear());
+        return now.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
     }
 
     /**

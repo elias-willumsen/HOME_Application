@@ -392,7 +392,7 @@ public class TaskDAO {
 
         try {
             connection = connectionProvider.getConnection();
-            String sql = "SELECT * FROM task WHERE WEEK(due_date) = ?";
+            String sql = "SELECT * FROM task WHERE WEEK(due_date, 1) = ?";
             preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, week);
             resultSet = preparedStatement.executeQuery();
@@ -438,5 +438,45 @@ public class TaskDAO {
         } finally {
             close(connectionProvider.getConnection(), null, null);
         }
+    }
+
+    /**
+     * Get all the overdue tasks for a given user.
+     *
+     * @param user The user to get the overdue tasks for
+     * @return A list of overdue tasks
+     */
+    public ArrayList<Task>  getOverDueTasksForUser(User user) {
+        ArrayList<Task> tasks = new ArrayList<>();
+        PreparedStatement preparedStatement = null;
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE user_id=? AND due_date < CURDATE() AND status = 0");
+            preparedStatement.setInt(1, user.getUserId());
+            resultSet = preparedStatement.executeQuery();
+            Task task;
+            while (resultSet.next()) {
+                task = new Task();
+                task.setTaskId(resultSet.getInt("id"));
+                task.setTaskName(resultSet.getString("title"));
+                task.setTaskDescription(resultSet.getString("description"));
+                task.setTaskStatus(resultSet.getBoolean("status"));
+                task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimated_time"));
+                task.setDueDate(resultSet.getDate("due_date"));
+                task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
+                task.setTaskUser(user);
+                tasks.add(task);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            logger.warning("Error getting tasks from database");
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return tasks;
     }
 }
