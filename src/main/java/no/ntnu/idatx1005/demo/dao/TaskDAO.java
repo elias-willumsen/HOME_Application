@@ -392,7 +392,7 @@ public class TaskDAO {
 
         try {
             connection = connectionProvider.getConnection();
-            String sql = "SELECT * FROM task WHERE WEEK(due_date) = ?";
+            String sql = "SELECT * FROM task WHERE WEEK(due_date, 1) = ?";
             preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, week);
             resultSet = preparedStatement.executeQuery();
