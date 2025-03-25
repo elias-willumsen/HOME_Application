@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
@@ -41,15 +43,27 @@ public class TaskDistributor {
     }
     
     /**
-     *  Determine the user for given tasks.
-     * 
-     * @return User given the task
+     *  Sorts lists userContribution by low to high
+     *  and thisWeektaskList by high to low,
+     *  and distributs taks to low contributors first.
      */
     public void determineUser() {
         try {
-            
-            
-        } catch (NullPointerException e) {
+            if(userContribution != null && thisWeekTaskList != null){
+                ArrayList<User> sortedUserList = (userContribution.entrySet()
+                .stream().sorted((u1,u2) -> u1.getValue()
+                .compareTo(u2.getValue())).map(Map.Entry::getKey).collect(Collectors.toCollection(ArrayList::new)));
+
+                thisWeekTaskList.sort((a, b) -> Integer.compare(b.getTaskDifficulty(), a.getTaskDifficulty()));
+
+                int place = -1;
+                for(Task task : thisWeekTaskList) {
+                    if(place > sortedUserList.size()) place = -1;
+                    place++;
+                    task.setTaskUser(sortedUserList.get(place));
+                }
+            }
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
