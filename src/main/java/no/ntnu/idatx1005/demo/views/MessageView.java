@@ -1,8 +1,11 @@
 package no.ntnu.idatx1005.demo.views;
 
 import javafx.scene.layout.VBox;
+import no.ntnu.idatx1005.demo.data.Message;
 
 import javax.swing.text.View;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MessageView {
 
@@ -29,6 +32,26 @@ public class MessageView {
 
 
 
+
         return root;
+    }
+
+    /**
+     * Sends a message
+     *
+     * @param message The message to send
+     * @param user The user that sends the message
+     */
+    public void sendMessage(String message, String user) {
+
+    }
+
+    /**
+     * Get all the messages
+     */
+    public List<Message> getMessages() {
+        ArrayList<Message> messages = new ArrayList<>();
+
+        return messages;
     }
 }

@@ -53,3 +53,19 @@ CREATE TABLE task_swap_requests (
     FOREIGN KEY (requester_id) REFERENCES user(user_id),
     FOREIGN KEY (requested_user_id) REFERENCES user(user_id)
 );
+
+CREATE TABLE jvmruntime(
+    id int AUTO_INCREMENT,
+    runtime BIGINT NOT NULL
+);
+
+
+CREATE TABLE settings(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    language VARCHAR(255) NOT NULL,
+    dark_mode boolean NOT NULL,
+    font VARCHAR(255) NOT NULL,
+    font_size INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES user(user_id)
+);
