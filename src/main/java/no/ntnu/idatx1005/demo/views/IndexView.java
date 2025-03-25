@@ -23,7 +23,7 @@ public class IndexView {
      */
     public IndexView(ViewManager viewManager) {
         this.viewManager = viewManager;
-        this.root = createIndexView(); // Initialize root here
+        this.root = createIndexView();
     }
 
     /**
@@ -37,6 +37,7 @@ public class IndexView {
 
         // Top Header
         ToggleButton toggleSidebarButton = new ToggleButton("☰");
+        toggleSidebarButton.getStyleClass().add("menu-toggle");
         toggleSidebarButton.setOnAction(event -> {
             if (toggleSidebarButton.isSelected()) {
                 root.setLeft(null);
