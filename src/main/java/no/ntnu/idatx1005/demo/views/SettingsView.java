@@ -1,10 +1,12 @@
 package no.ntnu.idatx1005.demo.views;
 
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import no.ntnu.idatx1005.demo.dao.SettingsDAO;
 import no.ntnu.idatx1005.demo.data.Settings;
@@ -40,10 +42,14 @@ public class SettingsView {
      */
     public VBox createSettingsView() {
         VBox root = new VBox(10);
+        root.setAlignment(Pos.TOP_LEFT);
         root.getStyleClass().add("settings-root");
 
         Label titleLabel = new Label("Settings");
         titleLabel.getStyleClass().add("settings-title");
+
+        HBox titleWrapper = new HBox(titleLabel);
+        titleWrapper.setAlignment(Pos.TOP_LEFT);
 
         Label darkModeLabel = new Label("Dark Mode:");
         ComboBox<String> darkModeComboBox = new ComboBox<>();
@@ -68,6 +74,9 @@ public class SettingsView {
         languageComboBox.setValue(settings.getLanguage());
 
         Button saveButton = new Button("Save");
+        HBox saveButtonWrapper = new HBox(saveButton);
+        saveButtonWrapper.setAlignment(Pos.CENTER_LEFT);
+
         saveButton.setOnAction(event -> {
             logger.info("Saving settings");
             SettingsDAO settingsDAO = new SettingsDAO();
@@ -88,6 +97,9 @@ public class SettingsView {
         saveButton.getStyleClass().add("button");
 
         GridPane grid = new GridPane();
+        grid.getStyleClass().add("settings-container");
+
+        grid.setAlignment(Pos.TOP_LEFT);
         grid.setHgap(10);
         grid.setVgap(10);
         grid.add(darkModeLabel, 0, 0);
@@ -100,7 +112,7 @@ public class SettingsView {
         grid.add(languageLabel, 0, 3);
         grid.add(languageComboBox, 1, 3);
 
-        root.getChildren().addAll(titleLabel, grid, saveButton);
+        root.getChildren().addAll(titleWrapper, grid, saveButtonWrapper);
 
         return root;
     }
