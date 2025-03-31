@@ -479,4 +479,21 @@ public class TaskDAO {
         }
         return tasks;
     }
+
+    /**
+     *  Collects all recurring tasks in a array.
+     *  Uses java stream too circle through a list
+     *  of all the registerd tasks, if the task is recurring
+     *  it is added to recurring list.
+     * 
+     * @return Arraylist with taks objects
+     */
+    public ArrayList<Task> getReccuringTasks() {
+        ArrayList<Task> allTasks = getTasks();
+        ArrayList<Task> recurring = new ArrayList<>();
+        //allTasks.stream().anyMatch(t -> t.getIsRecurring() == true).toArray
+
+        return recurring;
+    }
+
 }
