@@ -41,5 +41,33 @@ public class JvmDAO {
         }
         return runtime;
     }
+
+    /**
+     *  Insert long value representing JvmRuntime
+     *  into jvmruntime table in db.
+     * 
+     * @param runtime long representing JvmRuntime
+     * @return true if data is inserted, false if not
+     */
+    public boolean insertJVMData(long runtime) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        try{
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("INSERT INTO jvmruntime (runtime) values ?");
+            preparedStatement.setLong(1, runtime);
+            int result = preparedStatement.executeUpdate();
+
+            if(result == 1) {
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return false;
+    }
    
 }
