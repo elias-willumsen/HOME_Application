@@ -67,4 +67,22 @@ public class TaskDistributor {
             e.printStackTrace();
         }
     }
+
+    /**
+     *  Uses editTask method from TaskDAo class,
+     *  to update table with data from the
+     *  thisWeekTaskList.
+     */
+    public void updateTaskDataToDB() {
+        try {
+            if(thisWeekTaskList != null) {
+                TaskDAO taskMethod = new TaskDAO();
+                for(Task task: thisWeekTaskList) {
+                    taskMethod.editTask(task);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
