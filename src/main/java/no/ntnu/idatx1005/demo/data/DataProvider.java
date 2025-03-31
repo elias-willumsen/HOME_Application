@@ -25,12 +25,13 @@ public class DataProvider {
      * Load data into the data provider.
      */
     public static void loadData() {
+        JvmDAO jvmMethod = new JvmDAO();
         //Generate year and week based on Java Vitrual Machine run time
-        int week = Instant.ofEpochMilli(JvmDAO.getJVMRuntime())
+        int week = Instant.ofEpochMilli(jvmMethod.getJVMRuntime())
         .atZone(ZoneId.systemDefault()).toLocalDate()
         .get(WeekFields.of(Locale.getDefault()).weekOfYear());
 
-        int year = Instant.ofEpochMilli(JvmDAO.getJVMRuntime())
+        int year = Instant.ofEpochMilli(jvmMethod.getJVMRuntime())
         .atZone(ZoneId.systemDefault()).toLocalDate().getYear();
 
         //Generate current year and week based on system default time zone
@@ -42,7 +43,7 @@ public class DataProvider {
 
         //Method that only runs when it is a new week or year
         if(year < currentYear || week < currentWeek) {
-            JvmDAO.insertJVMData(generateRunTime());
+            jvmMethod.insertJVMData(generateRunTime());
             
         }
     }
