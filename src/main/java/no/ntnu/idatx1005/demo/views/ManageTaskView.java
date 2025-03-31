@@ -61,7 +61,7 @@ public class ManageTaskView {
         sortDropdown.getStyleClass().add("sort-dropdown");
 
         ComboBox<String> filterDropdown = new ComboBox<>();
-        filterDropdown.getItems().addAll("All Tasks", "Overdue Tasks", "Tasks This Week", "Recurring Tasks", "Non-Recurring Tasks");
+        filterDropdown.getItems().addAll("All Tasks", "Overdue Tasks", "Tasks Last Week", "Tasks This Week", "Recurring Tasks", "Non-Recurring Tasks");
         filterDropdown.setValue("All Tasks");
         filterDropdown.setOnAction(event -> filterTasks(filterDropdown.getValue()));
         filterDropdown.getStyleClass().add("filter-dropdown");
@@ -139,6 +139,15 @@ public class ManageTaskView {
             case "Overdue Tasks":
                 tasks = taskDAO.getTasks().stream()
                         .filter(task -> task.getDueDate().before(new Date()) && !task.getTaskStatus())
+                        .collect(Collectors.toList());
+                break;
+            case "Tasks Last Week":
+                tasks = taskDAO.getTasks().stream()
+                        .filter(task -> {
+                            LocalDate now = LocalDate.now();
+                            LocalDate dueDate = ((java.sql.Date) task.getDueDate()).toLocalDate();
+                            return dueDate.isAfter(now.minusDays(7)) && dueDate.isBefore(now);
+                        })
                         .collect(Collectors.toList());
                 break;
             case "Tasks This Week":

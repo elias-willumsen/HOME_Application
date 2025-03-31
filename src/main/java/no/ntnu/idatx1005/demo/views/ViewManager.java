@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import no.ntnu.idatx1005.demo.data.Settings;
 import no.ntnu.idatx1005.demo.data.Task;
+import no.ntnu.idatx1005.demo.data.User;
 
 /**
  * The ViewManager class is responsible for managing the views of the application.
@@ -21,6 +22,7 @@ public class ViewManager {
     private IndexView indexView;
     private Task currentTask;
     private int currentUserId;
+    private User currentUser;
 
     /**
      * Constructor for the ViewManager class.
