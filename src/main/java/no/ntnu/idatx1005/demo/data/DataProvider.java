@@ -26,6 +26,7 @@ public class DataProvider {
      */
     public static void loadData() {
         JvmDAO jvmMethod = new JvmDAO();
+        TaskDistributor taskDistributorMetods = new TaskDistributor();
         //Generate year and week based on Java Vitrual Machine run time
         int week = Instant.ofEpochMilli(jvmMethod.getJVMRuntime())
         .atZone(ZoneId.systemDefault()).toLocalDate()
@@ -44,7 +45,10 @@ public class DataProvider {
         //Method that only runs when it is a new week or year
         if(year < currentYear || week < currentWeek) {
             jvmMethod.insertJVMData(generateRunTime());
-            
+            taskDistributorMetods.calculateContribution();
+            taskDistributorMetods.determineUser();
+            taskDistributorMetods.updateTaskDataToDB();
+
         }
     }
 
