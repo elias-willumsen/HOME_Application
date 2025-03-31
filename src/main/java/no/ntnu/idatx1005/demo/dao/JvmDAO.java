@@ -8,11 +8,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class JvmDAO {
-    private DBConnectionProvider connectionProvider;
+    private static DBConnectionProvider connectionProvider;
 
 
     public JvmDAO() {
-        this.connectionProvider = DBConnectionProvider.instance();
+        connectionProvider = DBConnectionProvider.instance();
     }
 
     /**
@@ -20,7 +20,7 @@ public class JvmDAO {
      * 
      *  @return jvmruntime long if found, 0 if not
      */ 
-    public long getJVMRuntime() {
+    public static long getJVMRuntime() {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;
@@ -49,7 +49,7 @@ public class JvmDAO {
      * @param runtime long representing JvmRuntime
      * @return true if data is inserted, false if not
      */
-    public boolean insertJVMData(long runtime) {
+    public static boolean insertJVMData(long runtime) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;

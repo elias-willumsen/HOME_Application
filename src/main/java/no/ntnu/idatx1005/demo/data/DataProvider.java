@@ -1,5 +1,6 @@
 package no.ntnu.idatx1005.demo.data;
 
+import no.ntnu.idatx1005.demo.dao.JvmDAO;
 import java.lang.management.ManagementFactory;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -25,11 +26,11 @@ public class DataProvider {
      */
     public static void loadData() {
         //Generate year and week based on Java Vitrual Machine run time
-        int week = Instant.ofEpochMilli(generateRunTime())
+        int week = Instant.ofEpochMilli(JvmDAO.getJVMRuntime())
         .atZone(ZoneId.systemDefault()).toLocalDate()
         .get(WeekFields.of(Locale.getDefault()).weekOfYear());
 
-        int year = Instant.ofEpochMilli(generateRunTime())
+        int year = Instant.ofEpochMilli(JvmDAO.getJVMRuntime())
         .atZone(ZoneId.systemDefault()).toLocalDate().getYear();
 
         //Generate current year and week based on system default time zone
@@ -41,12 +42,13 @@ public class DataProvider {
 
         //Method that only runs when it is a new week or year
         if(year < currentYear || week < currentWeek) {
+            JvmDAO.insertJVMData(generateRunTime());
             
         }
     }
 
     /**
-     *  Generate the java vitual machine 
+     *  Generate the java vitual machine
      *  start up time in milliseconds.
      * 
      * @return start time in milliseconds (long)
