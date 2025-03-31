@@ -482,7 +482,7 @@ public class TaskDAO {
 
     /**
      *  Collects all recurring tasks in a array.
-     *  Uses java stream too circle through a list
+     *  Uses for loop too circle through a list
      *  of all the registerd tasks, if the task is recurring
      *  it is added to recurring list.
      * 
@@ -491,7 +491,12 @@ public class TaskDAO {
     public ArrayList<Task> getReccuringTasks() {
         ArrayList<Task> allTasks = getTasks();
         ArrayList<Task> recurring = new ArrayList<>();
-        //allTasks.stream().anyMatch(t -> t.getIsRecurring() == true).toArray
+        
+        for(Task task : allTasks) {
+            if(task.getIsRecurring() == true) {
+                recurring.add(task);
+            }
+        }
 
         return recurring;
     }
