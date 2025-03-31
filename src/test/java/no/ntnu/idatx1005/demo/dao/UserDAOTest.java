@@ -1,15 +1,21 @@
 package no.ntnu.idatx1005.demo.dao;
 
+import no.ntnu.idatx1005.demo.data.User;
+import org.junit.jupiter.api.*;
+import org.testcontainers.containers.MySQLContainer;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 public class UserDAOTest {
 
-    /*
     private Connection connection;
-    private Statement statement;
     private UserDAO userDAO;
 
-    static MySQLContainer<?> mysql = new MySQLContainer<>(
-            "mysql"
-    );
+    static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:latest");
 
     @BeforeAll
     static void beforeAll() {
@@ -22,7 +28,7 @@ public class UserDAOTest {
     }
 
     @BeforeEach
-    public void SetUp () {
+    public void setUp() {
         try {
             DBConnectionProvider connectionProvider = new DBConnectionProvider(
                     mysql.getJdbcUrl(),
@@ -31,113 +37,71 @@ public class UserDAOTest {
             );
             connection = connectionProvider.getConnection();
             userDAO = new UserDAO(connectionProvider);
-            statement = connection.createStatement();
-
-        } catch (SQLException se) {
-            System.out.println("Could not connect to test-database");
-            se.printStackTrace();
-        }
-
-        //DROP TABLE queries
-        String dropTableUser = "DROP TABLE IF EXISTS user";
-
-
-        //CREATE TABLE
-        String createTableUser =
-                "CREATE TABLE user (\n" +
-                        "  userId INT(11) NOT NULL AUTO_INCREMENT,\n" +
-                        "  username VARCHAR(64) NOT NULL UNIQUE,\n" +
-                        "  password TEXT,\n" +
-                        "  salt BLOB,\n" +
-                        "  PRIMARY KEY (userId)\n" +
-                        ")";
-
-
-        //INSERT INTO statements
-        String inserIntoUser = "INSERT INTO user (username) VALUES ('username1')";
-        String inserIntoUser2 = "INSERT INTO user (username) VALUES ('username2')";
-
-
-        try {
-            // execute queries
-            statement.executeUpdate(dropTableUser);
-            statement.executeUpdate(createTableUser);
-
-            // execute insert updates
-            statement.executeUpdate(inserIntoUser);
-            statement.executeUpdate(inserIntoUser2);
-
-        } catch (SQLException e) {
-            System.out.println("Error: insert statements");
-            e.printStackTrace();
-
-        } finally {
-            try {
-                statement.close();
-
-            } catch (SQLException se) {
-                se.printStackTrace();
+            try (var statement = connection.createStatement()) {
+                statement.executeUpdate("DROP TABLE IF EXISTS user");
+                statement.executeUpdate(
+                        "CREATE TABLE user (" +
+                                "user_id INT AUTO_INCREMENT PRIMARY KEY, " +
+                                "username VARCHAR(64) NOT NULL UNIQUE, " +
+                                "password TEXT, " +
+                                "salt BLOB)"
+                );
+                statement.executeUpdate("INSERT INTO user (username) VALUES ('username1')");
+                statement.executeUpdate("INSERT INTO user (username) VALUES ('username2')");
             }
-
+        } catch (SQLException se) {
+            fail("Could not set up test database", se);
         }
     }
 
     @AfterEach
-    public void tearDown () {
+    public void tearDown() {
         try {
-            userDAO = null;
-            connection.close();
-
+            if (connection != null && !connection.isClosed()) {
+                connection.close();
+            }
         } catch (SQLException se) {
-            System.out.println("disconnection failed");
-            se.printStackTrace();
+            fail("Could not close connection", se);
         }
     }
 
-
     @Test
-    public void testGetUsers () {
-        List<User> userlist = userDAO.getUsers();
-        assertEquals(userlist.get(0).getUserId(),1);
-        assertEquals(userlist.get(0).getUsername(),"username1");
-        assertEquals(2,userDAO.getUsers().size());
+    public void testGetUsers() {
+        List<User> userList = userDAO.getUsers();
+        assertEquals(2, userList.size());
+        assertEquals("username1", userList.get(0).getUsername());
+        assertEquals("username2", userList.get(1).getUsername());
     }
 
     @Test
-    public void testGetUserByUsername () {
+    public void testGetUserByUsername() {
         User user = userDAO.getUserByUsername("username1");
-        User user2 = userDAO.getUserByUsername("username2");
-        assertEquals("username1",user.getUsername());
-        assertEquals("username2",user2.getUsername());
-        assertNotEquals(user.getUsername(),user2.getUsername());
+        assertNotNull(user);
+        assertEquals("username1", user.getUsername());
     }
 
     @Test
-    public void testUpdateUser () {
-        assertTrue(userDAO.editUser(1,"newuser",null));
-        List<User> userlist = userDAO.getUsers();
-        assertEquals(userlist.get(0).getUsername(),"newuser");
+    public void testAddUser() {
+        User newUser = new User();
+        newUser.setUsername("username3");
+        newUser.setPassword("password123");
+        User addedUser = userDAO.addUser(newUser);
+        assertNotNull(addedUser);
+        assertEquals("username3", addedUser.getUsername());
+        assertNotNull(userDAO.getUserByUsername("username3"));
     }
-
 
     @Test
-    public void testAddUser () {
-        List<User> beforeNewUser = userDAO.getUsers();
-        User user = new User(3,"username3", "password",userDAO.generateSalt());
-        userDAO.addUser(user);
-        List<User> tmp = userDAO.getUsers();
-        List<String> afterNewUser = new ArrayList<>();
-
-        for (User user1 : tmp) {
-            afterNewUser.add(user1.getUsername());
-        }
-
-        String expectedUsername = "username3";
-        String actualUsername = user.getUsername();
-        assertEquals(expectedUsername,actualUsername);
-        assertNotEquals(beforeNewUser,afterNewUser);
+    public void testEditUser() {
+        assertTrue(userDAO.editUser(1, "newusername", null));
+        User updatedUser = userDAO.getUserById(1);
+        assertEquals("newusername", updatedUser.getUsername());
     }
 
-    */
-
+    @Test
+    public void testDeleteUser() {
+        User user = userDAO.getUserById(1);
+        assertTrue(userDAO.deleteUser(user));
+        assertNull(userDAO.getUserById(1));
+    }
 }

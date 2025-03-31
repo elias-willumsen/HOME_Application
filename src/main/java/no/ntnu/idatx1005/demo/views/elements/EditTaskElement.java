@@ -34,8 +34,11 @@ public class EditTaskElement extends HBox {
         Label taskDescriptionLabel = new Label(task.getTaskDescription());
         taskDescriptionLabel.getStyleClass().add("task-description");
 
+        Label taskDifficultyLabel = new Label("Difficulty: " + task.getTaskDifficulty());
+        taskDifficultyLabel.getStyleClass().add("task-difficulty");
+
         VBox textWrapper = new VBox(3);
-        textWrapper.getChildren().addAll(taskNameLabel, taskDescriptionLabel);
+        textWrapper.getChildren().addAll(taskNameLabel, taskDescriptionLabel, taskDifficultyLabel);
 
         Label taskDueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
         taskDueDateLabel.getStyleClass().add("task-due-date");
@@ -53,11 +56,11 @@ public class EditTaskElement extends HBox {
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         getChildren().addAll(
-            textWrapper,
-            spacer,
-            taskDueDateLabel,
-            editButton,
-            removeButton
+                textWrapper,
+                spacer,
+                taskDueDateLabel,
+                editButton,
+                removeButton
         );
 
         setSpacing(10);

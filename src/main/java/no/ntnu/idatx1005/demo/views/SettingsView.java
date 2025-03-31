@@ -1,45 +1,32 @@
 package no.ntnu.idatx1005.demo.views;
 
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import no.ntnu.idatx1005.demo.dao.SettingsDAO;
+import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.Settings;
+import no.ntnu.idatx1005.demo.data.User;
 
 import java.util.logging.Logger;
 
-/**
- * The SettingsView class represents the settings view of the application.
- * This class is responsible for creating the UI elements for the settings view.
- */
 public class SettingsView {
 
     private final ViewManager viewManager;
+    private final User currentUser;
     private final Settings settings;
+    private final UserDAO userDAO = new UserDAO();
 
     private static final Logger logger = Logger.getLogger(SettingsView.class.getName());
 
-    /**
-     * Constructor for the SettingsView class.
-     *
-     * @param viewManager The view manager to use.
-     */
     public SettingsView(ViewManager viewManager) {
         this.viewManager = viewManager;
-        this.settings = new Settings();
-        this.settings.loadUserSettings(viewManager.getCurrentUserId());
+        this.currentUser = userDAO.publicGetUserById(viewManager.getCurrentUserId());
+        this.settings = new Settings(); //currentUser.getSettings();
     }
 
-    /**
-     * Creates the settings view layout.
-     *
-     * @return A new VBox containing the settings view layout.
-     */
     public VBox createSettingsView() {
         VBox root = new VBox(10);
         root.setAlignment(Pos.TOP_LEFT);
@@ -79,15 +66,13 @@ public class SettingsView {
 
         saveButton.setOnAction(event -> {
             logger.info("Saving settings");
-            SettingsDAO settingsDAO = new SettingsDAO();
             settings.setDarkMode("On".equals(darkModeComboBox.getValue()));
             settings.setFontSize((int) fontSizeSlider.getValue());
             settings.setFont(fontComboBox.getValue());
             settings.setLanguage(languageComboBox.getValue());
-            if (settings.saveUserSettings(viewManager.getCurrentUserId())) {
+            if (settings.saveUserSettings(currentUser.getUserId())) {
                 logger.info("Settings saved successfully");
-                viewManager.loadSettings(viewManager.getCurrentUserId());
-                settingsDAO.saveUserSettings(settings, viewManager.getCurrentUserId());
+                viewManager.loadSettings(currentUser.getUserId());
             } else {
                 logger.warning("Failed to save settings");
             }
