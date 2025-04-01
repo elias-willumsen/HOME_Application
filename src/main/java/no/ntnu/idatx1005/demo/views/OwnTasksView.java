@@ -55,7 +55,9 @@ public class OwnTasksView {
     }
 
     private void loadTasks() {
-        this.tasks = taskDAO.getTasksForUser(currentUser);
+        this.tasks = taskDAO.getTasksForUser(currentUser)
+                .stream()
+                .filter(task -> !task.getTaskStatus()).toList();
     }
 
     private void loadPendingRequests() {

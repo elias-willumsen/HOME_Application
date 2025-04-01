@@ -22,6 +22,10 @@ public class Main extends Application {
     logger.info("Loaded data");
 
     primaryStage.setTitle("H.O.M.E");
+
+    primaryStage.setMinWidth(800);
+    primaryStage.setMinHeight(600);
+
     ViewManager viewManager = new ViewManager(primaryStage);
     viewManager.setView(Route.LOGIN);
     primaryStage.show();
