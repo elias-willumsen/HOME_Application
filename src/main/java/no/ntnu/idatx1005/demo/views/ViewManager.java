@@ -114,20 +114,19 @@ public class ViewManager {
         logger.info(() -> "Setting view for route: " + route);
         Parent view = viewSuppliers.get(route).get();
         if (view != null) {
+            Scene scene;
             if (route == Route.LOGIN) {
-                Scene scene = new Scene(view, 1000, 800);
-                scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
-                stage.setScene(scene);
-                loadSettings(currentUserId);
+                scene = new Scene(view, 1000, 800);
             } else {
                 IndexView newIndexView = new IndexView(this);
                 newIndexView.setCenterContent(view);
-                Scene scene = new Scene(newIndexView.getRoot(), 1000, 800);
-                scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
-                stage.setScene(scene);
-                loadSettings(currentUserId);
+                scene = new Scene(newIndexView.getRoot(), 1000, 800);
             }
 
+            scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+            applySettingsToScene(scene, currentUserId);
+
+            stage.setScene(scene);
             stage.setTitle("H.O.M.E - " + route);
             logger.info(() ->"View set successfully for route: " + route);
         } else {
@@ -144,6 +143,24 @@ public class ViewManager {
     private Parent getOrCreateIndexView() {
         indexView = new IndexView(this);
         return indexView.createIndexView();
+    }
+
+    public void applySettingsToScene(Scene scene, int userId) {
+        Settings settings = new Settings();
+        if (settings.loadUserSettings(userId)) {
+            if (settings.getDarkMode()) {
+                scene.getStylesheets().add(getClass().getResource("/dark-mode.css").toExternalForm());
+            } else {
+                scene.getStylesheets().remove(getClass().getResource("/dark-mode.css").toExternalForm());
+            }
+            scene.getRoot().setStyle(
+                "-fx-font-size: " + settings.getFontSize() + "px;" +
+                    "-fx-font-family: '" + settings.getFont() + "';"
+            );
+            setLanguage(settings.getLanguage());
+        } else {
+            logger.warning("Failed to load settings for user ID: " + userId);
+        }
     }
 
     /**
