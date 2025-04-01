@@ -118,12 +118,14 @@ public class ViewManager {
                 Scene scene = new Scene(view, 1000, 800);
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
                 stage.setScene(scene);
+                loadSettings(currentUserId);
             } else {
                 IndexView newIndexView = new IndexView(this);
                 newIndexView.setCenterContent(view);
                 Scene scene = new Scene(newIndexView.getRoot(), 1000, 800);
                 scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
                 stage.setScene(scene);
+                loadSettings(currentUserId);
             }
 
             stage.setTitle("H.O.M.E - " + route);

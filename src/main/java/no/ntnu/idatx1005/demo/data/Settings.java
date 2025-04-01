@@ -90,9 +90,8 @@ public class Settings {
    */
   public boolean saveUserSettings(int userId) {
 
-    //SettingsDAO settingsDAO = new SettingsDAO(DBConnectionProvider.instance());
-    //return settingsDAO.saveUserSettings(this, userId);
-    return true;
+    SettingsDAO settingsDAO = new SettingsDAO();
+    return settingsDAO.saveUserSettings(this, userId);
   }
 
   /**
@@ -103,8 +102,8 @@ public class Settings {
    */
 
   public boolean loadUserSettings(int userId) {
-    /*
-    SettingsDAO settingsDAO = new SettingsDAO(DBConnectionProvider.instance());
+
+    SettingsDAO settingsDAO = new SettingsDAO();
     Settings loadedSettings = settingsDAO.loadUserSettings(userId);
 
     if (loadedSettings != null) {
@@ -115,7 +114,5 @@ public class Settings {
       return true;
     }
     return false;
-  */
-    return true;
   }
 }
