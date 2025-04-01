@@ -8,6 +8,8 @@ package no.ntnu.idatx1005.demo.dao;
  */
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import no.ntnu.idatx1005.demo.data.Settings;
 
@@ -29,11 +31,27 @@ public class SettingsDAO {
    * @return true if settings were successfully saved, false otherwise.
    */
   public boolean saveUserSettings(Settings settings, int userId) {
-    try (Connection connection = connectionProvider.getConnection()) {
-      // TODO: Opprett / kjør SQL spørring her
-      return true;
+    String sql = """
+        INSERT INTO user_settings(user_id, dark_mode, font, font_size, language)
+        VALUES (?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+          dark_mode = VALUES(dark_mode),
+          font = VALUES(font),
+          font_size = VALUES(font_size),
+          language = VALUES(language)
+    """;
+    try (Connection connection = connectionProvider.getConnection();
+         PreparedStatement ps = connection.prepareStatement(sql)) {
+      ps.setInt(1, userId);
+      ps.setBoolean(2, settings.getDarkMode());
+      ps.setString(3, settings.getFont());
+      ps.setInt(4, settings.getFontSize());
+      ps.setString(5, settings.getLanguage());
+
+      int rows = ps.executeUpdate();
+      return rows > 0;
     } catch (SQLException e) {
-      e.printStackTrace(); // Evt. kan vi bruke Logger til fil her?
+      e.printStackTrace();
       return false;
     }
   }
@@ -46,11 +64,22 @@ public class SettingsDAO {
    *         default settings if no settings are found or an error occurs.
    */
   public Settings loadUserSettings(int userId) {
-    Settings loadedSettings = new Settings();
-    try (Connection connection = connectionProvider.getConnection()) {
-      // TODO: Opprett / kjør SQL spørring her
+    String sql = "SELECT dark_mode, font, font_size, language FROM user_settings WHERE user_id = ?";
+    Settings loadedSettings = null;
+    try (Connection connection = connectionProvider.getConnection();
+         PreparedStatement ps = connection.prepareStatement(sql)) {
+      ps.setInt(1, userId);
+      try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) {
+          loadedSettings = new Settings();
+          loadedSettings.setDarkMode(rs.getBoolean("dark_mode"));
+          loadedSettings.setFont(rs.getString("font"));
+          loadedSettings.setFontSize(rs.getInt("font_size"));
+          loadedSettings.setLanguage(rs.getString("language"));
+        }
+      }
     } catch (SQLException e) {
-      e.printStackTrace(); // Evt. kan vi bruke Logger til fil her?
+      e.printStackTrace();
     }
     return loadedSettings;
   }
