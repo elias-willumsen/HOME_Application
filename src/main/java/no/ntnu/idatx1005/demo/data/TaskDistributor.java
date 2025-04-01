@@ -50,14 +50,15 @@ public class TaskDistributor {
     public void determineUser() {
         try {
             if(userContribution != null && thisWeekTaskList != null){
+                ArrayList<Task> sortedWeekList = sortedWeekList(thisWeekTaskList);
                 ArrayList<User> sortedUserList = (userContribution.entrySet()
                 .stream().sorted((u1,u2) -> u1.getValue()
                 .compareTo(u2.getValue())).map(Map.Entry::getKey).collect(Collectors.toCollection(ArrayList::new)));
 
-                thisWeekTaskList.sort((a, b) -> Integer.compare(b.getTaskDifficulty(), a.getTaskDifficulty()));
+                sortedWeekList.sort((a, b) -> Integer.compare(b.getTaskDifficulty(), a.getTaskDifficulty()));
 
                 int place = -1;
-                for(Task task : thisWeekTaskList) {
+                for(Task task : sortedWeekList) {
                     if(place > sortedUserList.size()) place = -1;
                     place++;
                     task.setTaskUser(sortedUserList.get(place));
@@ -84,5 +85,23 @@ public class TaskDistributor {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    /**
+     *  Uses a for loop that checks if status of task is true of false,
+     *  if false it is added to sortedWeekList which consist of this week
+     *  tasks to be delegeted.
+     * 
+     * @param thisWeekList Arraylist<Task> tasks for current week
+     * @return Arraylist<Task> this week tasks not finished
+     */
+    public ArrayList<Task> sortedWeekList (ArrayList<Task> thisWeekList) { 
+        ArrayList<Task> sortedWeekList = new ArrayList<>();
+        for(Task task : thisWeekList) {
+            if(!task.getTaskStatus()) {
+                sortedWeekList.add(task);
+            }
+        }
+        return sortedWeekList;
     }
 }

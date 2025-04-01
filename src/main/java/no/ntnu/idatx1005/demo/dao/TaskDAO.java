@@ -497,7 +497,6 @@ public class TaskDAO {
                 recurring.add(task);
             }
         }
-
         return recurring;
     }
 
