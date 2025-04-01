@@ -2,10 +2,9 @@ package no.ntnu.idatx1005.demo.data;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class TaskManager {
-  private List<Task> tasks = new ArrayList<Task>();
+  private final List<Task> tasks = new ArrayList<>();
 
   TaskManager() {}
 
@@ -22,14 +21,13 @@ public class TaskManager {
    */
   public List<Task> getUserTasks(User user) {
     return this.tasks.stream()
-    .filter(task -> task.getTaskUser().getUserId() == user.getUserId())
-    .collect(Collectors.toList());
+    .filter(task -> task.getTaskUser().getUserId() == user.getUserId()).toList();
   }
 
   /**
    *  A method for deleting a spesific task.
    * 
-   *  @param taskId
+   *  @param taskId is the id of the task you want to delete.
    */
   public void deleteTask(int taskId) {
     this.tasks.removeIf(task -> task.getTaskId() == taskId);

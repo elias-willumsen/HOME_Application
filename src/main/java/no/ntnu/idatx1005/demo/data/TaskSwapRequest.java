@@ -1,7 +1,5 @@
 package no.ntnu.idatx1005.demo.data;
 
-import no.ntnu.idatx1005.demo.dao.TaskSwapDAO;
-
 /**
  * The TaskSwapRequest class represents a request to swap tasks between two users.
  */

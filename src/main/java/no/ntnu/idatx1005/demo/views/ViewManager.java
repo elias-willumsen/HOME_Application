@@ -9,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import no.ntnu.idatx1005.demo.data.Settings;
 import no.ntnu.idatx1005.demo.data.Task;
-import no.ntnu.idatx1005.demo.data.User;
 
 /**
  * The ViewManager class is responsible for managing the views of the application.
@@ -18,11 +17,9 @@ public class ViewManager {
     private static final Logger logger = Logger.getLogger(ViewManager.class.getName());
     private final Stage stage;
     private final Map<Route, Supplier<Parent>> viewSuppliers = new HashMap<>();
-    private Parent homeRoot;
     private IndexView indexView;
     private Task currentTask;
     private int currentUserId;
-    private User currentUser;
 
     /**
      * Constructor for the ViewManager class.
@@ -114,7 +111,7 @@ public class ViewManager {
      * @param route The route to set the view for.
      */
     public void setView(Route route) {
-        logger.info("Setting view for route: " + route);
+        logger.info(() -> "Setting view for route: " + route);
         Parent view = viewSuppliers.get(route).get();
         if (view != null) {
             if (route == Route.LOGIN) {
@@ -130,9 +127,9 @@ public class ViewManager {
             }
 
             stage.setTitle("H.O.M.E - " + route);
-            logger.info("View set successfully for route: " + route);
+            logger.info(() ->"View set successfully for route: " + route);
         } else {
-            logger.severe("View not found for route: %s" + route);
+            logger.severe(() -> "View not found for route: %s" + route);
             throw new IllegalArgumentException("View not found for route: " + route);
         }
     }
@@ -164,7 +161,7 @@ public class ViewManager {
             setFont(settings.getFont());
             setLanguage(settings.getLanguage());
         } else {
-            logger.warning("Failed to load settings for user with id: " + userId);
+            logger.warning(() -> "Failed to load settings for user with id: " + userId);
         }
     }
 

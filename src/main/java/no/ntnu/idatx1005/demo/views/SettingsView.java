@@ -5,7 +5,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import no.ntnu.idatx1005.demo.dao.SettingsDAO;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.Settings;
 import no.ntnu.idatx1005.demo.data.User;
@@ -17,14 +16,14 @@ public class SettingsView {
     private final ViewManager viewManager;
     private final User currentUser;
     private final Settings settings;
-    private final UserDAO userDAO = new UserDAO();
 
     private static final Logger logger = Logger.getLogger(SettingsView.class.getName());
 
     public SettingsView(ViewManager viewManager) {
         this.viewManager = viewManager;
+        UserDAO userDAO = new UserDAO();
         this.currentUser = userDAO.publicGetUserById(viewManager.getCurrentUserId());
-        this.settings = new Settings(); //currentUser.getSettings();
+        this.settings = new Settings();
     }
 
     public VBox createSettingsView() {
@@ -41,7 +40,7 @@ public class SettingsView {
         Label darkModeLabel = new Label("Dark Mode:");
         ComboBox<String> darkModeComboBox = new ComboBox<>();
         darkModeComboBox.getItems().addAll("On", "Off");
-        darkModeComboBox.setValue(settings.getDarkMode() ? "On" : "Off");
+        darkModeComboBox.setValue(Boolean.TRUE.equals(settings.getDarkMode()) ? "On" : "Off");
 
         Label fontSizeLabel = new Label("Font Size:");
         Slider fontSizeSlider = new Slider(10, 14, settings.getFontSize());
