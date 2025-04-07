@@ -3,10 +3,12 @@ package no.ntnu.idatx1005.demo.data;
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
 
 import java.util.Date;
+import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -89,6 +91,23 @@ public class RecurringTask {
     }
 
     /**
+     *  Finds placement of recurring task in recurringtask array.
+     * 
+     * @param task task to be found
+     * @return int representing task placement
+     */
+    public int recurringTaskPlace(Task task) {
+        int taskPlace = 0;
+        for(Task findTask : recurringTasks) {
+            if(findTask.getTaskId() == task.getTaskId()) {
+                return taskPlace;
+            }
+            taskPlace++;
+        }
+        return taskPlace;
+    }
+
+    /**
      *  Creates a new task object that cones a old task,
      *  then set recurring false on old task before
      *  changeing new task due duate.
@@ -96,16 +115,26 @@ public class RecurringTask {
      */
     public void createNewRecurringTask() {
         for(Task task : recurringTasks) {
-            //Create new recurringTask
-            Task newTask = task;
             task.setIsRecurring(false);
-            LocalDateTime newDueDate = LocalDateTime.from(task.getDueDate()
-            .toInstant()).plusDays(task.getRecurrenceInterval());
-            Date dueDate = Date.from(newDueDate.atZone(ZoneId.systemDefault()).toInstant());
-            newTask.setDueDate(dueDate);
+            recurringTasks.set(recurringTaskPlace(task), task);
+            
+            Task newTask = new Task
+            (0, task.getTaskName(), task.getTaskDescription(), false,
+             task.getTaskDifficulty(), task.getEstimatedTime(), task.getDueDate(), true,
+              task.getRecurrenceInterval(), task.getTaskUser());
 
+            
+            
+            String newDate = task.getDueDate().toString();
+            LocalDate newDate2 = LocalDate.parse(newDate);
+            LocalDate newDueDate = newDate2.plusDays(task.getRecurrenceInterval());
+            Date newDate3 = Date.from(newDueDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+            newTask.setDueDate(newDate3);
             addNewTaskRecurrencesMap(task.getDueDate(), newTask);
+            new TaskDAO().editTask(task);
         }
+        updateTaskTable();
     }
 
     /**
@@ -125,7 +154,8 @@ public class RecurringTask {
      * 
      */
     public void taskTableMaker() {
-
+        createNewRecurringTask();
+        ArrayList<Date> datesToBeRemoved = new ArrayList<>();
         long dateMilli = new Date().getTime();
         for(Date date : recurringHashMap.keySet()) {
  
@@ -133,8 +163,14 @@ public class RecurringTask {
                 for(Task task : recurringHashMap.get(date)) {
                     new TaskDAO().addTask(task);
                 }
-                recurringHashMap.remove(date);
+                datesToBeRemoved.add(date);
+                //recurringHashMap.remove(date);
             }
+            
         }
+        for(Date date :  datesToBeRemoved) {
+            recurringHashMap.remove(date);
+        }
+        
     }
 }
