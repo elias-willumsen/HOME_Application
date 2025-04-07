@@ -46,7 +46,7 @@ public class SettingsView {
         darkModeComboBox.setValue(settings.getDarkMode() ? "On" : "Off");
 
         Label fontSizeLabel = new Label("Font Size:");
-        Slider fontSizeSlider = new Slider(10, 14, settings.getFontSize());
+        Slider fontSizeSlider = new Slider(8, 22, settings.getFontSize());
         Label fontSizeValueLabel = new Label(String.valueOf(settings.getFontSize()));
         fontSizeSlider.valueProperty().addListener((obs, oldVal, newVal) ->
                 fontSizeValueLabel.setText(String.valueOf(newVal.intValue()))
@@ -78,8 +78,6 @@ public class SettingsView {
             } else {
                 logger.warning("Failed to save settings");
             }
-            viewManager.setFontSize(settings.getFontSize());
-            viewManager.setFont(settings.getFont());
         });
         saveButton.getStyleClass().add("button");
 
