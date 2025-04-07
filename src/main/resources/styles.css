@@ -20,7 +20,7 @@
 }
 
 .header-label {
-    -fx-font-size: 32px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff !important;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0, 0, 3);
@@ -61,7 +61,7 @@
 }
 
 .button {
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-family: "Arial", sans-serif;
     -fx-padding: 12 20;
     -fx-background-color: linear-gradient(to bottom, #888888, #999999);
@@ -94,14 +94,14 @@
 
 .label {
     -fx-text-fill: #333;
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
 .error-label {
     -fx-text-fill: #d32f2f;
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
@@ -118,7 +118,7 @@
     }
 
     .header-label {
-        -fx-font-size: 24px;
+        -fx-font-size: 2em;
     }
 }
 
@@ -147,13 +147,13 @@
 }
 
 .task-name {
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-weight: bold;
     -fx-text-fill: #333;
 }
 
 .task-description {
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-family: "Arial", sans-serif;
     -fx-text-fill: #666;
 }
@@ -506,7 +506,7 @@
 }
 
 .settings-title {
-    -fx-font-size: 26px;
+    -fx-font-size: 26px !important;
     -fx-font-weight: bold;
     -fx-text-fill: #333;
     -fx-font-family: "Segoe UI", sans-serif;

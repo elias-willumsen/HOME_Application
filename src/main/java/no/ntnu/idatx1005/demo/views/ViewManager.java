@@ -79,24 +79,6 @@ public class ViewManager {
     }
 
     /**
-     * Sets the font size.
-     *
-     * @param size The size to set.
-     */
-    public void setFontSize(double size) {
-        stage.getScene().getRoot().setStyle("-fx-font-size: " + size + "px;");
-    }
-
-    /**
-     * Sets the font.
-     *
-     * @param font The font to set.
-     */
-    public void setFont(String font) {
-        stage.getScene().getRoot().setStyle("-fx-font-family: " + font + ";");
-    }
-
-    /**
      * Sets the language.
      *
      * @param language The language to set.
@@ -176,8 +158,7 @@ public class ViewManager {
             } else {
                 disableDarkMode();
             }
-            setFontSize(settings.getFontSize());
-            setFont(settings.getFont());
+
             setLanguage(settings.getLanguage());
         } else {
             logger.warning(() -> "Failed to load settings for user with id: " + userId);
