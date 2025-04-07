@@ -44,7 +44,8 @@ public class TaskDAO {
         Connection connection = null;
         PreparedStatement praparedStatement = null;
         ResultSet resultSet = null;
-        Task taskFromDb = getTaskByTaskName(task.getTaskName());
+        //Task taskFromDb = getTaskByTaskName(task.getTaskName());
+        Task taskFromDb = getTaskById(task.getTaskId());
         if(taskFromDb == null) {
             try {
                 connection = connectionProvider.getConnection();
@@ -156,7 +157,7 @@ public class TaskDAO {
                 task.setTaskStatus(resultSet.getBoolean("status"));
                 task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
                 task.setEstimatedTime(resultSet.getInt("estimated_time"));
-                task.setDueDate(resultSet.getDate("due_date"));
+                task.setDueDate((java.util.Date)resultSet.getDate("due_date"));
                 task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
                 task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
                 task.setTaskUser(userDAO.publicGetUserById(resultSet.getInt("user_id")));
