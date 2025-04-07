@@ -52,7 +52,7 @@ public class TaskDAO {
                 
                 praparedStatement = connection.prepareStatement
 
-                ("INSERT INTO task (title, description, status, task_difficulty, estimated_time, due_date, is_recurrent, recurrence_interval, user_id) " +
+                ("INSERT INTO task_new (title, description, status, task_difficulty, estimated_time, due_date, is_recurrent, recurrence_interval, user_id) " +
                 "Values (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
                 praparedStatement.setString(1, task.getTaskName());
                 praparedStatement.setString(2, task.getTaskDescription());
@@ -91,7 +91,7 @@ public class TaskDAO {
       PreparedStatement preparedStatement = null;
       try {
         connection = connectionProvider.getConnection();
-        preparedStatement = connection.prepareStatement("DELETE FROM task WHERE id= ?");
+        preparedStatement = connection.prepareStatement("DELETE FROM task_new WHERE id= ?");
         preparedStatement.setInt(1, task.getTaskId());
         int result = preparedStatement.executeUpdate();
         
@@ -120,7 +120,7 @@ public class TaskDAO {
         Task task = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE id=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_new WHERE id=?");
             preparedStatement.setInt(1, taskId);
             resultSet = preparedStatement.executeQuery();
             task = getTaskFromResultSet(resultSet);
@@ -145,7 +145,7 @@ public class TaskDAO {
         ResultSet resultSet = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_new");
             resultSet = preparedStatement.executeQuery();
             
             Task task;
@@ -185,7 +185,7 @@ public class TaskDAO {
         Task task = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE title=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_new WHERE title=?");
             preparedStatement.setString(1, taskName);
             resultSet = preparedStatement.executeQuery();
             task = getTaskFromResultSet(resultSet);
@@ -250,7 +250,7 @@ public class TaskDAO {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
 
-        String sql = "UPDATE task SET ";
+        String sql = "UPDATE task_new SET ";
 
         ArrayList<String> updateList = new ArrayList<>();
         if (task.getTaskName() != null) updateList.add("title= ?");
@@ -310,7 +310,7 @@ public class TaskDAO {
 
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE user_id=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_new WHERE user_id=?");
             preparedStatement.setInt(1, user.getUserId());
             resultSet = preparedStatement.executeQuery();
 
@@ -351,7 +351,7 @@ public class TaskDAO {
         ResultSet resultSet = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE user_id=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_new WHERE user_id=?");
             preparedStatement.setInt(1, userId);
             resultSet = preparedStatement.executeQuery();
             Task task;
@@ -393,7 +393,7 @@ public class TaskDAO {
 
         try {
             connection = connectionProvider.getConnection();
-            String sql = "SELECT * FROM task WHERE WEEK(due_date, 1) = ?";
+            String sql = "SELECT * FROM task_new WHERE WEEK(due_date, 1) = ?";
             preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, week);
             resultSet = preparedStatement.executeQuery();
@@ -427,7 +427,7 @@ public class TaskDAO {
      * @param task the task we want to change the status for
      */
     public void changeTaskStatus(Task task) {
-        String sql = "UPDATE task SET status = ? WHERE id = ?";
+        String sql = "UPDATE task_new SET status = ? WHERE id = ?";
         try (Connection connection = connectionProvider.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setBoolean(1, task.getTaskStatus());
@@ -454,7 +454,7 @@ public class TaskDAO {
         ResultSet resultSet = null;
         try {
             connection = connectionProvider.getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * FROM task WHERE user_id=? AND due_date < CURDATE() AND status = 0");
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_new WHERE user_id=? AND due_date < CURDATE() AND status = 0");
             preparedStatement.setInt(1, user.getUserId());
             resultSet = preparedStatement.executeQuery();
             Task task;

@@ -20,9 +20,9 @@ create table task (
     status varchar(255) not null,
     is_recurrent boolean not null,
     recurrence_interval int not null,
-    created_at timestamp not null,
-    updated_at timestamp not null,
-    foreign key (user_id) references user(id)
+    task_difficulty int not null,
+    estimated_time int not null,
+    foreign key (user_id) references user(user_id)
 );
 
 -- create table group (
