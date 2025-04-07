@@ -117,7 +117,7 @@ public class RecurringTask {
         for(Task task : recurringTasks) {
             task.setIsRecurring(false);
             recurringTasks.set(recurringTaskPlace(task), task);
-            
+
             Task newTask = new Task
             (0, task.getTaskName(), task.getTaskDescription(), false,
              task.getTaskDifficulty(), task.getEstimatedTime(), task.getDueDate(), true,
@@ -154,23 +154,23 @@ public class RecurringTask {
      * 
      */
     public void taskTableMaker() {
+        
         createNewRecurringTask();
         ArrayList<Date> datesToBeRemoved = new ArrayList<>();
         long dateMilli = new Date().getTime();
         for(Date date : recurringHashMap.keySet()) {
- 
+
             if(date.getTime() < dateMilli) {
                 for(Task task : recurringHashMap.get(date)) {
                     new TaskDAO().addTask(task);
                 }
                 datesToBeRemoved.add(date);
-                //recurringHashMap.remove(date);
             }
             
         }
         for(Date date :  datesToBeRemoved) {
             recurringHashMap.remove(date);
         }
-        
+
     }
 }
