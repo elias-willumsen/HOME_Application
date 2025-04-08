@@ -14,91 +14,91 @@ import java.util.logging.Logger;
 
 public class SettingsView {
 
-    private final ViewManager viewManager;
-    private final User currentUser;
-    private final Settings settings;
-    private final UserDAO userDAO = new UserDAO();
+  private final ViewManager viewManager;
+  private final User currentUser;
+  private final Settings settings;
+  private final UserDAO userDAO = new UserDAO();
 
-    private static final Logger logger = Logger.getLogger(SettingsView.class.getName());
+  private static final Logger logger = Logger.getLogger(SettingsView.class.getName());
 
-    public SettingsView(ViewManager viewManager) {
-        this.viewManager = viewManager;
-        UserDAO userDAO = new UserDAO();
-        this.currentUser = userDAO.publicGetUserById(viewManager.getCurrentUserId());
-        this.settings = new Settings(); //currentUser.getSettings();
-        this.settings.loadUserSettings(viewManager.getCurrentUserId());
-    }
+  public SettingsView(ViewManager viewManager) {
+    this.viewManager = viewManager;
+    UserDAO userDAO = new UserDAO();
+    this.currentUser = userDAO.publicGetUserById(viewManager.getCurrentUserId());
+    this.settings = new Settings(); //currentUser.getSettings();
+    this.settings.loadUserSettings(viewManager.getCurrentUserId());
+  }
 
-    public VBox createSettingsView() {
-        VBox root = new VBox(10);
-        root.setAlignment(Pos.TOP_LEFT);
-        root.getStyleClass().add("settings-root");
+  public VBox createSettingsView() {
+    VBox root = new VBox(10);
+    root.setAlignment(Pos.TOP_LEFT);
+    root.getStyleClass().add("settings-root");
 
-        Label titleLabel = new Label("Settings");
-        titleLabel.getStyleClass().add("settings-title");
+    Label titleLabel = new Label("Settings");
+    titleLabel.getStyleClass().add("settings-title");
 
-        HBox titleWrapper = new HBox(titleLabel);
-        titleWrapper.setAlignment(Pos.TOP_LEFT);
+    HBox titleWrapper = new HBox(titleLabel);
+    titleWrapper.setAlignment(Pos.TOP_LEFT);
 
-        Label darkModeLabel = new Label("Dark Mode:");
-        ComboBox<String> darkModeComboBox = new ComboBox<>();
-        darkModeComboBox.getItems().addAll("On", "Off");
-        darkModeComboBox.setValue(settings.getDarkMode() ? "On" : "Off");
+    Label darkModeLabel = new Label("Dark Mode:");
+    ComboBox<String> darkModeComboBox = new ComboBox<>();
+    darkModeComboBox.getItems().addAll("On", "Off");
+    darkModeComboBox.setValue(settings.getDarkMode() ? "On" : "Off");
 
-        Label fontSizeLabel = new Label("Font Size:");
-        Slider fontSizeSlider = new Slider(8, 22, settings.getFontSize());
-        Label fontSizeValueLabel = new Label(String.valueOf(settings.getFontSize()));
-        fontSizeSlider.valueProperty().addListener((obs, oldVal, newVal) ->
-                fontSizeValueLabel.setText(String.valueOf(newVal.intValue()))
-        );
+    Label fontSizeLabel = new Label("Font Size:");
+    Slider fontSizeSlider = new Slider(8, 22, settings.getFontSize());
+    Label fontSizeValueLabel = new Label(String.valueOf(settings.getFontSize()));
+    fontSizeSlider.valueProperty().addListener((obs, oldVal, newVal) ->
+        fontSizeValueLabel.setText(String.valueOf(newVal.intValue()))
+    );
 
-        Label fontLabel = new Label("Font:");
-        ComboBox<String> fontComboBox = new ComboBox<>();
-        fontComboBox.getItems().addAll("Arial", "Verdana", "Tahoma");
-        fontComboBox.setValue(settings.getFont());
+    Label fontLabel = new Label("Font:");
+    ComboBox<String> fontComboBox = new ComboBox<>();
+    fontComboBox.getItems().addAll("Arial", "Indie Flower", "Verdana", "Tahoma");
+    fontComboBox.setValue(settings.getFont());
 
-        Label languageLabel = new Label("Language:");
-        ComboBox<String> languageComboBox = new ComboBox<>();
-        languageComboBox.getItems().addAll("English", "Norwegian");
-        languageComboBox.setValue(settings.getLanguage());
+    Label languageLabel = new Label("Language:");
+    ComboBox<String> languageComboBox = new ComboBox<>();
+    languageComboBox.getItems().addAll("English", "Norwegian");
+    languageComboBox.setValue(settings.getLanguage());
 
-        Button saveButton = new Button("Save");
-        HBox saveButtonWrapper = new HBox(saveButton);
-        saveButtonWrapper.setAlignment(Pos.CENTER_LEFT);
+    Button saveButton = new Button("Save");
+    HBox saveButtonWrapper = new HBox(saveButton);
+    saveButtonWrapper.setAlignment(Pos.CENTER_LEFT);
 
-        saveButton.setOnAction(event -> {
-            logger.info("Saving settings");
-            settings.setDarkMode("On".equals(darkModeComboBox.getValue()));
-            settings.setFontSize((int) fontSizeSlider.getValue());
-            settings.setFont(fontComboBox.getValue());
-            settings.setLanguage(languageComboBox.getValue());
-            if (settings.saveUserSettings(currentUser.getUserId())) {
-                logger.info("Settings saved successfully");
-                viewManager.loadSettings(currentUser.getUserId());
-            } else {
-                logger.warning("Failed to save settings");
-            }
-        });
-        saveButton.getStyleClass().add("button");
+    saveButton.setOnAction(event -> {
+      logger.info("Saving settings");
+      settings.setDarkMode("On".equals(darkModeComboBox.getValue()));
+      settings.setFontSize((int) fontSizeSlider.getValue());
+      settings.setFont(fontComboBox.getValue());
+      settings.setLanguage(languageComboBox.getValue());
+      if (settings.saveUserSettings(currentUser.getUserId())) {
+        logger.info("Settings saved successfully");
+        viewManager.loadSettings(currentUser.getUserId());
+      } else {
+        logger.warning("Failed to save settings");
+      }
+    });
+    saveButton.getStyleClass().add("button");
 
-        GridPane grid = new GridPane();
-        grid.getStyleClass().add("settings-container");
+    GridPane grid = new GridPane();
+    grid.getStyleClass().add("settings-container");
 
-        grid.setAlignment(Pos.TOP_LEFT);
-        grid.setHgap(10);
-        grid.setVgap(10);
-        grid.add(darkModeLabel, 0, 0);
-        grid.add(darkModeComboBox, 1, 0);
-        grid.add(fontSizeLabel, 0, 1);
-        grid.add(fontSizeSlider, 1, 1);
-        grid.add(fontSizeValueLabel, 2, 1);
-        grid.add(fontLabel, 0, 2);
-        grid.add(fontComboBox, 1, 2);
-        grid.add(languageLabel, 0, 3);
-        grid.add(languageComboBox, 1, 3);
+    grid.setAlignment(Pos.TOP_LEFT);
+    grid.setHgap(10);
+    grid.setVgap(10);
+    grid.add(darkModeLabel, 0, 0);
+    grid.add(darkModeComboBox, 1, 0);
+    grid.add(fontSizeLabel, 0, 1);
+    grid.add(fontSizeSlider, 1, 1);
+    grid.add(fontSizeValueLabel, 2, 1);
+    grid.add(fontLabel, 0, 2);
+    grid.add(fontComboBox, 1, 2);
+    grid.add(languageLabel, 0, 3);
+    grid.add(languageComboBox, 1, 3);
 
-        root.getChildren().addAll(titleWrapper, grid, saveButtonWrapper);
+    root.getChildren().addAll(titleWrapper, grid, saveButtonWrapper);
 
-        return root;
-    }
+    return root;
+  }
 }

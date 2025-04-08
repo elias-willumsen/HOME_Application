@@ -26,7 +26,6 @@
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff !important;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0, 0, 3);
-    -fx-font-family: "Arial", sans-serif;
 }
 
 .login-root .grid-pane {
@@ -67,7 +66,6 @@
 
 .button {
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 12 20;
     -fx-background-color: linear-gradient(to bottom, #666666, #777777);
     -fx-text-fill: #e3e3e3;
@@ -100,14 +98,12 @@
 .label {
     -fx-text-fill: #e3e3e3;
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
 .error-label {
     -fx-text-fill: #ff5252;
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
@@ -138,7 +134,7 @@
 }
 
 .task-header {
-    -fx-font-size: 18px;
+    -fx-font-size: 1.5em;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
 }
@@ -160,7 +156,6 @@
 
 .task-description {
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-text-fill: #cccccc;
 }
 
@@ -187,10 +182,9 @@
 }
 
 .manage-task-title {
-    -fx-font-size: 24px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 10 0;
 }
 
@@ -273,8 +267,7 @@
 
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 1em;
 
     -fx-padding: 12 20;
     -fx-alignment: center;
@@ -467,15 +460,13 @@
 }
 
 .about-title {
-    -fx-font-size: 28px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
-    -fx-font-family: "Segoe UI", sans-serif;
 }
 
 .about-text {
-    -fx-font-size: 16px;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 1em;
     -fx-text-fill: #cccccc;
     -fx-background-color: #4a4a4a;
     -fx-padding: 20;
@@ -516,10 +507,9 @@
 }
 
 .settings-title {
-    -fx-font-size: 26px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff;
-    -fx-font-family: "Segoe UI", sans-serif;
 }
 
 .settings-container {
@@ -536,8 +526,7 @@
     -fx-border-radius: 5;
     -fx-background-radius: 5;
     -fx-padding: 6 10;
-    -fx-font-size: 14px;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 1em;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 1);
     -fx-text-fill: #e3e3e3;
 }
@@ -561,4 +550,10 @@
     -fx-background-radius: 50%;
     -fx-pref-width: 14;
     -fx-pref-height: 14;
+}
+
+/* fonts.css */
+@font-face {
+    font-family: "Indie Flower";
+    src: url("/fonts/IndieFlower-Regular.ttf");
 }
