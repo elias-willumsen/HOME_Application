@@ -1,0 +1,175 @@
+package no.ntnu.idatx1005.demo.dao;
+
+
+import java.util.ArrayList;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.logging.Logger;
+
+import no.ntnu.idatx1005.demo.data.Task;
+import no.ntnu.idatx1005.demo.data.User;
+import org.slf4j.LoggerFactory;
+
+import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
+/**
+ *  Class for accessing backlog of tasks to be mande in future.
+ * 
+ */
+public class TaskBacklogDAO {
+    private DBConnectionProvider connectionProvider;
+    private UserDAO userDAO;
+
+    public TaskBacklogDAO(DBConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
+        this.userDAO = new UserDAO(connectionProvider);
+    }
+
+    public TaskBacklogDAO() {
+        this.connectionProvider = DBConnectionProvider.instance();
+        this.userDAO = new UserDAO();
+    }
+
+     /**
+     *  Adds task to database.
+     * 
+     * @param task Task object
+     * @return true if user is added, false if not
+     */
+    public boolean addTask(Task task) {
+        Connection connection = null;
+        PreparedStatement praparedStatement = null;
+        ResultSet resultSet = null;
+        Task taskFromDb = getTaskByTaskName(task.getTaskName());
+        if(taskFromDb == null) {
+            try {
+                connection = connectionProvider.getConnection();
+                
+                praparedStatement = connection.prepareStatement
+
+                ("INSERT INTO task_backlog (title, description, status, task_difficulty, estimated_time, due_date, is_recurrent, recurrence_interval, user_id) " +
+                "Values (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+                praparedStatement.setString(1, task.getTaskName());
+                praparedStatement.setString(2, task.getTaskDescription());
+                praparedStatement.setBoolean(3, task.getTaskStatus());
+                praparedStatement.setInt(4, task.getTaskDifficulty());
+                praparedStatement.setInt(5, task.getEstimatedTime());
+                praparedStatement.setDate(6, new java.sql.Date(task.getDueDate().getTime()));
+                praparedStatement.setBoolean(7, task.getIsRecurring());
+                praparedStatement.setInt(8, task.getRecurrenceInterval());
+                praparedStatement.setInt(9, task.getTaskUser().getUserId());
+                int result = praparedStatement.executeUpdate();
+
+                if (result == 1) {
+                    resultSet = praparedStatement.getGeneratedKeys();
+                    if(resultSet.next()) task.setTaskId(resultSet.getInt(1));
+                    return true;
+                }
+            } catch(SQLException e) {
+                e.printStackTrace();
+            } finally {
+                close(connection, praparedStatement, resultSet);
+            }
+        } 
+        return false;
+    }
+
+    /**
+     *  Returns a Task object for given taskName.
+     * 
+     * @param taskName taskName as String
+     * @return requested task object if found, null if not found
+     */
+    public Task getTaskByTaskName(String taskName) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        Task task = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_backlog WHERE title=?");
+            preparedStatement.setString(1, taskName);
+            resultSet = preparedStatement.executeQuery();
+            task = getTaskFromResultSet(resultSet);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return task;
+    }
+
+     /**
+     *  Method that gets a Task object from a Resultset.
+     * 
+     *  @param resultSet Result with the user
+     *  @return User object, or null if unseccesful
+     */
+    private Task getTaskFromResultSet(ResultSet resultSet) {
+        Task task = null;
+        UserDAO user = new UserDAO();
+        try {
+            if(resultSet.next()) {
+                task = new Task();
+                task.setTaskId(resultSet.getInt("id"));
+                task.setTaskName(resultSet.getString("title"));
+                task.setTaskDescription(resultSet.getString("description"));
+                task.setTaskStatus(resultSet.getBoolean("status"));
+                task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimated_time"));
+                task.setDueDate(resultSet.getDate("due_date"));
+                task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
+                task.setTaskUser(user.publicGetUserById(resultSet.getInt("user_id")));
+                
+            }
+        }catch (SQLException e) {
+            e.printStackTrace();
+        } 
+        finally {
+            close(null, null, resultSet);
+        }
+        return task;
+    }
+
+     /**
+     *  Returns a list of all registered tasks.
+     * 
+     *  @return List of Tasks 
+     */
+    public ArrayList<Task> getTasks() {
+        ArrayList<Task> tasks = new ArrayList<>();
+        PreparedStatement preparedStatement = null;
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = connectionProvider.getConnection();
+            preparedStatement = connection.prepareStatement("SELECT * FROM task_backlog");
+            resultSet = preparedStatement.executeQuery();
+            
+            Task task;
+            while (resultSet.next()) {
+                task = new Task();
+                task.setTaskId(resultSet.getInt("id"));
+                task.setTaskName(resultSet.getString("title"));
+                task.setTaskDescription(resultSet.getString("description"));
+                task.setTaskStatus(resultSet.getBoolean("status"));
+                task.setTaskDifficulty(resultSet.getInt("task_difficulty"));
+                task.setEstimatedTime(resultSet.getInt("estimated_time"));
+                task.setDueDate((java.util.Date)resultSet.getDate("due_date"));
+                task.setIsRecurring(resultSet.getBoolean("is_recurrent"));
+                task.setRecurrenceInterval(resultSet.getInt("recurrence_interval"));
+                task.setTaskUser(userDAO.publicGetUserById(resultSet.getInt("user_id")));
+                tasks.add(task);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            close(connection, preparedStatement, resultSet);
+        }
+        return tasks;
+    }
+
+}
