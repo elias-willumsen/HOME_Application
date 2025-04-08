@@ -4,16 +4,10 @@ import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.dao.TaskBacklogDAO;
 
 import java.util.Date;
-import java.text.SimpleDateFormat;
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Locale;
 
 public class RecurringTask {
     ArrayList<Task> recurringTasks;
@@ -143,30 +137,25 @@ public class RecurringTask {
      * 
      */
     public void taskTableMaker() {
+        getBacklogFromDb();
         createNewRecurringTask();
+
         ArrayList<Date> datesToBeRemoved = new ArrayList<>();
-        long dateMilli = new Date().getTime();
+        long currentDate = new Date().getTime();
         for(Date date : recurringHashMap.keySet()) {
 
-            if(date.getTime() < dateMilli) {
+            if(date.getTime() < currentDate) {
                 for(Task task : recurringHashMap.get(date)) {
                     new TaskDAO().addTask(task);
                 }
                 datesToBeRemoved.add(date);
             }
-            
         }
+        
         for(Date date :  datesToBeRemoved) {
-            for(Date hashDate : recurringHashMap.keySet()) {
-                if(hashDate == date) {
-                    for(Task task : recurringHashMap.get(hashDate)) {
-                        new TaskBacklogDAO().deleteTask(task);
-                    }
-                }
-            }
-            //recurringHashMap.remove(date);
+            recurringHashMap.remove(date);
         }
-
+        addBacklogToDb();
     }
 
     /**
@@ -182,8 +171,6 @@ public class RecurringTask {
     }
 
     public void getBacklogFromDb() {
-        //HashMap<Date, ArrayList<Task>> newRecurringHashMap = new HashMap<>();
-        //recurringHashMap.clear();
         ArrayList<Task> taskList = new TaskBacklogDAO().getTasks();
         for(Task task : taskList) {
             String taskSqlStringDate = task.getDueDate().toString();
@@ -193,5 +180,6 @@ public class RecurringTask {
 
             addNewTaskRecurrencesMap(newCreationDate, task);
         }
+        new TaskBacklogDAO().deleteTasks();
     }
 }

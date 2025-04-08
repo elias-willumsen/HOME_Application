@@ -44,7 +44,7 @@ public class DataProvider {
 
         //Method that only runs when it is a new week or year
         if(year < currentYear || week < currentWeek) {
-            //jvmMethod.insertJVMData(generateRunTime());
+            jvmMethod.insertJVMData(generateRunTime());
             taskDistributorMetods.calculateContribution();
             taskDistributorMetods.determineUser();
             taskDistributorMetods.updateTaskDataToDB();
