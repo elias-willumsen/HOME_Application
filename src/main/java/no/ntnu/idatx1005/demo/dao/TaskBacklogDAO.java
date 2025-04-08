@@ -172,4 +172,30 @@ public class TaskBacklogDAO {
         return tasks;
     }
 
+
+     /**
+     *  Method for deleting task from DAO.
+     * 
+     * @param task task object
+     * @return true if seccessful, false if not
+     */
+    public boolean deleteTask(Task task) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        try {
+          connection = connectionProvider.getConnection();
+          preparedStatement = connection.prepareStatement("DELETE FROM task_backlog WHERE id= ?");
+          preparedStatement.setInt(1, task.getTaskId());
+          int result = preparedStatement.executeUpdate();
+          
+          if(result == 1) {
+            return true;
+          }
+        } catch (SQLException e) {
+          e.printStackTrace();
+        } finally {
+          close(connection, preparedStatement, null);
+        }
+        return false;
+      }
 }
