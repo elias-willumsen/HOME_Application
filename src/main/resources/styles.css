@@ -24,7 +24,6 @@
     -fx-font-weight: bold;
     -fx-text-fill: #ffffff !important;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0, 0, 3);
-    -fx-font-family: "Arial", sans-serif;
 }
 
 .login-root .grid-pane {
@@ -62,7 +61,6 @@
 
 .button {
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 12 20;
     -fx-background-color: linear-gradient(to bottom, #888888, #999999);
     -fx-text-fill: #ffffff;
@@ -95,14 +93,12 @@
 .label {
     -fx-text-fill: #333;
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
 .error-label {
     -fx-text-fill: #d32f2f;
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 5 0 0 0;
 }
 
@@ -132,7 +128,7 @@
 }
 
 .task-header {
-    -fx-font-size: 18px;
+    -fx-font-size: 1.5em;
     -fx-font-weight: bold;
     -fx-text-fill: #333;
 }
@@ -154,7 +150,6 @@
 
 .task-description {
     -fx-font-size: 1em;
-    -fx-font-family: "Arial", sans-serif;
     -fx-text-fill: #666;
 }
 
@@ -181,10 +176,9 @@
 }
 
 .manage-task-title {
-    -fx-font-size: 24px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #333333;
-    -fx-font-family: "Arial", sans-serif;
     -fx-padding: 10 0;
 }
 
@@ -207,7 +201,7 @@
     -fx-border-color: #cccccc;
     -fx-border-width: 1;
     -fx-padding: 4;
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
 }
 
 /*Styling for EditTaskElement, whole row*/
@@ -266,8 +260,7 @@
 
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 1em;
 
     -fx-padding: 12 20;
     -fx-alignment: center;
@@ -378,7 +371,7 @@
 .titled-pane > .title {
     -fx-background-color: #ffffff;
     -fx-padding: 12;
-    -fx-font-size: 16px;
+    -fx-font-size: 1em;
     -fx-font-weight: bold;
     -fx-text-fill: #333333;
 }
@@ -415,7 +408,7 @@
 }
 
 .own-tasks-title {
-    -fx-font-size: 24px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-margin-bottom: 20px;
 }
@@ -458,15 +451,13 @@
 }
 
 .about-title {
-    -fx-font-size: 28px;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #333333;
-    -fx-font-family: "Segoe UI", sans-serif;
 }
 
 .about-text {
-    -fx-font-size: 16px;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 1em;
     -fx-text-fill: #444;
     -fx-background-color: #f0f0f0;
     -fx-padding: 20;
@@ -481,7 +472,7 @@
 .menu-toggle {
     -fx-background-color: linear-gradient(to bottom, #6D8299, #5D6B7D);
     -fx-text-fill: white;
-    -fx-font-size: 16px;
+    -fx-font-size: 1em;
     -fx-font-weight: bold;
     -fx-background-radius: 10;
     -fx-border-radius: 10;
@@ -506,10 +497,9 @@
 }
 
 .settings-title {
-    -fx-font-size: 26px !important;
+    -fx-font-size: 2em;
     -fx-font-weight: bold;
     -fx-text-fill: #333;
-    -fx-font-family: "Segoe UI", sans-serif;
 }
 
 .settings-container {
@@ -526,8 +516,7 @@
     -fx-border-radius: 5;
     -fx-background-radius: 5;
     -fx-padding: 6 10;
-    -fx-font-size: 14px;
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 1em;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4, 0, 0, 1);
 }
 
@@ -550,6 +539,13 @@
     -fx-pref-width: 14;
     -fx-pref-height: 14;
 }
+
+/* fonts.css */
+@font-face {
+    font-family: "Indie Flower";
+    src: url("/fonts/IndieFlower-Regular.ttf");
+}
+
 
 
 
