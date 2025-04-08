@@ -9,6 +9,7 @@ import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
 import no.ntnu.idatx1005.demo.data.DataProvider;
 import no.ntnu.idatx1005.demo.data.Task;
+import no.ntnu.idatx1005.demo.data.TaskDistributor;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -149,6 +150,7 @@ public class AddTaskView {
                 null
                 //userDAO.getUserByUsername("oleander") //Fix this.
         );
+        new TaskDistributor().delegateSpesificTask(newTask);
         taskDAO.addTask(newTask);
         viewManager.setView(Route.MANAGE_TASK);
     }
