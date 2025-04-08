@@ -57,11 +57,11 @@ public class TaskDistributor {
 
                 sortedWeekList.sort((a, b) -> Integer.compare(b.getTaskDifficulty(), a.getTaskDifficulty()));
 
-                int place = -1;
+                int place = 0;
                 for(Task task : sortedWeekList) {
-                    if(place > sortedUserList.size()) place = -1;
-                    place++;
+                    if(place > sortedUserList.size()-1) place = 0;
                     task.setTaskUser(sortedUserList.get(place));
+                    place++;
                 }
             }
         } catch (Exception e) {
