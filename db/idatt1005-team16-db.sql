@@ -11,7 +11,7 @@ create table user (
     salt varbinary(255) not null
 );
 
-create table task (
+create table task_new (
     id int primary key auto_increment,
     user_id int,
     title varchar(255) not null,
@@ -23,6 +23,19 @@ create table task (
     task_difficulty int not null,
     estimated_time int not null,
     foreign key (user_id) references user(user_id)
+);
+
+create table task_backlog (
+    id int primary key,
+    user_id int,
+    title varchar(255) not null,
+    description text not null,
+    due_date date not null,
+    status varchar(255) not null,
+    is_recurrent boolean not null,
+    recurrence_interval int not null,
+    task_difficulty int not null,
+    estimated_time int not null,
 );
 
 -- create table group (

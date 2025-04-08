@@ -108,7 +108,7 @@ public class RecurringTask {
     }
 
     /**
-     *  Creates a new task object that cones a old task,
+     *  Creates a new task object that clones a old task,
      *  then set recurring false on old task before
      *  changeing new task due duate.
      * 
@@ -123,14 +123,12 @@ public class RecurringTask {
              task.getTaskDifficulty(), task.getEstimatedTime(), task.getDueDate(), true,
               task.getRecurrenceInterval(), task.getTaskUser());
 
-            
-            
-            String newDate = task.getDueDate().toString();
-            LocalDate newDate2 = LocalDate.parse(newDate);
-            LocalDate newDueDate = newDate2.plusDays(task.getRecurrenceInterval());
-            Date newDate3 = Date.from(newDueDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+            String taskSqlStringDate = task.getDueDate().toString();
+            LocalDate oldDate = LocalDate.parse(taskSqlStringDate);
+            LocalDate newDate = oldDate.plusDays(task.getRecurrenceInterval());
+            Date newDueDate = Date.from(newDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
 
-            newTask.setDueDate(newDate3);
+            newTask.setDueDate(newDueDate);
             addNewTaskRecurrencesMap(task.getDueDate(), newTask);
             new TaskDAO().editTask(task);
         }
