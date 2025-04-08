@@ -18,7 +18,7 @@ public class TaskDistributor {
     List<User> userList;
     HashMap<User,Integer> userContribution;
 
-    TaskDistributor() {
+    public TaskDistributor() {
         TaskDAO taskDao = new TaskDAO();
         UserDAO userDao = new UserDAO();
         this.taskList = taskDao.getTasks();
@@ -41,7 +41,21 @@ public class TaskDistributor {
             userContribution.put(user, totalContribution);
         }
     }
-    
+    /**
+     *  Method for deleting a specific task to
+     *  least contributing user.
+     *
+     *  @param task task to be delegeted
+     */
+    public void delegateSpesificTask(Task task) {
+        calculateContribution();
+        ArrayList<User> sortedUserList = (userContribution.entrySet()
+                .stream().sorted((u1,u2) -> u1.getValue()
+                .compareTo(u2.getValue())).map(Map.Entry::getKey).collect(Collectors.toCollection(ArrayList::new)));
+
+        task.setTaskUser(sortedUserList.get(0));
+    }
+
     /**
      *  Sorts lists userContribution by low to high
      *  and thisWeektaskList by high to low,
@@ -49,6 +63,7 @@ public class TaskDistributor {
      */
     public void determineUser() {
         try {
+            calculateContribution();
             if(userContribution != null && thisWeekTaskList != null){
                 ArrayList<Task> sortedWeekList = sortedWeekList(thisWeekTaskList);
                 ArrayList<User> sortedUserList = (userContribution.entrySet()
