@@ -26,7 +26,7 @@ create table task_new (
 );
 
 create table task_backlog (
-    id int primary key,
+    id int primary key auto_increment,
     user_id int,
     title varchar(255) not null,
     description text not null,
@@ -62,7 +62,7 @@ CREATE TABLE task_swap_requests (
     task_id INT NOT NULL,
     requester_id INT NOT NULL,
     requested_user_id INT NOT NULL,
-    FOREIGN KEY (task_id) REFERENCES task(id),
+    FOREIGN KEY (task_id) REFERENCES task_new(id),
     FOREIGN KEY (requester_id) REFERENCES user(user_id),
     FOREIGN KEY (requested_user_id) REFERENCES user(user_id)
 );

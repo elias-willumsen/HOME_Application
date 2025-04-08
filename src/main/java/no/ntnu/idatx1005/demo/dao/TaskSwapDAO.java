@@ -84,7 +84,7 @@ public class TaskSwapDAO {
      * @param request The request to accept.
      */
     public void acceptTaskSwap(TaskSwapRequest request) {
-        String updateTaskSql = "UPDATE task SET user_id = ? WHERE id = ?";
+        String updateTaskSql = "UPDATE task_new SET user_id = ? WHERE id = ?";
         String deleteRequestsSql = "DELETE FROM task_swap_requests WHERE task_id = ?";
         try (Connection connection = connectionProvider.getConnection();
              PreparedStatement updateTaskStmt = connection.prepareStatement(updateTaskSql);

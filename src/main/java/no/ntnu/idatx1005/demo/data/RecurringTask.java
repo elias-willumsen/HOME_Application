@@ -1,6 +1,7 @@
 package no.ntnu.idatx1005.demo.data;
 
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
+import no.ntnu.idatx1005.demo.dao.TaskBacklogDAO;
 
 import java.util.Date;
 import java.text.SimpleDateFormat;
@@ -116,7 +117,6 @@ public class RecurringTask {
     public void createNewRecurringTask() {
         for(Task task : recurringTasks) {
             task.setIsRecurring(false);
-            recurringTasks.set(recurringTaskPlace(task), task);
 
             Task newTask = new Task
             (0, task.getTaskName(), task.getTaskDescription(), false,
@@ -132,18 +132,9 @@ public class RecurringTask {
             addNewTaskRecurrencesMap(task.getDueDate(), newTask);
             new TaskDAO().editTask(task);
         }
-        updateTaskTable();
+
     }
 
-    /**
-     *  Updates all changes to old tasks
-     * 
-     */
-    public void updateTaskTable() {
-        for(Task task : recurringTasks) {
-            new TaskDAO().editTask(task);
-        }
-    }
 
     /**
      * Checks if run JVM runtime is before
@@ -152,8 +143,10 @@ public class RecurringTask {
      * 
      */
     public void taskTableMaker() {
-        
         createNewRecurringTask();
+        addBacklogToDb();
+        getBacklogFromDb();
+        
         ArrayList<Date> datesToBeRemoved = new ArrayList<>();
         long dateMilli = new Date().getTime();
         for(Date date : recurringHashMap.keySet()) {
@@ -167,8 +160,41 @@ public class RecurringTask {
             
         }
         for(Date date :  datesToBeRemoved) {
-            recurringHashMap.remove(date);
+            for(Date hashDate : recurringHashMap.keySet()) {
+                if(hashDate == date) {
+                    for(Task task : recurringHashMap.get(hashDate)) {
+                        new TaskBacklogDAO().deleteTask(task);
+                    }
+                }
+            }
+            //recurringHashMap.remove(date);
         }
 
+    }
+
+    /**
+     * Method for adding new recurring task to backlog table
+     * 
+     */
+    public void addBacklogToDb() {
+        for(Date date : recurringHashMap.keySet()) {
+            for(Task task : recurringHashMap.get(date)) {
+                new TaskBacklogDAO().addTask(task);
+            }
+        }
+    }
+
+    public void getBacklogFromDb() {
+        //HashMap<Date, ArrayList<Task>> newRecurringHashMap = new HashMap<>();
+        recurringHashMap.clear();
+        ArrayList<Task> taskList = new TaskBacklogDAO().getTasks();
+        for(Task task : taskList) {
+            String taskSqlStringDate = task.getDueDate().toString();
+            LocalDate dueDate = LocalDate.parse(taskSqlStringDate);
+            LocalDate creationDate = dueDate.minusDays(task.getRecurrenceInterval());
+            Date newCreationDate = Date.from(creationDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+            addNewTaskRecurrencesMap(newCreationDate, task);
+        }
     }
 }

@@ -7,11 +7,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.logging.Logger;
-
 import no.ntnu.idatx1005.demo.data.Task;
-import no.ntnu.idatx1005.demo.data.User;
-import org.slf4j.LoggerFactory;
+
 
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 /**
@@ -65,6 +62,7 @@ public class TaskBacklogDAO {
                 if (result == 1) {
                     resultSet = praparedStatement.getGeneratedKeys();
                     if(resultSet.next()) task.setTaskId(resultSet.getInt(1));
+                    System.out.println("\n\n\n\n\n\n\n");
                     return true;
                 }
             } catch(SQLException e) {
