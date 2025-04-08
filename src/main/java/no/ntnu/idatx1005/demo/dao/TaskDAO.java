@@ -62,7 +62,8 @@ public class TaskDAO {
                 praparedStatement.setDate(6, new java.sql.Date(task.getDueDate().getTime()));
                 praparedStatement.setBoolean(7, task.getIsRecurring());
                 praparedStatement.setInt(8, task.getRecurrenceInterval());
-                praparedStatement.setInt(9, task.getTaskUser().getUserId());
+                if(task.getTaskUser().getUserId() == 0)praparedStatement.setNull(9, java.sql.Types.INTEGER);
+                else praparedStatement.setInt(9, task.getTaskUser().getUserId());
                 int result = praparedStatement.executeUpdate();
 
                 if (result == 1) {

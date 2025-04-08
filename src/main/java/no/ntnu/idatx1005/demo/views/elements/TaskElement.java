@@ -58,66 +58,69 @@ public class TaskElement extends VBox {
 
         for (Map.Entry<User, List<Task>> entry : tasksByUser.entrySet()) {
             String userName = entry.getKey().getUsername();
-            List<Task> userTasks = entry.getValue();
+            if(userName != null){
+                List<Task> userTasks = entry.getValue();
 
-            ProgressBar userProgressBar = new ProgressBar(0);
-            userProgressBar.setPrefWidth(200);
-            updateUserProgressBar(userProgressBar, userTasks);
+                ProgressBar userProgressBar = new ProgressBar(0);
+                userProgressBar.setPrefWidth(200);
+                updateUserProgressBar(userProgressBar, userTasks);
 
-            Label userNameLabel = new Label(userName);
-            userNameLabel.getStyleClass().add("task-header");
-            HBox header = new HBox(10, userNameLabel, userProgressBar);
-            Region spacer = new Region();
-            HBox.setHgrow(spacer, Priority.ALWAYS);
-            header.getChildren().add(spacer);
+                Label userNameLabel = new Label(userName);
+                userNameLabel.getStyleClass().add("task-header");
+                HBox header = new HBox(10, userNameLabel, userProgressBar);
+                Region spacer = new Region();
+                HBox.setHgrow(spacer, Priority.ALWAYS);
+                header.getChildren().add(spacer);
 
-            VBox userTaskList = new VBox(10);
-            for (Task task : userTasks) {
-                HBox taskItem = new HBox(10);
-                taskItem.getStyleClass().add("task-item");
+                VBox userTaskList = new VBox(10);
+                for (Task task : userTasks) {
+                    HBox taskItem = new HBox(10);
+                    taskItem.getStyleClass().add("task-item");
 
-                VBox leftBox = new VBox(2);
-                Label taskNameLabel = new Label(task.getTaskName());
-                taskNameLabel.getStyleClass().add("task-name");
+                    VBox leftBox = new VBox(2);
+                    Label taskNameLabel = new Label(task.getTaskName());
+                    taskNameLabel.getStyleClass().add("task-name");
 
-                Label taskDescriptionLabel = new Label(task.getTaskDescription());
-                taskDescriptionLabel.getStyleClass().add("task-description");
-                leftBox.getChildren().addAll(taskNameLabel, taskDescriptionLabel);
+                    Label taskDescriptionLabel = new Label(task.getTaskDescription());
+                    taskDescriptionLabel.getStyleClass().add("task-description");
+                    leftBox.getChildren().addAll(taskNameLabel, taskDescriptionLabel);
 
-                HBox rightBox = new HBox(10);
-                rightBox.setPrefWidth(300);
-                Label dueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
-                dueDateLabel.getStyleClass().add("task-due-date");
+                    HBox rightBox = new HBox(10);
+                    rightBox.setPrefWidth(300);
+                    Label dueDateLabel = new Label(new SimpleDateFormat("dd-MM HH:mm").format(task.getDueDate()));
+                    dueDateLabel.getStyleClass().add("task-due-date");
 
-                Label countdownLabel = new Label(getCountdown(task.getDueDate()));
-                countdownLabel.getStyleClass().add("task-countdown");
+                    Label countdownLabel = new Label(getCountdown(task.getDueDate()));
+                    countdownLabel.getStyleClass().add("task-countdown");
 
-                CheckBox doneCheckBox = new CheckBox("");
-                doneCheckBox.setSelected(task.getTaskStatus());
-                doneCheckBox.getStyleClass().add("task-checkbox");
-                doneCheckBox.setDisable(!task.getTaskUser().equals(this.currentUser));
-                doneCheckBox.setOnAction(event -> {
-                    task.setTaskStatus(doneCheckBox.isSelected());
-                    taskDAO.changeTaskStatus(task);
-                    updateGlobalProgressBar();
-                    updateUserProgressBar(userProgressBar, userTasks);
-                });
-                rightBox.getChildren().addAll(dueDateLabel, countdownLabel, doneCheckBox);
+                    CheckBox doneCheckBox = new CheckBox("");
+                    doneCheckBox.setSelected(task.getTaskStatus());
+                    doneCheckBox.getStyleClass().add("task-checkbox");
+                    doneCheckBox.setDisable(!task.getTaskUser().equals(this.currentUser));
+                    doneCheckBox.setOnAction(event -> {
+                        task.setTaskStatus(doneCheckBox.isSelected());
+                        taskDAO.changeTaskStatus(task);
+                        updateGlobalProgressBar();
+                        updateUserProgressBar(userProgressBar, userTasks);
+                    });
+                    rightBox.getChildren().addAll(dueDateLabel, countdownLabel, doneCheckBox);
 
-                Region taskSpacer = new Region();
-                HBox.setHgrow(taskSpacer, Priority.ALWAYS);
+                    Region taskSpacer = new Region();
+                    HBox.setHgrow(taskSpacer, Priority.ALWAYS);
 
-                taskItem.getChildren().addAll(leftBox, taskSpacer, rightBox);
-                userTaskList.getChildren().add(taskItem);
+                    taskItem.getChildren().addAll(leftBox, taskSpacer, rightBox);
+                    userTaskList.getChildren().add(taskItem);
+                }
+           
+
+                TitledPane userTitledPane = new TitledPane(null, userTaskList);
+                userTitledPane.setGraphic(header);
+                userTitledPane.setExpanded(false);
+                userTitledPane.setMaxWidth(Double.MAX_VALUE);
+                userTitledPane.setCollapsible(true);
+
+                taskList.getChildren().add(userTitledPane);
             }
-
-            TitledPane userTitledPane = new TitledPane(null, userTaskList);
-            userTitledPane.setGraphic(header);
-            userTitledPane.setExpanded(false);
-            userTitledPane.setMaxWidth(Double.MAX_VALUE);
-            userTitledPane.setCollapsible(true);
-
-            taskList.getChildren().add(userTitledPane);
         }
 
         scrollPane = new ScrollPane(taskList);
