@@ -22,6 +22,9 @@ public class ViewManager {
   private Task currentTask;
   private int currentUserId;
 
+  private double storedWidth = 1000;
+  private double storedHeight = 800;
+
   /**
    * Constructor for the ViewManager class.
    *
@@ -33,6 +36,14 @@ public class ViewManager {
     initializeViews();
     Font indieFont =
         Font.loadFont(getClass().getResourceAsStream("/fonts/IndieFlower-Regular.ttf"), 12);
+
+    // Obersver to update stage window dimentions
+    stage.widthProperty().addListener((obs, oldValue, newValue) -> {
+      storedWidth = newValue.doubleValue();
+    });
+    stage.heightProperty().addListener((obs, oldValue, newValue) -> {
+      storedHeight = newValue.doubleValue();
+    });
   }
 
   /**
@@ -103,14 +114,15 @@ public class ViewManager {
   public void setView(Route route) {
     logger.info(() -> "Setting view for route: " + route);
     Parent view = viewSuppliers.get(route).get();
+
     if (view != null) {
       Scene scene;
       if (route == Route.LOGIN) {
-        scene = new Scene(view, 1000, 800);
+        scene = new Scene(view, storedWidth-15, storedHeight-37.5);
       } else {
         IndexView newIndexView = new IndexView(this);
         newIndexView.setCenterContent(view);
-        scene = new Scene(newIndexView.getRoot(), 1000, 800);
+        scene = new Scene(newIndexView.getRoot(), storedWidth-15, storedHeight-37.5);
       }
 
       scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
