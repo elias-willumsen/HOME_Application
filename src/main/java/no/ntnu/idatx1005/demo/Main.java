@@ -18,7 +18,7 @@ public class Main extends Application {
   public void start(Stage primaryStage) {
     logger.info("Starting JavaFX application");
 
-    DataProvider.loadData();
+    //DataProvider.loadData();
     logger.info("Loaded data");
 
     primaryStage.setTitle("H.O.M.E");
