@@ -144,9 +144,6 @@ public class RecurringTask {
      */
     public void taskTableMaker() {
         createNewRecurringTask();
-        addBacklogToDb();
-        getBacklogFromDb();
-        
         ArrayList<Date> datesToBeRemoved = new ArrayList<>();
         long dateMilli = new Date().getTime();
         for(Date date : recurringHashMap.keySet()) {
@@ -186,7 +183,7 @@ public class RecurringTask {
 
     public void getBacklogFromDb() {
         //HashMap<Date, ArrayList<Task>> newRecurringHashMap = new HashMap<>();
-        recurringHashMap.clear();
+        //recurringHashMap.clear();
         ArrayList<Task> taskList = new TaskBacklogDAO().getTasks();
         for(Task task : taskList) {
             String taskSqlStringDate = task.getDueDate().toString();
