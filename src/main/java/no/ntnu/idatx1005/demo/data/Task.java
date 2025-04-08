@@ -198,6 +198,7 @@ public class Task {
      * @return The user assigned to the task.
      */
     public User getTaskUser() {
+        if(taskUser == null)return new User();
         return taskUser;
     }
 

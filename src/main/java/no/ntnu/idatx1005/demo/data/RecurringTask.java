@@ -170,6 +170,11 @@ public class RecurringTask {
         }
     }
 
+    /**
+     *  Retrieves all the taks that are stored in backlog table,
+     *  and adds them to the recurrenceHashMap.
+     *
+     */
     public void getBacklogFromDb() {
         ArrayList<Task> taskList = new TaskBacklogDAO().getTasks();
         for(Task task : taskList) {

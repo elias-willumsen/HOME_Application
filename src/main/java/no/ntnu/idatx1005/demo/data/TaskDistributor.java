@@ -36,7 +36,7 @@ public class TaskDistributor {
     public void calculateContribution() {
         for(User user : userList) {
             int totalContribution = taskList.stream().filter
-            (c -> c.getTaskUser().equals(user) && c.getTaskStatus()).mapToInt
+            (c -> c.getTaskUser().equals(user)).mapToInt
             (Task::getTaskDifficulty).sum();
             userContribution.put(user, totalContribution);
         }
