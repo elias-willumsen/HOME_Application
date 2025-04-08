@@ -62,7 +62,6 @@ public class TaskBacklogDAO {
                 if (result == 1) {
                     resultSet = praparedStatement.getGeneratedKeys();
                     if(resultSet.next()) task.setTaskId(resultSet.getInt(1));
-                    System.out.println("\n\n\n\n\n\n\n");
                     return true;
                 }
             } catch(SQLException e) {
@@ -172,18 +171,16 @@ public class TaskBacklogDAO {
 
 
      /**
-     *  Method for deleting task from DAO.
+     *  Method for deleteing all date from table
      * 
-     * @param task task object
      * @return true if seccessful, false if not
      */
-    public boolean deleteTask(Task task) {
+    public boolean deleteTasks() {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
           connection = connectionProvider.getConnection();
-          preparedStatement = connection.prepareStatement("DELETE FROM task_backlog WHERE id= ?");
-          preparedStatement.setInt(1, task.getTaskId());
+          preparedStatement = connection.prepareStatement("DELETE FROM task_backlog");
           int result = preparedStatement.executeUpdate();
           
           if(result == 1) {
