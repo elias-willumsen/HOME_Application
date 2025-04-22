@@ -62,7 +62,7 @@ This project is part of NTNU's course in **Systemutvikling** (idatx1005), the co
 - Oleander Tengesdal
 - Elias André Willumsen
 - Trym Olaf Huneide Pedersen
-- Kasper Schjølberg Eriksen
+
 
 
 
