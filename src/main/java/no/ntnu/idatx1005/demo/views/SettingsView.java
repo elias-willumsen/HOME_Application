@@ -57,11 +57,6 @@ public class SettingsView {
     fontComboBox.getItems().addAll("Arial", "Indie Flower", "Verdana", "Tahoma");
     fontComboBox.setValue(settings.getFont());
 
-    Label languageLabel = new Label("Language:");
-    ComboBox<String> languageComboBox = new ComboBox<>();
-    languageComboBox.getItems().addAll("English", "Norwegian");
-    languageComboBox.setValue(settings.getLanguage());
-
     Button saveButton = new Button("Save");
     HBox saveButtonWrapper = new HBox(saveButton);
     saveButtonWrapper.setAlignment(Pos.CENTER_LEFT);
@@ -71,7 +66,6 @@ public class SettingsView {
       settings.setDarkMode("On".equals(darkModeComboBox.getValue()));
       settings.setFontSize((int) fontSizeSlider.getValue());
       settings.setFont(fontComboBox.getValue());
-      settings.setLanguage(languageComboBox.getValue());
       if (settings.saveUserSettings(currentUser.getUserId())) {
         logger.info("Settings saved successfully");
         viewManager.loadSettings(currentUser.getUserId());
@@ -94,8 +88,6 @@ public class SettingsView {
     grid.add(fontSizeValueLabel, 2, 1);
     grid.add(fontLabel, 0, 2);
     grid.add(fontComboBox, 1, 2);
-    grid.add(languageLabel, 0, 3);
-    grid.add(languageComboBox, 1, 3);
 
     root.getChildren().addAll(titleWrapper, grid, saveButtonWrapper);
 
