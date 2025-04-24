@@ -47,16 +47,10 @@ This project is part of NTNU's course in **Systemutvikling** (idatx1005), the co
    ```bash
    mvn clean install
    ```
-5. Download and configure Docker Desktop, as the application uses a MySQL database.
-6. Configure Docker Compose on the IDE to run the database locally.
-    - MYSQL_DATABASE: idatt1005-team16-db 
-    - MYSQL_USER: user 
-    - MYSQL_PASSWORD: password 
-    - MYSQL_ROOT_PASSWORD: rootpassword 
-    - ports:
-        - "3306:3306"
-7. Start database with "docker compose up -d" in the terminal.
 8. Run the application with "mvn javafx:run" in the terminal.
+
+## **Requirements**
+- The database is running on NTNU's network. This requires you to be on the NTNU network or connect via a VPN to be able to use the application. 
 
 ## **Team members**
 - Oleander Tengesdal
