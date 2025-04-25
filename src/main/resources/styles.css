@@ -118,6 +118,10 @@
     }
 }
 
+.edit-task-root {
+    -fx-padding: 20 20 20 20;
+}
+
 .task-element {
     -fx-background-color: #ffffff;
     -fx-padding: 20;

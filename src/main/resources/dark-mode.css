@@ -124,6 +124,11 @@
 }
 
 /* Task elements styling */
+
+.edit-task-root {
+    -fx-padding: 20 20 20 20;
+}
+
 .task-element {
     -fx-background-color: #4a4a4a;
     -fx-padding: 20;
