@@ -13,7 +13,7 @@ import java.util.Set;
  *     represents the student collective or small buisness.
  *     A group has a name, description, invite code, members and tasks.
  *     The group is identified by a unique id.
- * <p>
+ * </p>
  */
 public class Group {
 
