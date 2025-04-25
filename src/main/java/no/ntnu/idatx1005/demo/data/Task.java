@@ -35,6 +35,7 @@ public class Task {
      * @param dueDate The due date of the task.
      * @param isRecurring Whether the task is recurring.
      * @param recurrenceInterval The interval in days for recurring tasks.
+     * @param taskUser The user assigned to the task.
      */
     public Task(int taskId, String taskName, String taskDescription, boolean taskStatus, int taskDifficulty, int estimatedTime, Date dueDate, boolean isRecurring, int recurrenceInterval, User taskUser) {
         this.taskId = taskId;

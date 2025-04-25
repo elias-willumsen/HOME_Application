@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import no.ntnu.idatx1005.demo.dao.TaskDAO;
 import no.ntnu.idatx1005.demo.dao.UserDAO;
 
+
 public class TaskDistributor {
     ArrayList<Task> taskList;
     ArrayList<Task> thisWeekTaskList;

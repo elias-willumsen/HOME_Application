@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 
 import no.ntnu.idatx1005.demo.data.Task;
 import no.ntnu.idatx1005.demo.data.User;
-import org.slf4j.LoggerFactory;
+
 
 import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
 /**
@@ -18,7 +18,6 @@ import static no.ntnu.idatx1005.demo.dao.DBConnectionProvider.close;
  */
 public class TaskDAO {
 
-    private static final org.slf4j.Logger log = LoggerFactory.getLogger(TaskDAO.class);
     private DBConnectionProvider connectionProvider;
     private UserDAO userDAO;
     private static final Logger logger = Logger.getLogger(TaskDAO.class.getName());
@@ -114,7 +113,7 @@ public class TaskDAO {
      *  @param taskId taskId as int
      *  @return requested task object if found, null if not found
      */
-    Task getTaskById(int taskId) {
+    public Task getTaskById(int taskId) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;

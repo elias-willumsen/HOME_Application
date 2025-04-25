@@ -42,6 +42,8 @@ public class AddTaskView {
 
     /**
      * Create the add task view.
+     *
+     * @return The VBox containing the add task view.
      */
     public VBox createAddTaskView() {
         VBox root = new VBox(10);

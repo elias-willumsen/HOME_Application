@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
  */
 public class AboutView {
 
+    /// The view manager to use for navigation.
     private final ViewManager viewManager;
 
     /**
